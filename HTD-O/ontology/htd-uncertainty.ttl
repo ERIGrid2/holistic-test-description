@@ -1,0 +1,65 @@
+@prefix htd:     <https://w3id.org/erigrid/htd-o#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema:  <https://schema.org/> .
+
+# HTD-O v0.2 uncertainty module: the ERIGrid2 uncertainty extensions of the Test Description Template and the
+# factors of the Uncertainty Structure Analysis Template (USAT). Text first: every field takes free text.
+
+<https://w3id.org/erigrid/htd-o/uncertainty> a owl:Ontology ;
+  dcterms:title "HTD-O v0.2 uncertainty module"@en ;
+  owl:versionInfo "0.2.0" ;
+  owl:versionIRI <https://w3id.org/erigrid/htd-o/uncertainty/0.2.0> ;
+  owl:imports <https://w3id.org/erigrid/htd-o/core> ;
+  dcterms:source <https://github.com/ERIGrid2/holistic-test-description/tree/master/UncertaintyStructureAnalysis> ,
+                 <https://arxiv.org/abs/2506.23436> .
+
+htd:usat a dcterms:BibliographicResource ;
+  rdfs:label "Uncertainty Structure Analysis Template (USAT), ERIGrid2"@en .
+
+htd:UncertaintyFactor a owl:Class ;
+  rdfs:label "Uncertainty factor"@en ;
+  skos:definition "A parameter or influence identified in the uncertainty structure analysis as potentially disturbing the target metrics; a candidate test factor or nuisance factor."@en ;
+  dcterms:source htd:usat .
+htd:refinesVariabilityAttribute a owl:ObjectProperty ; rdfs:label "refines variability attribute"@en ;
+  schema:domainIncludes htd:UncertaintyFactor ; schema:rangeIncludes htd:VariabilityAttribute .
+htd:factorOf a htd:FieldProperty ; rdfs:label "factor of"@en ; schema:domainIncludes htd:UncertaintyFactor ;
+  skos:definition "The component or parameter the factor belongs to (USAT 'SC Parameter Analysis')."@en .
+htd:uncertaintyType a htd:FieldProperty ; rdfs:label "Type of uncertainty"@en ; schema:domainIncludes htd:UncertaintyFactor ; dcterms:source htd:usat .
+htd:uncertaintyNature a owl:ObjectProperty ; rdfs:label "Randomness or lack of knowledge"@en ;
+  schema:domainIncludes htd:UncertaintyFactor ; schema:rangeIncludes htd:UncertaintyNature ; dcterms:source htd:usat .
+htd:UncertaintyNature a owl:Class ; rdfs:label "Uncertainty nature"@en .
+htd:Aleatory a htd:UncertaintyNature ; rdfs:label "aleatory"@en .
+htd:Epistemic a htd:UncertaintyNature ; rdfs:label "epistemic"@en .
+htd:AleatoryAndEpistemic a htd:UncertaintyNature ; rdfs:label "aleatory and epistemic"@en .
+htd:representation a htd:FieldProperty ; rdfs:label "Uncertainty representation type"@en ; schema:domainIncludes htd:UncertaintyFactor ;
+  skos:definition "Interval, distribution, discrete set, p-box, fuzzy set, fixed."@en ; dcterms:source htd:usat .
+htd:factorRange a htd:FieldProperty ; rdfs:label "range"@en ; schema:domainIncludes htd:UncertaintyFactor .
+htd:screeningRank a htd:FieldProperty ; rdfs:label "factor ranking"@en ; schema:domainIncludes htd:UncertaintyFactor ; dcterms:source htd:usat .
+htd:experimentalParameter a htd:FieldProperty ; rdfs:label "mapping to experimental parameter"@en ; schema:domainIncludes htd:UncertaintyFactor ;
+  skos:definition "The parameter of the executing tool that realises the factor (e.g. a DoE toolbox path)."@en ; dcterms:source htd:usat .
+
+htd:factorAnalysis a htd:FieldProperty ; rdfs:label "Detailed PoI and factor analysis"@en ;
+  schema:domainIncludes htd:TestCase ;
+  skos:definition "ERIGrid2 extension of the Test Case: detailed PoI and factor analysis, alongside the variability and quality attributes."@en .
+htd:uncertaintySource a htd:FieldProperty ; rdfs:label "Source of uncertainty"@en ;
+  schema:domainIncludes htd:TestSpecification ;
+  skos:definition "Sources of uncertainty of the test (ERIGrid2: merged with the input and output parameters); text, uncontrollable VAs or uncertainty factors."@en .
+htd:setupUncertainties a htd:FieldProperty ; rdfs:label "Experimental setup uncertainties"@en ; schema:domainIncludes htd:ExperimentSpecification .
+htd:uncertaintyManagement a htd:FieldProperty ; rdfs:label "Uncertainty Management"@en ; schema:domainIncludes htd:ExperimentSpecification .
+htd:equipmentPrecision a htd:FieldProperty ; rdfs:label "Precision of equipment"@en ; schema:domainIncludes htd:ExperimentSpecification .
+htd:measurementUncertainty a htd:FieldProperty ; rdfs:label "Measurement Uncertainty"@en ; schema:domainIncludes htd:ExperimentSpecification .
+htd:uncertaintyStrategy a htd:FieldProperty ; rdfs:label "Uncertainty identification and management strategy"@en ;
+  schema:domainIncludes htd:QualificationStrategy ;
+  skos:definition "ERIGrid2 extension of the Qualification Strategy."@en .
+
+htd:UncertaintyNature skos:definition "Whether an uncertainty stems from randomness (aleatory), lack of knowledge (epistemic), or both."@en ; dcterms:source htd:usat .
+htd:uncertaintyType skos:definition "USAT taxonomy term for the source of uncertainty (e.g. seasonal and random variability, uncertain initial state, control parameter)."@en .
+htd:factorRange skos:definition "Range of the factor (min, max) or its distribution, as text."@en .
+htd:screeningRank skos:definition "Rank of the factor after screening (USAT column '3) Factor ranking')."@en .
+htd:setupUncertainties skos:definition "If uncertainties due to the experimental setup are to be considered: the types of uncertainties that are introduced due to the experimental setup."@en ; dcterms:source htd:guideline .
+htd:uncertaintyManagement skos:definition "How the experiment's uncertainty can be quantified, given the experimental design and considering the additional uncertainties of experimental setup, equipment and measurements."@en ; dcterms:source htd:guideline .
+htd:equipmentPrecision skos:definition "For the components of the lab equipment the precision is noted, such as offsets, noise or delays, e.g. in the response to control signals."@en ; dcterms:source htd:guideline .
+htd:measurementUncertainty skos:definition "Uncertainty associated with measurement, e.g. reported by class of measurement device."@en ; dcterms:source htd:guideline .

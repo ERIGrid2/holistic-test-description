@@ -26,6 +26,11 @@ This structured, platform-independent description format offers significant bene
 This format improves test reproducibility by enabling seamless conversion between simulation tools or lab environments.
 The use of these additional templates is documented in [12].
 
+### Ontology and machine-readable test descriptions (HTD-O)
+
+The ![HTD-O subfolder](https://github.com/ERIGrid2/holistic-test-description/tree/master/HTD-O) holds HTD-O, the Holistic Test Description ontology (`https://w3id.org/erigrid/htd-o`), with SHACL shapes for the rules of the guideline, a JSON/YAML schema for test descriptions, worked examples, and a small Python package (`htdo`) to validate, convert and migrate descriptions.
+It lets a test description written with the templates be stored, checked and linked to system configuration models and experiment records.
+
 ## License
 _Documents_: [![License: CC BY 4.0](https://licensebuttons.net/l/by/4.0/80x15.png)](https://creativecommons.org/licenses/by/4.0/)
 The documents in this project are licensed under the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). Depending on usage, different forms of attribution are suitable. For scientific publications, we suggest to cite the paper [1] for scientific background and the latest Zenodo release [3]; for purely technical work, refer directly to this repository, ensuring it has the most current templates and guidelines.  

@@ -1,0 +1,139 @@
+# HTD-O: Holistic Test Description ontology
+
+HTD-O is the ontology of the ERIGrid Holistic Test Description. It describes a test from the test case to the
+experiment specification, as the templates and the guideline in this repository do: intent and design, not what
+happened in an experiment. With it, a test description can be written as RDF or as JSON/YAML, checked against the
+rules of the guideline, and linked to other models (system configurations, experiment records) by IRI.
+
+Version 0.2.0 (draft). It replaces the draft published with the OSMSES 2026 paper (v0.1,
+https://doi.org/10.5281/zenodo.18868542); v0.1 descriptions are migrated with `htdo.migrate`.
+
+| IRI | What |
+|---|---|
+| `https://w3id.org/erigrid/htd-o#` | namespace of the terms (prefix `htd:`) |
+| `https://w3id.org/erigrid/htd-o` | the ontology (`ontology/htd-o.ttl`, imports the modules); version IRI `…/htd-o/0.2.0` |
+| `https://w3id.org/erigrid/htd-o/core`, `…/uncertainty` | the modules; their shapes `…/core/shapes`, `…/uncertainty/shapes` |
+| `https://w3id.org/erigrid/htd-o/schema/test-description` | the JSON/YAML schema for test descriptions |
+
+The IRIs are w3id.org permanent identifiers. Their registration is prepared in `w3id/` and not yet submitted, so
+they do not resolve yet.
+
+## Contents
+
+| Path | Content |
+|---|---|
+| `ontology/htd-o.ttl` | the ontology: metadata and imports of the modules |
+| `ontology/htd-core.ttl` | Test Case, Purpose of Investigation, Function, Test Criterion, Target Metric, Variability and Quality Attributes, Qualification Strategy, Test and Experiment Specifications, RI mapping; field values (text first, per-field status); description status; artefact maturity (0.x concept, 1.x test design, 2.x post test); system configuration artefacts and types (UC-GSC, TC-GSC, TS-SC, E-SC, RI-SC, RI-GSC); deprecated v0.1 terms |
+| `ontology/htd-core.shacl.ttl` | shapes H01–H08, H11–H13, H16–H19 |
+| `ontology/htd-uncertainty.ttl`, `.shacl.ttl` | uncertainty factors (USAT) refining variability attributes; experiment-specification uncertainty fields; shape U01 |
+| `schema/htd-test-description.yaml` | LinkML schema of a test description as JSON/YAML; `.schema.json` (JSON Schema) and `.context.jsonld` (JSON-LD context) are generated from it |
+| `htdo/` | Python tooling: validation, JSON/YAML ↔ RDF, migration |
+| `examples/` | LightDimmer, GDRTS and MENB test descriptions (from `../Examples` and the HTD skill) |
+| `tests/` | tests of the tooling and examples |
+| `GAPS.md` | what the examples exposed in their sources |
+| `w3id/` | the w3id.org registration of the IRIs (to submit) |
+
+## Modelling
+
+- **Templates and guideline.** Every term has the label of the template field and a `skos:definition` from the HTD
+  guideline v2.0, or else the template wording.
+- **References point from detail to parent.**
+  - a test criterion `forPoI` its purpose of investigation;
+  - a target metric `forCriterion` its criterion;
+  - a quality attribute `forMetric` its metric;
+  - a variability attribute `forPoI` its purpose of investigation;
+  - a Test Specification is `dcterms:isPartOf` its Test Case;
+  - an Experiment Specification `realizesTestSpecification` its Test Specification.
+- **Text first.** Every template field takes a literal.
+  - A field may instead point at a structured target, such as a component, region or domain of a system configuration
+    model. It may also carry both, plus a status, as an `htd:FieldValue` (`rdf:value`, `htd:refersTo`,
+    `htd:valueStatus`).
+  - Validation first expands plain values into field values, so the shapes see one form.
+- **System configurations.** HTD-O names the system configuration types and artefacts of the HTD, but no system
+  configuration ontology.
+  - A test case's system under test, objects and domains can be text, or IRIs into a configuration model. With SCM-O,
+    for example, they are an `scm:Region`, components and domains.
+  - Such an ontology links itself to HTD-O. Its checks that need both sides, such as H10 (the SuT figure agrees with
+    the configuration), use the extension points of `htdo.validate.validate`.
+- **Domains and ranges.** HTD-O documents them with `schema:domainIncludes` / `schema:rangeIncludes`, not
+  `rdfs:domain` / `rdfs:range`. Validation runs with RDFS inference, and `rdfs:domain` / `rdfs:range` would type nodes
+  by inference.
+
+## Rules
+
+| ID | Check | Severity |
+|---|---|---|
+| H01 | every PoI has exactly one `poiKind` | violation |
+| H02 | every test criterion has exactly one `forPoI` | violation |
+| H03 | every target metric has ≥1 `forCriterion`; every quality attribute exactly one `forMetric` | violation |
+| H04 | every PoI has a test criterion | warning |
+| H05 | no orphan target metric (used by a quality attribute or a Test Specification) or variability attribute (has `forPoI`) | warning |
+| H06 | a verification PoI concerns a function with a specification | warning |
+| H07 | the object under investigation is not a function | violation |
+| H08 | the quality attribute's form follows the PoI kind (threshold for verification / validation, result quality for characterization) | warning |
+| H09 | assumed thresholds yield no pass/fail (a rule for evaluations, outside the description) | – |
+| H10 | the SuT figure agrees with the domains, functions and objects under investigation (needs the configuration model; checked by the configuration ontology's tooling) | warning |
+| H11 | every test criterion is qualified, contributed to with a combination rule, or deferred | warning |
+| H12 | every Test Specification qualifies or contributes to a test criterion | warning |
+| H13 | prerequisites are explicit (`prerequisiteFor` with `precedes` and a test object) | warning |
+| H14 | no two Test Specifications share object, system and approach (Python) | warning |
+| H15 | no seed status at maturity ≥ 1.x (Python) | warning |
+| H16 | a Test Specification is part of exactly one Test Case | violation |
+| H17 | an Experiment Specification realizes exactly one Test Specification | violation |
+| H18 | a field value has text, a target or a status | violation |
+| H19 | `htd:version` has the form major.minor | warning |
+| U01 | an uncertainty factor has at most one nature | violation |
+
+## Tooling (`htdo`)
+
+```bash
+pip install ./HTD-O                  # or: pip install "./HTD-O[schema]" for JSON/YAML (LinkML runtime)
+htdo-validate DESCRIPTION.ttl [MORE.ttl|.jsonld ...] [--modules core,uncertainty] [--report R.txt]
+htdo-description to-rdf DESCRIPTION.json|yaml -o DESCRIPTION.ttl      # checks the JSON Schema first
+htdo-description from-rdf DESCRIPTION.ttl --id ID -o DESCRIPTION.json
+htdo-description context -o htd-test-description.context.jsonld
+htdo-migrate V01.ttl|jsonld -o V02.ttl [--report R.txt]              # v0.1 -> v0.2
+```
+
+Without installing: `cd HTD-O && python -m htdo.validate …` (the same for `htdo.description` and `htdo.migrate`).
+Tests: `cd HTD-O && python -m pytest`.
+
+From Python:
+
+```python
+from htdo.validate import parse, validate
+report = validate(parse(["examples/gdrts/gdrts-v0.2.ttl"]))
+print(report.text())
+```
+
+**Extending.**
+- `validate(data, modules, extra_ontology=…, extra_shapes=…, extra_rules=…)` lets another vocabulary add its
+  ontology, shapes and rules.
+- Another LinkML schema can import `schema/htd-test-description.yaml` and add lists. Its tree root is_a
+  `TestDescription`. `htdo.description.Profile(path, importmap)` then reads and writes the extended form.
+
+## Migration from v0.1
+
+`htdo.migrate` makes these changes:
+- retypes `HolisticTestCase` → `TestCase` and `TestCriteria` → `TestCriterion`;
+- reverses `hasTestCriteria`, `hasTargetMetric`, `hasVariabilityAttribute`, `hasQualityAttribute` and
+  `dcterms:hasPart`;
+- renames `hasPoIType` → `poiKind`;
+- maps literal statuses to individuals;
+- moves `owl:versionInfo` on artefacts to `htd:version`;
+- infers a missing PoI kind from the leading verb of its label, with a comment saying so.
+
+Everything it does is listed in the report. The v0.1 terms remain in `htd-core.ttl` as `owl:deprecated` with
+`dcterms:isReplacedBy`. Terms of a system configuration ontology in the same graph are left to that ontology's tooling.
+
+## Examples
+
+| Example | Source | Result |
+|---|---|---|
+| `examples/lightdimmer/` | JSON-LD export of the HTD skill `grill-test-case` (v0.1, migrated; and the v0.2 export) | 0 violations; warnings are gaps of the export |
+| `examples/gdrts/` | `../Examples/GDRTS_Time-Delay_Case` (DEMO2), text first; as RDF and as JSON (`gdrts-description.json`) | clean |
+| `examples/menb/` | `../Examples/Multi-Energy-Benchmark` and the PreCISE documentation of the ERIGrid 2.0 multi-energy network benchmark | 0 violations, warnings in `GAPS.md` |
+
+## License
+
+Ontology, schema and examples: CC BY 4.0. Code (`htdo`): MIT. See the repository README.

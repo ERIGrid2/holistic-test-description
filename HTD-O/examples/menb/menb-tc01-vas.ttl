@@ -1,0 +1,30 @@
+@prefix htd:  <https://w3id.org/erigrid/htd-o#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix menb: <https://w3id.org/erigrid/examples/menb/> .
+
+# Variability attributes of MENB-TC01 as stated in the HTD example (ERIGrid_Test_Description_template_menb_v1.doc,
+# Test Case table, "variability attributes"), hand-transcribed. The USAT factors of the same example refine the
+# attributes. Factors without a matching attribute are listed at the end (a finding: the
+# test case's VA list is incomplete relative to the USAT analysis).
+
+menb:VA-ctrl a htd:VariabilityAttribute ; rdfs:label "Voltage controller settings"@en ;
+  htd:controllability htd:Controllable ; htd:forPoI menb:PoI-1 ; htd:actsOn menb:voltage_ctrl .
+menb:VA-heatctrl a htd:VariabilityAttribute ; rdfs:label "Heat facility controller settings, criteria for activation and deactivation of heat pump and thermal tank"@en ;
+  htd:controllability htd:Controllable ; htd:forPoI menb:PoI-1 ; htd:actsOn menb:flex_heat_ctrl .
+menb:VA-pv a htd:VariabilityAttribute ; rdfs:label "PV generation"@en ;
+  htd:controllability htd:Uncontrollable ; htd:forPoI menb:PoI-1 .
+menb:VA-demand a htd:VariabilityAttribute ; rdfs:label "Demand (electrical and thermal)"@en ;
+  htd:controllability htd:Uncontrollable ; htd:forPoI menb:PoI-1 .
+menb:VA-vpcc a htd:VariabilityAttribute ; rdfs:label "Electrical PCC voltage"@en ;
+  htd:controllability htd:Uncontrollable ; htd:forPoI menb:PoI-1 ; htd:actsOn menb:ext_el_grid .
+menb:VA-tamb a htd:VariabilityAttribute ; rdfs:label "Ambient temperature"@en ;
+  htd:controllability htd:Uncontrollable ; htd:forPoI menb:PoI-1 .
+
+menb:F-4.1_Controller_deadband htd:refinesVariabilityAttribute menb:VA-ctrl .
+menb:F-1.5_PV_capacity htd:refinesVariabilityAttribute menb:VA-pv .
+menb:F-2.4_load_profile htd:refinesVariabilityAttribute menb:VA-demand .
+menb:F-1.4_Time_dependent_load_demand_variation htd:refinesVariabilityAttribute menb:VA-demand .
+menb:F-1.1_Grid_voltage htd:refinesVariabilityAttribute menb:VA-vpcc .
+menb:F-1.5_Environmental_Temperature htd:refinesVariabilityAttribute menb:VA-tamb .
+# No matching attribute in the HTD example (finding): menb:F-2.1_Supply_temperature, menb:F-1.2_Network_parameters,
+# menb:F-3.2_tank_size.

@@ -1,0 +1,369 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "htd": "https://w3id.org/erigrid/htd-o#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "htdtd": "https://w3id.org/erigrid/htd-o/schema/test-description#",
+    "id": "@id",
+    "test_cases": "@included",
+    "functions": "@included",
+    "purposes": {
+      "@id": "htd:hasPurposeOfInvestigation",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "criteria": "@included",
+    "target_metrics": "@included",
+    "variability_attributes": "@included",
+    "quality_attributes": "@included",
+    "qualification_strategies": "@included",
+    "test_specifications": "@included",
+    "experiment_specifications": "@included",
+    "type": "@type",
+    "TestCase": "htd:TestCase",
+    "project": {
+      "@id": "htd:project"
+    },
+    "narrative": {
+      "@id": "htd:narrative"
+    },
+    "use_case": {
+      "@id": "htd:relatesToUseCase"
+    },
+    "test_objectives": {
+      "@id": "htd:testObjectives"
+    },
+    "planned_input_data": {
+      "@id": "htd:plannedInputData"
+    },
+    "planned_output_data": {
+      "@id": "htd:plannedOutputData"
+    },
+    "objects_under_investigation": {
+      "@id": "htd:hasObjectUnderInvestigation",
+      "@container": "@set"
+    },
+    "objects_under_investigation_ref": {
+      "@id": "htd:hasObjectUnderInvestigation",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "domains_under_investigation": {
+      "@id": "htd:hasDomainUnderInvestigation",
+      "@container": "@set"
+    },
+    "domains_under_investigation_ref": {
+      "@id": "htd:hasDomainUnderInvestigation",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "system_under_test": {
+      "@id": "htd:hasSystemUnderTest"
+    },
+    "system_under_test_ref": {
+      "@id": "htd:hasSystemUnderTest",
+      "@type": "@id"
+    },
+    "functions_under_investigation": {
+      "@id": "htd:hasFunctionUnderInvestigation",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "functions_under_test": {
+      "@id": "htd:hasFunctionUnderTest",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "qualification_strategy": {
+      "@id": "htd:hasQualificationStrategy",
+      "@type": "@id"
+    },
+    "factor_analysis": {
+      "@id": "htd:factorAnalysis"
+    },
+    "version": {
+      "@id": "htd:version"
+    },
+    "described_retrospectively": {
+      "@id": "htd:describedRetrospectively"
+    },
+    "name": {
+      "@id": "rdfs:label"
+    },
+    "identifier": {
+      "@id": "dcterms:identifier"
+    },
+    "description": {
+      "@id": "dcterms:description"
+    },
+    "status": {
+      "@id": "htd:descriptionStatus",
+      "@type": "@vocab"
+    },
+    "reason": {
+      "@id": "htd:reason"
+    },
+    "source": {
+      "@id": "dcterms:source"
+    },
+    "Function": "htd:Function",
+    "specification": {
+      "@id": "htd:functionSpecification"
+    },
+    "realised_by": {
+      "@id": "htd:realisedBy",
+      "@container": "@set"
+    },
+    "realised_by_ref": {
+      "@id": "htd:realisedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "sub_function_of": {
+      "@id": "htd:subFunctionOf",
+      "@type": "@id"
+    },
+    "PurposeOfInvestigation": "htd:PurposeOfInvestigation",
+    "kind": {
+      "@id": "htd:poiKind",
+      "@type": "@vocab"
+    },
+    "concerns_function": {
+      "@id": "htd:concernsFunction",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "concerns_object": {
+      "@id": "htd:concernsObject",
+      "@container": "@set"
+    },
+    "depends_on": {
+      "@id": "htd:dependsOnPoI",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "TestCriterion": "htd:TestCriterion",
+    "for_poi": {
+      "@id": "htd:forPoI",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "refines": {
+      "@id": "htd:refinesCriterion",
+      "@type": "@id"
+    },
+    "judges_property_of": {
+      "@id": "htd:judgesPropertyOf"
+    },
+    "combination_rule": {
+      "@id": "htd:combinationRule"
+    },
+    "TargetMetric": "htd:TargetMetric",
+    "for_criterion": {
+      "@id": "htd:forCriterion",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "measurement_type": {
+      "@id": "htd:measurementType"
+    },
+    "unit": {
+      "@id": "htd:unit"
+    },
+    "VariabilityAttribute": "htd:VariabilityAttribute",
+    "controllability": {
+      "@id": "htd:controllability",
+      "@type": "@vocab"
+    },
+    "variability_range": {
+      "@id": "htd:variabilityRange"
+    },
+    "acts_on": {
+      "@id": "htd:actsOn",
+      "@container": "@set"
+    },
+    "acts_on_ref": {
+      "@id": "htd:actsOn",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "QualityAttribute": "htd:QualityAttribute",
+    "for_metric": {
+      "@id": "htd:forMetric",
+      "@type": "@id"
+    },
+    "threshold": {
+      "@id": "htd:threshold"
+    },
+    "threshold_ref": {
+      "@id": "htd:threshold",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "threshold_provenance": {
+      "@id": "htd:thresholdProvenance",
+      "@type": "@vocab"
+    },
+    "result_quality": {
+      "@id": "htd:resultQuality"
+    },
+    "QualificationStrategy": "htd:QualificationStrategy",
+    "uncertainty_strategy": {
+      "@id": "htd:uncertaintyStrategy"
+    },
+    "TestSpecification": "htd:TestSpecification",
+    "test_case": {
+      "@id": "dcterms:isPartOf",
+      "@type": "@id"
+    },
+    "test_object": {
+      "@id": "htd:hasTestObject",
+      "@container": "@set"
+    },
+    "test_object_ref": {
+      "@id": "htd:hasTestObject",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "testing_approach": {
+      "@id": "htd:testingApproach"
+    },
+    "rationale": {
+      "@id": "htd:testRationale"
+    },
+    "test_system": {
+      "@id": "htd:hasTestSystem"
+    },
+    "test_system_ref": {
+      "@id": "htd:hasTestSystem",
+      "@type": "@id"
+    },
+    "target_measures": {
+      "@id": "htd:targetMeasures",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "input_parameters": {
+      "@id": "htd:inputParameter",
+      "@container": "@set"
+    },
+    "output_parameters": {
+      "@id": "htd:outputParameter",
+      "@container": "@set"
+    },
+    "test_design": {
+      "@id": "htd:testDesign"
+    },
+    "varies_attribute": {
+      "@id": "htd:variesAttribute",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "initial_state": {
+      "@id": "htd:initialState"
+    },
+    "state_evolution": {
+      "@id": "htd:stateEvolution"
+    },
+    "other_parameters": {
+      "@id": "htd:otherParameters"
+    },
+    "temporal_resolution": {
+      "@id": "htd:temporalResolution"
+    },
+    "uncertainty_sources": {
+      "@id": "htd:uncertaintySource",
+      "@container": "@set"
+    },
+    "stopping_criteria": {
+      "@id": "htd:stoppingCriteria"
+    },
+    "ri_mapping": {
+      "@id": "htd:hasRIMapping"
+    },
+    "qualifies": {
+      "@id": "htd:qualifiesCriteria",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "contributes_to": {
+      "@id": "htd:contributesToCriteria",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "prerequisite_for": {
+      "@id": "htd:prerequisiteFor",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "precedes": {
+      "@id": "htd:precedes",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "ExperimentSpecification": "htd:ExperimentSpecification",
+    "test_specification": {
+      "@id": "htd:realizesTestSpecification",
+      "@type": "@id"
+    },
+    "research_infrastructure": {
+      "@id": "htd:inResearchInfrastructure"
+    },
+    "research_infrastructure_ref": {
+      "@id": "htd:inResearchInfrastructure",
+      "@type": "@id"
+    },
+    "realisation": {
+      "@id": "htd:realisation",
+      "@type": "@vocab"
+    },
+    "realisation_text": {
+      "@id": "htd:realisationText"
+    },
+    "setup": {
+      "@id": "htd:setup"
+    },
+    "setup_ref": {
+      "@id": "htd:setup",
+      "@type": "@id"
+    },
+    "experiment_design": {
+      "@id": "htd:experimentDesign"
+    },
+    "setup_uncertainties": {
+      "@id": "htd:setupUncertainties"
+    },
+    "uncertainty_management": {
+      "@id": "htd:uncertaintyManagement"
+    },
+    "equipment_precision": {
+      "@id": "htd:equipmentPrecision"
+    },
+    "measurement_uncertainty": {
+      "@id": "htd:measurementUncertainty"
+    },
+    "planned_data_storage": {
+      "@id": "htd:plannedDataStorage"
+    },
+    "characterization": "htd:Characterization",
+    "verification": "htd:Verification",
+    "validation": "htd:Validation",
+    "seed": "htd:Seed",
+    "draft": "htd:Draft",
+    "settled": "htd:Settled",
+    "deferred": "htd:Deferred",
+    "parked": "htd:Parked",
+    "controllable": "htd:Controllable",
+    "uncontrollable": "htd:Uncontrollable",
+    "stated_in_source": "htd:StatedInSource",
+    "assumed": "htd:Assumed",
+    "simulation": "htd:Simulation",
+    "co_simulation": "htd:CoSimulation",
+    "hardware": "htd:Hardware",
+    "hil": "htd:HIL",
+    "phil": "htd:PHIL",
+    "field": "htd:Field",
+    "mixed": "htd:Mixed"
+  }
+}

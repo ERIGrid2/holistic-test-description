@@ -1,0 +1,231 @@
+id: https://w3id.org/erigrid/htd-o/schema/test-description
+name: htd_test_description
+title: "HTD test description as JSON/YAML (HTD-O v0.2)"
+description: >-
+  JSON/YAML form of an HTD-O v0.2 test description: Test Case, Qualification Strategy, Test and Experiment
+  Specifications, as the ERIGrid HTD templates ask for them. Class and slot URIs are HTD-O v0.2 terms, so the RDF form
+  (python -m htdo.description to-rdf) validates with htdo.validate, and the JSON-LD context
+  (htd-test-description.context.jsonld) turns a document into RDF directly.
+  Text first: fields are strings. A field that may also point at a structured target (e.g. a component, region or
+  domain of a system configuration model) has a second slot with the suffix `_ref`; both map to the same HTD-O
+  property. Per-field status (htd:FieldValue) is only available in the RDF form; node status uses `status`.
+  Other vocabularies extend this schema by importing it (e.g. constraints from a system configuration ontology).
+version: 0.2.0
+license: https://creativecommons.org/licenses/by/4.0/
+prefixes:
+  linkml: https://w3id.org/linkml/
+  htd: https://w3id.org/erigrid/htd-o#
+  dcterms: http://purl.org/dc/terms/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  htdtd: https://w3id.org/erigrid/htd-o/schema/test-description#
+default_prefix: htdtd
+default_range: string
+imports: [linkml:types]
+
+enums:
+  PoIKind:
+    permissible_values:
+      characterization: {meaning: htd:Characterization}
+      verification: {meaning: htd:Verification}
+      validation: {meaning: htd:Validation}
+  Status:
+    permissible_values:
+      seed: {meaning: htd:Seed}
+      draft: {meaning: htd:Draft}
+      settled: {meaning: htd:Settled}
+      deferred: {meaning: htd:Deferred}
+      parked: {meaning: htd:Parked}
+  Controllability:
+    permissible_values:
+      controllable: {meaning: htd:Controllable}
+      uncontrollable: {meaning: htd:Uncontrollable}
+  ThresholdProvenance:
+    permissible_values:
+      stated_in_source: {meaning: htd:StatedInSource}
+      assumed: {meaning: htd:Assumed}
+  RealisationKind:
+    permissible_values:
+      simulation: {meaning: htd:Simulation}
+      co_simulation: {meaning: htd:CoSimulation}
+      hardware: {meaning: htd:Hardware}
+      hil: {meaning: htd:HIL}
+      phil: {meaning: htd:PHIL}
+      field: {meaning: htd:Field}
+      mixed: {meaning: htd:Mixed}
+
+classes:
+  TestDescription:
+    tree_root: true
+    attributes:
+      id: {identifier: true, range: uriorcurie}
+      conforms_to: {required: true, slot_uri: dcterms:conformsTo}
+      part_of: {range: uriorcurie, slot_uri: dcterms:isPartOf, description: "what the description belongs to, e.g. a project, a benchmark or an experiment record"}
+      contributor: {slot_uri: dcterms:creator}
+      created: {slot_uri: dcterms:created}
+      prefixes:
+        range: PrefixDeclaration
+        multivalued: true
+        inlined: true
+        description: "CURIE prefixes used in ids and _ref values, e.g. {gd: https://w3id.org/erigrid/examples/gdrts/}"
+      test_cases: {range: TestCase, multivalued: true, inlined_as_list: true, required: true}
+      functions: {range: Function, multivalued: true, inlined_as_list: true}
+      purposes: {range: PurposeOfInvestigation, multivalued: true, inlined_as_list: true}
+      criteria: {range: TestCriterion, multivalued: true, inlined_as_list: true}
+      target_metrics: {range: TargetMetric, multivalued: true, inlined_as_list: true}
+      variability_attributes: {range: VariabilityAttribute, multivalued: true, inlined_as_list: true}
+      quality_attributes: {range: QualityAttribute, multivalued: true, inlined_as_list: true}
+      qualification_strategies: {range: QualificationStrategy, multivalued: true, inlined_as_list: true}
+      test_specifications: {range: TestSpecification, multivalued: true, inlined_as_list: true}
+      experiment_specifications: {range: ExperimentSpecification, multivalued: true, inlined_as_list: true}
+
+  PrefixDeclaration:
+    attributes:
+      prefix: {identifier: true}
+      namespace: {range: uri, required: true}
+
+  Node:
+    abstract: true
+    attributes:
+      id: {identifier: true, range: uriorcurie}
+      name: {slot_uri: rdfs:label}
+      identifier: {slot_uri: dcterms:identifier, description: "local label, e.g. PoI1, TCR1a, TC01.TS1"}
+      description: {slot_uri: dcterms:description}
+      status: {range: Status, slot_uri: htd:descriptionStatus}
+      reason: {slot_uri: htd:reason}
+      source: {slot_uri: dcterms:source, description: "where the text comes from (a document, template file, page)"}
+
+  Artefact:
+    abstract: true
+    is_a: Node
+    attributes:
+      version: {slot_uri: htd:version, pattern: "^[0-9]+(\\.[0-9]+)*$"}
+      described_retrospectively: {range: boolean, slot_uri: htd:describedRetrospectively}
+
+  TestCase:
+    is_a: Artefact
+    class_uri: htd:TestCase
+    attributes:
+      project: {slot_uri: htd:project}
+      narrative: {slot_uri: htd:narrative}
+      use_case: {slot_uri: htd:relatesToUseCase}
+      test_objectives: {slot_uri: htd:testObjectives}
+      planned_input_data: {slot_uri: htd:plannedInputData}
+      planned_output_data: {slot_uri: htd:plannedOutputData}
+      objects_under_investigation: {multivalued: true, slot_uri: htd:hasObjectUnderInvestigation}
+      objects_under_investigation_ref: {multivalued: true, range: uriorcurie, slot_uri: htd:hasObjectUnderInvestigation}
+      domains_under_investigation: {multivalued: true, slot_uri: htd:hasDomainUnderInvestigation}
+      domains_under_investigation_ref: {multivalued: true, range: uriorcurie, slot_uri: htd:hasDomainUnderInvestigation}
+      system_under_test: {slot_uri: htd:hasSystemUnderTest}
+      system_under_test_ref: {range: uriorcurie, slot_uri: htd:hasSystemUnderTest, description: "a region of a system configuration model (e.g. an SCM-O scm:Region)"}
+      functions_under_investigation: {range: Function, multivalued: true, slot_uri: htd:hasFunctionUnderInvestigation}
+      functions_under_test: {range: Function, multivalued: true, slot_uri: htd:hasFunctionUnderTest}
+      purposes: {range: PurposeOfInvestigation, multivalued: true, slot_uri: htd:hasPurposeOfInvestigation}
+      qualification_strategy: {range: QualificationStrategy, slot_uri: htd:hasQualificationStrategy}
+      factor_analysis: {slot_uri: htd:factorAnalysis}
+
+  Function:
+    is_a: Node
+    class_uri: htd:Function
+    attributes:
+      specification: {slot_uri: htd:functionSpecification}
+      realised_by: {multivalued: true, slot_uri: htd:realisedBy}
+      realised_by_ref: {multivalued: true, range: uriorcurie, slot_uri: htd:realisedBy}
+      sub_function_of: {range: Function, slot_uri: htd:subFunctionOf}
+
+  PurposeOfInvestigation:
+    is_a: Node
+    class_uri: htd:PurposeOfInvestigation
+    attributes:
+      kind: {range: PoIKind, required: true, slot_uri: htd:poiKind}
+      concerns_function: {range: Function, multivalued: true, slot_uri: htd:concernsFunction}
+      concerns_object: {multivalued: true, slot_uri: htd:concernsObject}
+      depends_on: {range: PurposeOfInvestigation, multivalued: true, slot_uri: htd:dependsOnPoI}
+
+  TestCriterion:
+    is_a: Node
+    class_uri: htd:TestCriterion
+    attributes:
+      for_poi: {range: PurposeOfInvestigation, required: true, slot_uri: htd:forPoI}
+      refines: {range: TestCriterion, slot_uri: htd:refinesCriterion}
+      judges_property_of: {slot_uri: htd:judgesPropertyOf}
+      combination_rule: {slot_uri: htd:combinationRule}
+
+  TargetMetric:
+    is_a: Node
+    class_uri: htd:TargetMetric
+    attributes:
+      for_criterion: {range: TestCriterion, multivalued: true, required: true, slot_uri: htd:forCriterion}
+      measurement_type: {slot_uri: htd:measurementType}
+      unit: {slot_uri: htd:unit}
+
+  VariabilityAttribute:
+    is_a: Node
+    class_uri: htd:VariabilityAttribute
+    attributes:
+      for_poi: {range: PurposeOfInvestigation, multivalued: true, slot_uri: htd:forPoI}
+      controllability: {range: Controllability, slot_uri: htd:controllability}
+      variability_range: {slot_uri: htd:variabilityRange}
+      acts_on: {multivalued: true, slot_uri: htd:actsOn}
+      acts_on_ref: {multivalued: true, range: uriorcurie, slot_uri: htd:actsOn}
+
+  QualityAttribute:
+    is_a: Node
+    class_uri: htd:QualityAttribute
+    attributes:
+      for_metric: {range: TargetMetric, required: true, slot_uri: htd:forMetric}
+      threshold: {slot_uri: htd:threshold}
+      threshold_ref: {range: uriorcurie, multivalued: true, slot_uri: htd:threshold, description: "a structured statement of the threshold, e.g. a constraint of a system configuration model"}
+      threshold_provenance: {range: ThresholdProvenance, slot_uri: htd:thresholdProvenance}
+      result_quality: {slot_uri: htd:resultQuality}
+
+  QualificationStrategy:
+    is_a: Artefact
+    class_uri: htd:QualificationStrategy
+    attributes:
+      uncertainty_strategy: {slot_uri: htd:uncertaintyStrategy}
+
+  TestSpecification:
+    is_a: Artefact
+    class_uri: htd:TestSpecification
+    attributes:
+      test_case: {range: TestCase, required: true, slot_uri: dcterms:isPartOf}
+      test_object: {multivalued: true, slot_uri: htd:hasTestObject}
+      test_object_ref: {multivalued: true, range: uriorcurie, slot_uri: htd:hasTestObject}
+      testing_approach: {slot_uri: htd:testingApproach}
+      rationale: {slot_uri: htd:testRationale}
+      test_system: {slot_uri: htd:hasTestSystem}
+      test_system_ref: {range: uriorcurie, slot_uri: htd:hasTestSystem}
+      target_measures: {range: TargetMetric, multivalued: true, slot_uri: htd:targetMeasures}
+      input_parameters: {multivalued: true, slot_uri: htd:inputParameter}
+      output_parameters: {multivalued: true, slot_uri: htd:outputParameter}
+      test_design: {slot_uri: htd:testDesign}
+      varies_attribute: {range: VariabilityAttribute, multivalued: true, slot_uri: htd:variesAttribute}
+      initial_state: {slot_uri: htd:initialState}
+      state_evolution: {slot_uri: htd:stateEvolution}
+      other_parameters: {slot_uri: htd:otherParameters}
+      temporal_resolution: {slot_uri: htd:temporalResolution}
+      uncertainty_sources: {multivalued: true, slot_uri: htd:uncertaintySource}
+      stopping_criteria: {slot_uri: htd:stoppingCriteria}
+      ri_mapping: {slot_uri: htd:hasRIMapping}
+      qualifies: {range: TestCriterion, multivalued: true, slot_uri: htd:qualifiesCriteria}
+      contributes_to: {range: TestCriterion, multivalued: true, slot_uri: htd:contributesToCriteria}
+      prerequisite_for: {range: TestSpecification, multivalued: true, slot_uri: htd:prerequisiteFor}
+      precedes: {range: TestSpecification, multivalued: true, slot_uri: htd:precedes}
+
+  ExperimentSpecification:
+    is_a: Artefact
+    class_uri: htd:ExperimentSpecification
+    attributes:
+      test_specification: {range: TestSpecification, required: true, slot_uri: htd:realizesTestSpecification}
+      research_infrastructure: {slot_uri: htd:inResearchInfrastructure}
+      research_infrastructure_ref: {range: uriorcurie, slot_uri: htd:inResearchInfrastructure}
+      realisation: {range: RealisationKind, slot_uri: htd:realisation}
+      realisation_text: {slot_uri: htd:realisationText}
+      setup: {slot_uri: htd:setup}
+      setup_ref: {range: uriorcurie, slot_uri: htd:setup, description: "the experiment setup (E-SC) as a system configuration model"}
+      experiment_design: {slot_uri: htd:experimentDesign}
+      setup_uncertainties: {slot_uri: htd:setupUncertainties}
+      uncertainty_management: {slot_uri: htd:uncertaintyManagement}
+      equipment_precision: {slot_uri: htd:equipmentPrecision}
+      measurement_uncertainty: {slot_uri: htd:measurementUncertainty}
+      planned_data_storage: {slot_uri: htd:plannedDataStorage}
