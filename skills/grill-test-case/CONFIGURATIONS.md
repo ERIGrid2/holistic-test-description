@@ -1,6 +1,6 @@
-# System configuration levels: TC-GSC, TS-SC, E-SC, RI-SC
+# System configuration levels: UC-GSC, TC-GSC, TS-SC, E-SC, RI-SC, RI-GSC
 
-Every figure and every list of components in a test description belongs to exactly one **system configuration level** (ERIGrid D-NA5.1, Table 3.2; encoded as `htd:SCType` in HTD-O). Name the level of every figure you draw.
+Every figure and every list of components in a test description belongs to exactly one **system configuration level** (ERIGrid D-NA5.1, Table 3.2; encoded as the individuals of `htd:SCType` in HTD-O: `htd:UC-GSC`, `htd:TC-GSC`, `htd:TS-SC`, `htd:E-SC`, `htd:RI-SC`, `htd:RI-GSC`). A session works with TC-GSC, TS-SC and E-SC, and refers to an RI-SC when the lab has one; UC-GSC and RI-GSC are listed for completeness. Name the level of every figure you draw.
 
 | Type | HTD level | Content | Example (PV inverter test) |
 |---|---|---|---|

@@ -5,8 +5,7 @@ permanent identifiers. They have been used since the OSMSES 2026 draft (v0.1) bu
 they do not resolve. `erigrid/` here is the directory to add to w3id.org:
 
 1. Fork https://github.com/perma-id/w3id.org.
-2. Copy `erigrid/.htaccess` and `erigrid/README.md` into the fork as `erigrid/` (fill in the contacts in
-   `README.md` first: w3id.org needs a maintainer it can reach).
+2. Copy `erigrid/.htaccess` and `erigrid/README.md` into the fork as `erigrid/`.
 3. Open a pull request ("Add /erigrid: ERIGrid ontologies (HTD-O)").
 
 The redirects point at this repository's `master` branch and, for version IRIs, at the git tag `htd-o-v<version>`

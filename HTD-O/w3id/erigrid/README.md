@@ -14,5 +14,4 @@ Source: https://github.com/ERIGrid2/holistic-test-description (folder `HTD-O`).
 
 ## Contacts
 
-<!-- w3id.org needs at least one maintainer who can be reached; fill in before submitting -->
-- NAME, AFFILIATION, GitHub: @HANDLE
+- GitHub: @heukai

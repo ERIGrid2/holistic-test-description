@@ -5,8 +5,9 @@ experiment specification, as the templates and the guideline in this repository 
 happened in an experiment. With it, a test description can be written as RDF or as JSON/YAML, checked against the
 rules of the guideline, and linked to other models (system configurations, experiment records) by IRI.
 
-Version 0.2.0 (draft). It replaces the draft published with the OSMSES 2026 paper (v0.1,
-https://doi.org/10.5281/zenodo.18868542); v0.1 descriptions are migrated with `htdo.migrate`.
+Version 0.2.0, released 2026-12-02 (git tag `htd-o-v0.2.0`; Python package `htd-o` 0.2.0). It replaces the draft
+published with the OSMSES 2026 paper (v0.1, https://doi.org/10.5281/zenodo.18868542); v0.1 descriptions are migrated
+with `htdo.migrate`. Changes are listed under [Changes](#changes).
 
 | IRI | What |
 |---|---|
@@ -130,9 +131,39 @@ Everything it does is listed in the report. The v0.1 terms remain in `htd-core.t
 
 | Example | Source | Result |
 |---|---|---|
-| `examples/lightdimmer/` | JSON-LD export of the HTD skill `grill-test-case` (v0.1, migrated; and the v0.2 export) | 0 violations; warnings are gaps of the export |
+| `examples/lightdimmer/` | JSON-LD export of the HTD skill `grill-test-case` (v0.1, migrated); the skill's current export (`../skills/grill-test-case/examples/`, test description and configurations) is tested in place by `tests/test_skill.py` | 0 violations; warnings are gaps of the export |
 | `examples/gdrts/` | `../Examples/GDRTS_Time-Delay_Case` (DEMO2), text first; as RDF and as JSON (`gdrts-description.json`) | clean |
 | `examples/menb/` | `../Examples/Multi-Energy-Benchmark` and the PreCISE documentation of the ERIGrid 2.0 multi-energy network benchmark | 0 violations, warnings in `GAPS.md` |
+
+## Changes
+
+### 0.2.0 (2026-12-02)
+
+Since the OSMSES 2026 draft (v0.1, 2026, https://doi.org/10.5281/zenodo.18868542). The namespace
+`https://w3id.org/erigrid/htd-o#` is unchanged.
+
+- **Modules.** The ontology `htd-o.ttl` imports `core` and `uncertainty` (USAT uncertainty factors refining
+  variability attributes), each with SHACL shapes. Version IRIs `…/0.2.0`.
+- **References point from detail to parent** (`forPoI`, `forCriterion`, `forMetric`, Test Specification
+  `dcterms:isPartOf` Test Case). This reverses v0.1's `hasTestCriteria`, `hasTargetMetric`,
+  `hasVariabilityAttribute`, `hasQualityAttribute` and `dcterms:hasPart`.
+- **Renamed:** `HolisticTestCase` → `TestCase`, `TestCriteria` → `TestCriterion`, `hasPoIType` → `poiKind`.
+- **Text first.** Every template field takes a literal. A field may also carry a structured target and a status
+  through `htd:FieldValue`.
+- **Statuses** are individuals (`htd:Seed` … `htd:Parked`). `htd:version` (major.minor) gives the artefact
+  maturity: 0.x concept, 1.x test design, 2.x post test.
+- **System configurations.** The SC types (UC-GSC … RI-GSC) and artefacts are kept. HTD-O names no system
+  configuration ontology; SCM-O and similar ontologies link to HTD-O from their side.
+- **Rules** H01–H19 and U01 (table above), as SHACL shapes and Python checks.
+- **Domains and ranges** are documented with `schema:domainIncludes` / `schema:rangeIncludes`.
+- **v0.1 terms** stay as `owl:deprecated` with `dcterms:isReplacedBy`.
+- **JSON/YAML schema** for test descriptions (LinkML), with a generated JSON Schema and JSON-LD context;
+  `conforms_to` `https://w3id.org/erigrid/htd-o/schema/test-description/0.2`.
+- **Tooling:** the `htdo` package (validate, JSON/YAML ↔ RDF, v0.1 → v0.2 migration), installable with
+  `pip install ./HTD-O`.
+- **Examples:** LightDimmer, GDRTS and MENB. The export of the HTD skill `grill-test-case`
+  (`../skills/grill-test-case/examples/`) is tested against the schema and rules.
+- **w3id.org:** the registration of the IRIs is prepared in `w3id/`.
 
 ## License
 

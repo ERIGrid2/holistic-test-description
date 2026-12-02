@@ -23,12 +23,6 @@ def test_gdrts_text_first_conforms_without_warnings():
     assert rep.conforms and not rep.results, rep.text()
 
 
-def test_skill_v02_export_conforms_only_photometric_warnings():
-    rep = validate(parse([EX / "lightdimmer/skill-export-v0.2.jsonld"]))
-    assert rep.conforms, rep.text
-    assert {r.rule for r in rep.results} <= {"D05"}
-
-
 def test_menb_test_case_conforms():
     rep = validate(parse([EX / "menb/menb-tc01-v0.2.ttl", EX / "menb/menb-tc01-vas.ttl"]))
     assert rep.conforms, rep.text()

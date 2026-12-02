@@ -14,6 +14,7 @@
   dcterms:description "Describes a test from the test case to the experiment specification, as the ERIGrid Holistic Test Description templates and guideline do: intent and design, not what happened. Modules: core (test case, qualification strategy, test and experiment specifications, field values and statuses) and uncertainty (uncertainty factors refining variability attributes, USAT)."@en ;
   owl:versionInfo "0.2.0" ;
   owl:versionIRI <https://w3id.org/erigrid/htd-o/0.2.0> ;
+  dcterms:issued "2026-12-02"^^xsd:date ;
   owl:priorVersion <https://doi.org/10.5281/zenodo.18868542> ;
   owl:imports <https://w3id.org/erigrid/htd-o/core> , <https://w3id.org/erigrid/htd-o/uncertainty> ;
   vann:preferredNamespacePrefix "htd" ;
