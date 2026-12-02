@@ -1,6 +1,6 @@
 # Output: Test Case, Qualification Strategy, Test Specification outlines
 
-Write one Markdown file, `<TestCaseID>.test-case.md`, in the user's working directory (or where they ask). It has four parts. The same content also goes out as RDF in `<TestCaseID>.test-case.jsonld`, per `JSONLD.md`; use the same labels in both.
+Write one Markdown file, `<TestCaseID>.test-case.md`, in the user's working directory (or where they ask). It has four parts. The same content also goes out machine-readable, per `EXPORT.md`: `<TestCaseID>.test-description.json` (HTD-O) and `<TestCaseID>.configurations.jsonld` (SCM-O). Use the same labels in all three.
 
 ## 1. Test Case
 

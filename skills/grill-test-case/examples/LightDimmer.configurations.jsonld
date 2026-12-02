@@ -1,0 +1,752 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "htd": "https://w3id.org/erigrid/htd-o#",
+    "scm": "https://w3id.org/erigrid/scm-o#",
+    "scmd": "https://w3id.org/erigrid/scm-o/domains#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "graph": "@graph",
+    "name": "rdfs:label",
+    "identifier": "dcterms:identifier",
+    "description": "dcterms:description",
+    "format": "dcterms:format",
+    "value": "rdf:value",
+    "source": {
+      "@id": "dcterms:source",
+      "@type": "@id"
+    },
+    "scType": {
+      "@id": "htd:hasSCType",
+      "@type": "@vocab"
+    },
+    "representations": {
+      "@id": "htd:hasRepresentation",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "representationFormat": {
+      "@id": "htd:representationFormat",
+      "@type": "@vocab"
+    },
+    "conformsToGSC": {
+      "@id": "htd:conformsToGSC",
+      "@type": "@id"
+    },
+    "containerSCType": {
+      "@id": "scm:hasSCType",
+      "@type": "@vocab"
+    },
+    "representsArtifact": {
+      "@id": "scm:representsHTDArtifact",
+      "@type": "@id"
+    },
+    "containerConformsTo": {
+      "@id": "scm:conformsTo",
+      "@type": "@id"
+    },
+    "contains": {
+      "@id": "scm:contains",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "members": {
+      "@id": "scm:member",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "scmIdentifier": "scm:identifier",
+    "sutRole": {
+      "@id": "htd:sutRole",
+      "@type": "@vocab"
+    },
+    "terminals": {
+      "@id": "scm:hasTerminal",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "domain": {
+      "@id": "scm:hasDomain",
+      "@type": "@id"
+    },
+    "parentDomain": {
+      "@id": "scm:parentDomain",
+      "@type": "@id"
+    },
+    "joins": {
+      "@id": "scm:joins",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "allocatedFrom": {
+      "@id": "scm:allocatedFrom",
+      "@type": "@id"
+    },
+    "realizedByAsset": "scm:realizedByAsset",
+    "realiser": {
+      "@id": "scm:realiser",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "realised": {
+      "@id": "scm:realised",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "realizationMode": {
+      "@id": "scm:realizationMode",
+      "@type": "@vocab"
+    },
+    "direction": {
+      "@id": "scm:hasDirection",
+      "@type": "@vocab"
+    },
+    "fillsRole": {
+      "@id": "scm:fillsRole",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "pinsInstance": {
+      "@id": "scm:pinsInstance",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "ld": "urn:erigrid-htd:LightDimmer:"
+  },
+  "graph": [
+    {
+      "id": "ld:SuT",
+      "type": "htd:GenericSystemConfigurationArtifact",
+      "name": "LightDimmer SuT sketch (TC-GSC)",
+      "scType": "htd:TC-GSC",
+      "representations": [
+        "ld:SuT-figure",
+        "ld:SuT-graph"
+      ]
+    },
+    {
+      "id": "ld:SuT-figure",
+      "type": "htd:SCRepresentation",
+      "representationFormat": "htd:Diagram",
+      "format": "text/vnd.mermaid",
+      "value": "---\ntitle: \"TC-GSC: LightDimmer\"\n---\nflowchart LR\n  ss1[\"ss1: LV grid\"] -- \"electrical: 230 V AC\" --> ss2\n  ss2[[\"ss2: Light dimmer (OuI)\"]] -- \"electrical: dimmed AC\" --> ss3[\"ss3: Bulb\"]\n  ss4([\"ss4: User\"]) -- \"haptic: press / hold\" --> ss2\n  ss3 -- \"photometric: light\" --> ss4\n  ss5([\"ss5: Ambient light\"]) -- \"photometric: ambient light\" --> ss4"
+    },
+    {
+      "id": "ld:SuT-graph",
+      "type": [
+        "htd:SCRepresentation",
+        "scm:SystemConfigurationContainer"
+      ],
+      "representationFormat": "htd:RDF_OWL",
+      "representsArtifact": "ld:SuT",
+      "containerSCType": "htd:TC-GSC",
+      "contains": [
+        "ld:SuT-region",
+        "ld:ss1",
+        "ld:ss2",
+        "ld:ss3",
+        "ld:ss4",
+        "ld:ss5",
+        "ld:ss1.t1",
+        "ld:ss2.t1",
+        "ld:ss2.t2",
+        "ld:ss2.t3",
+        "ld:ss3.t1",
+        "ld:ss3.t2",
+        "ld:ss4.t1",
+        "ld:ss4.t2",
+        "ld:ss4.t3",
+        "ld:ss5.t1",
+        "ld:cp1",
+        "ld:cp2",
+        "ld:cp3",
+        "ld:cp4",
+        "ld:cp5",
+        "ld:Haptic",
+        "ld:Photometric"
+      ]
+    },
+    {
+      "id": "ld:SuT-region",
+      "type": "scm:Region",
+      "name": "System under Test",
+      "members": [
+        "ld:ss1",
+        "ld:ss2",
+        "ld:ss3",
+        "ld:ss4",
+        "ld:ss5"
+      ]
+    },
+    {
+      "id": "ld:ss1",
+      "type": "scm:Component",
+      "scmIdentifier": "ss1",
+      "name": "LV grid",
+      "terminals": [
+        "ld:ss1.t1"
+      ]
+    },
+    {
+      "id": "ld:ss2",
+      "type": "scm:Component",
+      "scmIdentifier": "ss2",
+      "name": "Light dimmer",
+      "terminals": [
+        "ld:ss2.t1",
+        "ld:ss2.t2",
+        "ld:ss2.t3"
+      ]
+    },
+    {
+      "id": "ld:ss3",
+      "type": "scm:Component",
+      "scmIdentifier": "ss3",
+      "name": "Bulb",
+      "terminals": [
+        "ld:ss3.t1",
+        "ld:ss3.t2"
+      ]
+    },
+    {
+      "id": "ld:ss4",
+      "type": "scm:Component",
+      "scmIdentifier": "ss4",
+      "name": "User",
+      "sutRole": "htd:Actor",
+      "terminals": [
+        "ld:ss4.t1",
+        "ld:ss4.t2",
+        "ld:ss4.t3"
+      ]
+    },
+    {
+      "id": "ld:ss5",
+      "type": "scm:Component",
+      "scmIdentifier": "ss5",
+      "name": "Ambient light",
+      "sutRole": "htd:Environment",
+      "terminals": [
+        "ld:ss5.t1"
+      ]
+    },
+    {
+      "id": "ld:ss1.t1",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:ss2.t1",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:ss2.t2",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:ss2.t3",
+      "type": "scm:Terminal",
+      "domain": "ld:Haptic"
+    },
+    {
+      "id": "ld:ss3.t1",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:ss3.t2",
+      "type": "scm:Terminal",
+      "domain": "ld:Photometric",
+      "direction": "scm:Outwards"
+    },
+    {
+      "id": "ld:ss4.t1",
+      "type": "scm:Terminal",
+      "domain": "ld:Haptic"
+    },
+    {
+      "id": "ld:ss4.t2",
+      "type": "scm:Terminal",
+      "domain": "ld:Photometric",
+      "direction": "scm:Inwards"
+    },
+    {
+      "id": "ld:ss4.t3",
+      "type": "scm:Terminal",
+      "domain": "ld:Photometric",
+      "direction": "scm:Inwards"
+    },
+    {
+      "id": "ld:ss5.t1",
+      "type": "scm:Terminal",
+      "domain": "ld:Photometric",
+      "direction": "scm:Outwards"
+    },
+    {
+      "id": "ld:cp1",
+      "type": "scm:ConnectionPoint",
+      "name": "electrical: 230 V AC",
+      "joins": [
+        "ld:ss1.t1",
+        "ld:ss2.t1"
+      ]
+    },
+    {
+      "id": "ld:cp2",
+      "type": "scm:ConnectionPoint",
+      "name": "electrical: dimmed AC",
+      "joins": [
+        "ld:ss2.t2",
+        "ld:ss3.t1"
+      ]
+    },
+    {
+      "id": "ld:cp3",
+      "type": "scm:ConnectionPoint",
+      "name": "haptic: press / hold",
+      "joins": [
+        "ld:ss4.t1",
+        "ld:ss2.t3"
+      ]
+    },
+    {
+      "id": "ld:cp4",
+      "type": "scm:ConnectionPoint",
+      "name": "photometric: light",
+      "joins": [
+        "ld:ss3.t2",
+        "ld:ss4.t2"
+      ]
+    },
+    {
+      "id": "ld:cp5",
+      "type": "scm:ConnectionPoint",
+      "name": "photometric: ambient light",
+      "joins": [
+        "ld:ss5.t1",
+        "ld:ss4.t3"
+      ]
+    },
+    {
+      "id": "ld:Haptic",
+      "type": "scm:Domain",
+      "name": "Haptic",
+      "parentDomain": "scmd:Mechanical"
+    },
+    {
+      "id": "ld:Photometric",
+      "type": "scm:Domain",
+      "name": "Photometric",
+      "parentDomain": "scmd:Radiation"
+    },
+    {
+      "id": "ld:TS3-SC",
+      "type": "htd:SpecificSystemConfigurationArtifact",
+      "name": "TS-SC: LightDimmer.TS3",
+      "scType": "htd:TS-SC",
+      "conformsToGSC": "ld:SuT",
+      "representations": [
+        "ld:TS3-SC-figure",
+        "ld:TS3-SC-graph"
+      ]
+    },
+    {
+      "id": "ld:TS3-SC-figure",
+      "type": "htd:SCRepresentation",
+      "representationFormat": "htd:Diagram",
+      "format": "text/vnd.mermaid",
+      "value": "---\ntitle: \"TS-SC: LightDimmer.TS3\"\n---\nflowchart LR\n  ss1[\"ss1: LV supply 240 V / 50 Hz\"] -- \"electrical: 240 V AC\" --> ss2\n  ss2[[\"ss2: Light dimmer (OuI)\"]] -- \"electrical: dimmed AC\" --> ss3[\"ss3: Bulb under test\"]\n  ss4([\"ss4: Operator\"]) -- \"haptic: tap / hold\" --> ss2\n  ss3 -- \"photometric: light\" --> ss4"
+    },
+    {
+      "id": "ld:TS3-SC-graph",
+      "type": [
+        "htd:SCRepresentation",
+        "scm:SystemConfigurationContainer"
+      ],
+      "representationFormat": "htd:RDF_OWL",
+      "representsArtifact": "ld:TS3-SC",
+      "containerSCType": "htd:TS-SC",
+      "containerConformsTo": "ld:SuT-graph",
+      "contains": [
+        "ld:TS3-SC.user",
+        "ld:TS3-SC.bulb",
+        "ld:TS3-SC.dimmer",
+        "ld:TS3-SC.grid",
+        "ld:TS3-SC.grid.t1",
+        "ld:TS3-SC.dimmer.t1",
+        "ld:TS3-SC.cp1",
+        "ld:TS3-SC.dimmer.t2",
+        "ld:TS3-SC.bulb.t1",
+        "ld:TS3-SC.cp2",
+        "ld:TS3-SC.user.t1",
+        "ld:TS3-SC.dimmer.t3",
+        "ld:TS3-SC.cp3",
+        "ld:TS3-SC.bulb.t2",
+        "ld:TS3-SC.user.t2",
+        "ld:TS3-SC.cp4"
+      ]
+    },
+    {
+      "id": "ld:TS3-SC.grid",
+      "type": "scm:Component",
+      "scmIdentifier": "ss1",
+      "name": "LV supply, 240 V / 50 Hz, single phase",
+      "terminals": [
+        "ld:TS3-SC.grid.t1"
+      ],
+      "fillsRole": [
+        "ld:ss1"
+      ]
+    },
+    {
+      "id": "ld:TS3-SC.dimmer",
+      "type": "scm:Component",
+      "scmIdentifier": "ss2",
+      "name": "Light dimmer (OuI)",
+      "terminals": [
+        "ld:TS3-SC.dimmer.t1",
+        "ld:TS3-SC.dimmer.t2",
+        "ld:TS3-SC.dimmer.t3"
+      ],
+      "fillsRole": [
+        "ld:ss2"
+      ]
+    },
+    {
+      "id": "ld:TS3-SC.bulb",
+      "type": "scm:Component",
+      "scmIdentifier": "ss3",
+      "name": "Bulb under test, one sample per run (type and sample per VA3, VA4)",
+      "terminals": [
+        "ld:TS3-SC.bulb.t1",
+        "ld:TS3-SC.bulb.t2"
+      ],
+      "fillsRole": [
+        "ld:ss3"
+      ]
+    },
+    {
+      "id": "ld:TS3-SC.user",
+      "type": "scm:Component",
+      "scmIdentifier": "ss4",
+      "name": "Operator pressing the button (tap / hold sequence of the test design)",
+      "terminals": [
+        "ld:TS3-SC.user.t1",
+        "ld:TS3-SC.user.t2"
+      ],
+      "sutRole": "htd:Actor",
+      "fillsRole": [
+        "ld:ss4"
+      ]
+    },
+    {
+      "id": "ld:TS3-SC.grid.t1",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:TS3-SC.dimmer.t1",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:TS3-SC.cp1",
+      "type": "scm:ConnectionPoint",
+      "name": "electrical: 240 V AC",
+      "joins": [
+        "ld:TS3-SC.grid.t1",
+        "ld:TS3-SC.dimmer.t1"
+      ]
+    },
+    {
+      "id": "ld:TS3-SC.dimmer.t2",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:TS3-SC.bulb.t1",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:TS3-SC.cp2",
+      "type": "scm:ConnectionPoint",
+      "name": "electrical: dimmed AC",
+      "joins": [
+        "ld:TS3-SC.dimmer.t2",
+        "ld:TS3-SC.bulb.t1"
+      ]
+    },
+    {
+      "id": "ld:TS3-SC.user.t1",
+      "type": "scm:Terminal",
+      "domain": "ld:Haptic"
+    },
+    {
+      "id": "ld:TS3-SC.dimmer.t3",
+      "type": "scm:Terminal",
+      "domain": "ld:Haptic"
+    },
+    {
+      "id": "ld:TS3-SC.cp3",
+      "type": "scm:ConnectionPoint",
+      "name": "haptic: tap / hold",
+      "joins": [
+        "ld:TS3-SC.user.t1",
+        "ld:TS3-SC.dimmer.t3"
+      ]
+    },
+    {
+      "id": "ld:TS3-SC.bulb.t2",
+      "type": "scm:Terminal",
+      "domain": "ld:Photometric",
+      "direction": "scm:Outwards"
+    },
+    {
+      "id": "ld:TS3-SC.user.t2",
+      "type": "scm:Terminal",
+      "domain": "ld:Photometric",
+      "direction": "scm:Inwards"
+    },
+    {
+      "id": "ld:TS3-SC.cp4",
+      "type": "scm:ConnectionPoint",
+      "name": "photometric: light",
+      "joins": [
+        "ld:TS3-SC.bulb.t2",
+        "ld:TS3-SC.user.t2"
+      ]
+    },
+    {
+      "id": "ld:TS3-LED-ESC",
+      "type": "htd:SpecificSystemConfigurationArtifact",
+      "name": "E-SC: LightDimmer.TS3.LED",
+      "scType": "htd:E-SC",
+      "representations": [
+        "ld:TS3-LED-ESC-graph"
+      ]
+    },
+    {
+      "id": "ld:TS3-LED-ESC-graph",
+      "type": [
+        "htd:SCRepresentation",
+        "scm:SystemConfigurationContainer"
+      ],
+      "representationFormat": "htd:RDF_OWL",
+      "representsArtifact": "ld:TS3-LED-ESC",
+      "containerSCType": "htd:E-SC",
+      "contains": [
+        "ld:TS3-LED-ESC.meter",
+        "ld:TS3-LED-ESC.operator",
+        "ld:TS3-LED-ESC.bulb",
+        "ld:TS3-LED-ESC.dimmer",
+        "ld:TS3-LED-ESC.plug",
+        "ld:TS3-LED-ESC.plug.t1",
+        "ld:TS3-LED-ESC.dimmer.t1",
+        "ld:TS3-LED-ESC.cp1",
+        "ld:TS3-LED-ESC.dimmer.t2",
+        "ld:TS3-LED-ESC.bulb.t1",
+        "ld:TS3-LED-ESC.cp2",
+        "ld:TS3-LED-ESC.operator.t1",
+        "ld:TS3-LED-ESC.dimmer.t3",
+        "ld:TS3-LED-ESC.cp3",
+        "ld:TS3-LED-ESC.bulb.t2",
+        "ld:TS3-LED-ESC.operator.t2",
+        "ld:TS3-LED-ESC.meter.t1",
+        "ld:TS3-LED-ESC.cp4",
+        "ld:TS3-LED-ESC.real-plug",
+        "ld:TS3-LED-ESC.real-dimmer",
+        "ld:TS3-LED-ESC.real-bulb",
+        "ld:TS3-LED-ESC.real-operator"
+      ]
+    },
+    {
+      "id": "ld:TS3-LED-ESC.plug",
+      "type": "scm:Component",
+      "scmIdentifier": "plug",
+      "name": "Grid: 240 V wall plug",
+      "terminals": [
+        "ld:TS3-LED-ESC.plug.t1"
+      ]
+    },
+    {
+      "id": "ld:TS3-LED-ESC.dimmer",
+      "type": "scm:Component",
+      "scmIdentifier": "dimmer",
+      "name": "Light dimmer switch: Biard 1 Gang White Glass Designer Touch Light Switch",
+      "terminals": [
+        "ld:TS3-LED-ESC.dimmer.t1",
+        "ld:TS3-LED-ESC.dimmer.t2",
+        "ld:TS3-LED-ESC.dimmer.t3"
+      ]
+    },
+    {
+      "id": "ld:TS3-LED-ESC.bulb",
+      "type": "scm:Component",
+      "scmIdentifier": "bulb",
+      "name": "Bulb: Ikea LEDARE 600 lm E14",
+      "terminals": [
+        "ld:TS3-LED-ESC.bulb.t1",
+        "ld:TS3-LED-ESC.bulb.t2"
+      ]
+    },
+    {
+      "id": "ld:TS3-LED-ESC.operator",
+      "type": "scm:Component",
+      "scmIdentifier": "operator",
+      "name": "Lab operator",
+      "terminals": [
+        "ld:TS3-LED-ESC.operator.t1",
+        "ld:TS3-LED-ESC.operator.t2"
+      ]
+    },
+    {
+      "id": "ld:TS3-LED-ESC.meter",
+      "type": [
+        "scm:Component",
+        "scm:InterfacingComponent"
+      ],
+      "scmIdentifier": "meter",
+      "name": "Light meter: Extech HD450",
+      "terminals": [
+        "ld:TS3-LED-ESC.meter.t1"
+      ],
+      "description": "RI component: measures TM1 (brightness). Calibrated to +/- 5 %."
+    },
+    {
+      "id": "ld:TS3-LED-ESC.plug.t1",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:TS3-LED-ESC.dimmer.t1",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:TS3-LED-ESC.cp1",
+      "type": "scm:ConnectionPoint",
+      "name": "electrical: 240 V AC",
+      "joins": [
+        "ld:TS3-LED-ESC.plug.t1",
+        "ld:TS3-LED-ESC.dimmer.t1"
+      ]
+    },
+    {
+      "id": "ld:TS3-LED-ESC.dimmer.t2",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:TS3-LED-ESC.bulb.t1",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:TS3-LED-ESC.cp2",
+      "type": "scm:ConnectionPoint",
+      "name": "electrical: dimmed AC",
+      "joins": [
+        "ld:TS3-LED-ESC.dimmer.t2",
+        "ld:TS3-LED-ESC.bulb.t1"
+      ]
+    },
+    {
+      "id": "ld:TS3-LED-ESC.operator.t1",
+      "type": "scm:Terminal",
+      "domain": "ld:Haptic"
+    },
+    {
+      "id": "ld:TS3-LED-ESC.dimmer.t3",
+      "type": "scm:Terminal",
+      "domain": "ld:Haptic"
+    },
+    {
+      "id": "ld:TS3-LED-ESC.cp3",
+      "type": "scm:ConnectionPoint",
+      "name": "haptic: tap / hold",
+      "joins": [
+        "ld:TS3-LED-ESC.operator.t1",
+        "ld:TS3-LED-ESC.dimmer.t3"
+      ]
+    },
+    {
+      "id": "ld:TS3-LED-ESC.bulb.t2",
+      "type": "scm:Terminal",
+      "domain": "ld:Photometric",
+      "direction": "scm:Outwards"
+    },
+    {
+      "id": "ld:TS3-LED-ESC.operator.t2",
+      "type": "scm:Terminal",
+      "domain": "ld:Photometric",
+      "direction": "scm:Inwards"
+    },
+    {
+      "id": "ld:TS3-LED-ESC.meter.t1",
+      "type": "scm:Terminal",
+      "domain": "ld:Photometric",
+      "direction": "scm:Inwards"
+    },
+    {
+      "id": "ld:TS3-LED-ESC.cp4",
+      "type": "scm:ConnectionPoint",
+      "name": "photometric: light",
+      "joins": [
+        "ld:TS3-LED-ESC.bulb.t2",
+        "ld:TS3-LED-ESC.operator.t2",
+        "ld:TS3-LED-ESC.meter.t1"
+      ]
+    },
+    {
+      "id": "ld:TS3-LED-ESC.real-plug",
+      "type": "scm:Realization",
+      "realiser": [
+        "ld:TS3-LED-ESC.plug"
+      ],
+      "realised": [
+        "ld:TS3-SC.grid"
+      ],
+      "realizationMode": "scm:Physical"
+    },
+    {
+      "id": "ld:TS3-LED-ESC.real-dimmer",
+      "type": "scm:Realization",
+      "realiser": [
+        "ld:TS3-LED-ESC.dimmer"
+      ],
+      "realised": [
+        "ld:TS3-SC.dimmer"
+      ],
+      "realizationMode": "scm:Physical"
+    },
+    {
+      "id": "ld:TS3-LED-ESC.real-bulb",
+      "type": "scm:Realization",
+      "realiser": [
+        "ld:TS3-LED-ESC.bulb"
+      ],
+      "realised": [
+        "ld:TS3-SC.bulb"
+      ],
+      "realizationMode": "scm:Physical"
+    },
+    {
+      "id": "ld:TS3-LED-ESC.real-operator",
+      "type": "scm:Realization",
+      "realiser": [
+        "ld:TS3-LED-ESC.operator"
+      ],
+      "realised": [
+        "ld:TS3-SC.user"
+      ],
+      "realizationMode": "scm:Physical"
+    }
+  ]
+}

@@ -60,4 +60,4 @@ Work through the steps in `QUALIFICATION.md`. Done when every mapping check pass
 
 ## Done
 
-Show the final Test Case, mapping matrix and Test Specification outlines, and ask the user to confirm they reflect a shared understanding. Only after they confirm, write the Markdown output described in [`HANDOFF.md`](HANDOFF.md) and, beside it, the JSON-LD export described in [`JSONLD.md`](JSONLD.md).
+Show the final Test Case, mapping matrix and Test Specification outlines, and ask the user to confirm they reflect a shared understanding. Only after they confirm, write the Markdown output described in [`HANDOFF.md`](HANDOFF.md) and, beside it, the machine-readable export described in [`EXPORT.md`](EXPORT.md): an HTD-O test description (JSON) and its SCM-O configurations (JSON-LD). Those two files are the input of the Test Specification step, which runs in a separate agent; end by naming them as that input.

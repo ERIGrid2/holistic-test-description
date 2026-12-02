@@ -1,0 +1,119 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "htd": "https://w3id.org/erigrid/htd-o#",
+    "scm": "https://w3id.org/erigrid/scm-o#",
+    "scmd": "https://w3id.org/erigrid/scm-o/domains#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "graph": "@graph",
+    "name": "rdfs:label",
+    "identifier": "dcterms:identifier",
+    "description": "dcterms:description",
+    "format": "dcterms:format",
+    "value": "rdf:value",
+    "source": {
+      "@id": "dcterms:source",
+      "@type": "@id"
+    },
+    "scType": {
+      "@id": "htd:hasSCType",
+      "@type": "@vocab"
+    },
+    "representations": {
+      "@id": "htd:hasRepresentation",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "representationFormat": {
+      "@id": "htd:representationFormat",
+      "@type": "@vocab"
+    },
+    "conformsToGSC": {
+      "@id": "htd:conformsToGSC",
+      "@type": "@id"
+    },
+    "containerSCType": {
+      "@id": "scm:hasSCType",
+      "@type": "@vocab"
+    },
+    "representsArtifact": {
+      "@id": "scm:representsHTDArtifact",
+      "@type": "@id"
+    },
+    "containerConformsTo": {
+      "@id": "scm:conformsTo",
+      "@type": "@id"
+    },
+    "contains": {
+      "@id": "scm:contains",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "members": {
+      "@id": "scm:member",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "scmIdentifier": "scm:identifier",
+    "sutRole": {
+      "@id": "htd:sutRole",
+      "@type": "@vocab"
+    },
+    "terminals": {
+      "@id": "scm:hasTerminal",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "domain": {
+      "@id": "scm:hasDomain",
+      "@type": "@id"
+    },
+    "parentDomain": {
+      "@id": "scm:parentDomain",
+      "@type": "@id"
+    },
+    "joins": {
+      "@id": "scm:joins",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "allocatedFrom": {
+      "@id": "scm:allocatedFrom",
+      "@type": "@id"
+    },
+    "realizedByAsset": "scm:realizedByAsset",
+    "realiser": {
+      "@id": "scm:realiser",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "realised": {
+      "@id": "scm:realised",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "realizationMode": {
+      "@id": "scm:realizationMode",
+      "@type": "@vocab"
+    },
+    "direction": {
+      "@id": "scm:hasDirection",
+      "@type": "@vocab"
+    },
+    "fillsRole": {
+      "@id": "scm:fillsRole",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "pinsInstance": {
+      "@id": "scm:pinsInstance",
+      "@type": "@id",
+      "@container": "@set"
+    }
+  }
+}

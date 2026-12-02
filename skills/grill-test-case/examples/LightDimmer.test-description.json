@@ -1,0 +1,510 @@
+{
+  "id": "ld:description",
+  "conforms_to": "https://w3id.org/erigrid/htd-o/schema/test-description/0.2",
+  "contributor": "Tue V. Jensen",
+  "created": "2026-11-21",
+  "prefixes": {
+    "ld": "urn:erigrid-htd:LightDimmer:",
+    "scmd": "https://w3id.org/erigrid/scm-o/domains#"
+  },
+  "test_cases": [
+    {
+      "id": "ld:TC",
+      "name": "Light Dimmer",
+      "identifier": "LightDimmer",
+      "description": "Illustrative export of the LightDimmer example (Examples/BASIC_Light_Dimmer), restructured by the grill-test-case skill. Thresholds marked htd:Assumed are not in the original example.",
+      "project": "Distributed controller course",
+      "version": "0.2",
+      "narrative": "A push-button light dimmer is marketed as working with any bulb on the market and being easy to operate for all users. This test case verifies that its switching, dimming and memory functions work as specified, characterizes how its dimming performance varies across LED and incandescent bulbs, and validates that users with different dexterity can operate it comfortably.",
+      "objects_under_investigation": [
+        "ss2: Light dimmer"
+      ],
+      "objects_under_investigation_ref": [
+        "ld:ss2"
+      ],
+      "domains_under_investigation": [
+        "electrical (LV)",
+        "haptic",
+        "photometric"
+      ],
+      "domains_under_investigation_ref": [
+        "scmd:LV",
+        "ld:Haptic",
+        "ld:Photometric"
+      ],
+      "system_under_test": "LV grid, light dimmer (OuI), bulb, user (actor), ambient light (environment); see the TC-GSC sketch",
+      "system_under_test_ref": "ld:SuT-region",
+      "functions_under_investigation": [
+        "ld:FuI1",
+        "ld:FuI2",
+        "ld:FuI3"
+      ],
+      "functions_under_test": [
+        "ld:FuI1",
+        "ld:FuI2",
+        "ld:FuI3",
+        "ld:FuT4",
+        "ld:FuT5"
+      ],
+      "purposes": [
+        "ld:PoI1",
+        "ld:PoI2",
+        "ld:PoI3"
+      ],
+      "qualification_strategy": "ld:QS"
+    }
+  ],
+  "functions": [
+    {
+      "id": "ld:FuI1",
+      "name": "Toggle",
+      "identifier": "FuI1",
+      "specification": "A single tap toggles the light between on and off.",
+      "realised_by": [
+        "ss2: Light dimmer"
+      ],
+      "realised_by_ref": [
+        "ld:ss2"
+      ]
+    },
+    {
+      "id": "ld:FuI2",
+      "name": "Dim / brighten",
+      "identifier": "FuI2",
+      "specification": "While on, a long hold first dims, then brightens the light.",
+      "realised_by": [
+        "ss2: Light dimmer"
+      ],
+      "realised_by_ref": [
+        "ld:ss2"
+      ]
+    },
+    {
+      "id": "ld:FuI3",
+      "name": "Level memory",
+      "identifier": "FuI3",
+      "specification": "When turned on, the light resumes its previous dimming level.",
+      "realised_by": [
+        "ss2: Light dimmer"
+      ],
+      "realised_by_ref": [
+        "ld:ss2"
+      ]
+    },
+    {
+      "id": "ld:FuT4",
+      "name": "Bulb light emission",
+      "identifier": "FuT4",
+      "realised_by": [
+        "ss3: Bulb"
+      ],
+      "realised_by_ref": [
+        "ld:ss3"
+      ]
+    },
+    {
+      "id": "ld:FuT5",
+      "name": "LV supply",
+      "identifier": "FuT5",
+      "realised_by": [
+        "ss1: LV grid"
+      ],
+      "realised_by_ref": [
+        "ld:ss1"
+      ]
+    }
+  ],
+  "purposes": [
+    {
+      "id": "ld:PoI1",
+      "name": "Verify that the dimmer's toggle, dim/brighten and level-memory functions operate as specified.",
+      "identifier": "PoI1",
+      "status": "settled",
+      "kind": "verification",
+      "concerns_function": [
+        "ld:FuI1",
+        "ld:FuI2",
+        "ld:FuI3"
+      ],
+      "concerns_object": [
+        "ss2: Light dimmer"
+      ]
+    },
+    {
+      "id": "ld:PoI2",
+      "name": "Characterize how the dimming performance varies across LED and incandescent bulbs.",
+      "identifier": "PoI2",
+      "status": "settled",
+      "kind": "characterization",
+      "concerns_function": [
+        "ld:FuI2",
+        "ld:FuT4"
+      ],
+      "concerns_object": [
+        "ss2: Light dimmer"
+      ],
+      "depends_on": [
+        "ld:PoI1"
+      ]
+    },
+    {
+      "id": "ld:PoI3",
+      "name": "Validate that users with different dexterity can operate the switch comfortably.",
+      "identifier": "PoI3",
+      "status": "settled",
+      "kind": "validation",
+      "concerns_function": [
+        "ld:FuI1",
+        "ld:FuI2"
+      ],
+      "concerns_object": [
+        "ss2: Light dimmer"
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "ld:TCR1a",
+      "name": "On/off state and restored level are correct",
+      "identifier": "TCR1a",
+      "for_poi": "ld:PoI1",
+      "judges_property_of": "ss2: Light dimmer"
+    },
+    {
+      "id": "ld:TCR1b",
+      "name": "Dimming range per bulb, relative to its undimmed baseline",
+      "identifier": "TCR1b",
+      "for_poi": "ld:PoI2",
+      "judges_property_of": "ss2: Light dimmer",
+      "combination_rule": "TM2 = dimmed brightness from TS3 divided by baseline brightness from TS1, per bulb sample; pooled per bulb type."
+    },
+    {
+      "id": "ld:TCR2",
+      "name": "Flicker per bulb and dimming level",
+      "identifier": "TCR2",
+      "for_poi": "ld:PoI2",
+      "judges_property_of": "ss3: Bulb"
+    },
+    {
+      "id": "ld:TCR3",
+      "name": "Touch feedback and click sound are acceptable",
+      "identifier": "TCR3",
+      "for_poi": "ld:PoI3",
+      "judges_property_of": "ss2: Light dimmer"
+    }
+  ],
+  "target_metrics": [
+    {
+      "id": "ld:TM1",
+      "name": "Brightness",
+      "identifier": "TM1",
+      "for_criterion": [
+        "ld:TCR1a",
+        "ld:TCR1b"
+      ],
+      "measurement_type": "quantitative",
+      "unit": "lm"
+    },
+    {
+      "id": "ld:TM2",
+      "name": "Relative dimming range",
+      "identifier": "TM2",
+      "for_criterion": [
+        "ld:TCR1b"
+      ],
+      "measurement_type": "quantitative",
+      "unit": "%"
+    },
+    {
+      "id": "ld:TM3",
+      "name": "Short-term light flicker Pst_LM (IEC TR 61547-1)",
+      "identifier": "TM3",
+      "for_criterion": [
+        "ld:TCR2"
+      ],
+      "measurement_type": "quantitative",
+      "unit": "1"
+    },
+    {
+      "id": "ld:TM4",
+      "name": "Haptic satisfaction score",
+      "identifier": "TM4",
+      "for_criterion": [
+        "ld:TCR3"
+      ],
+      "measurement_type": "qualitative",
+      "unit": "Likert 1-5"
+    }
+  ],
+  "variability_attributes": [
+    {
+      "id": "ld:VA1",
+      "name": "LV supply voltage",
+      "identifier": "VA1",
+      "for_poi": [
+        "ld:PoI2"
+      ],
+      "controllability": "uncontrollable",
+      "variability_range": "normal(mean = nominal, sd = 5 % of nominal)",
+      "acts_on": [
+        "ss1: LV grid"
+      ],
+      "acts_on_ref": [
+        "ld:ss1"
+      ]
+    },
+    {
+      "id": "ld:VA2",
+      "name": "Ambient light",
+      "identifier": "VA2",
+      "for_poi": [
+        "ld:PoI2"
+      ],
+      "controllability": "uncontrollable",
+      "variability_range": "[100, 1000] W/m2 equivalent irradiance",
+      "acts_on": [
+        "ss5: Ambient light"
+      ],
+      "acts_on_ref": [
+        "ld:ss5"
+      ]
+    },
+    {
+      "id": "ld:VA3",
+      "name": "Bulb type",
+      "identifier": "VA3",
+      "for_poi": [
+        "ld:PoI1",
+        "ld:PoI2"
+      ],
+      "controllability": "controllable",
+      "variability_range": "{incandescent, LED}",
+      "acts_on": [
+        "ss3: Bulb"
+      ],
+      "acts_on_ref": [
+        "ld:ss3"
+      ]
+    },
+    {
+      "id": "ld:VA4",
+      "name": "Bulb sample within type",
+      "identifier": "VA4",
+      "for_poi": [
+        "ld:PoI2"
+      ],
+      "controllability": "uncontrollable",
+      "variability_range": "normal around nominal ratings",
+      "acts_on": [
+        "ss3: Bulb"
+      ],
+      "acts_on_ref": [
+        "ld:ss3"
+      ]
+    },
+    {
+      "id": "ld:VA5",
+      "name": "User press force and switching frequency",
+      "identifier": "VA5",
+      "for_poi": [
+        "ld:PoI3"
+      ],
+      "controllability": "controllable",
+      "variability_range": "users sampled across 3 sigma of the population distribution",
+      "acts_on": [
+        "ss4: User"
+      ],
+      "acts_on_ref": [
+        "ld:ss4"
+      ]
+    }
+  ],
+  "quality_attributes": [
+    {
+      "id": "ld:QA1",
+      "identifier": "QA1",
+      "for_metric": "ld:TM1",
+      "threshold": "restored brightness within +/- 5 % of the level before switch-off",
+      "threshold_provenance": "assumed"
+    },
+    {
+      "id": "ld:QA2",
+      "identifier": "QA2",
+      "for_metric": "ld:TM2",
+      "result_quality": "95 % confidence interval per bulb type; p < 0.05 for differences between types"
+    },
+    {
+      "id": "ld:QA3",
+      "identifier": "QA3",
+      "for_metric": "ld:TM4",
+      "threshold": "at least 80 % of users rate >= 4",
+      "threshold_provenance": "assumed"
+    },
+    {
+      "id": "ld:QA4",
+      "identifier": "QA4",
+      "for_metric": "ld:TM3",
+      "result_quality": "Pst_LM per bulb type and dimming level, 95 % confidence interval over bulb samples"
+    }
+  ],
+  "qualification_strategies": [
+    {
+      "id": "ld:QS",
+      "description": "Bulb baselines (TS1) and functional verification (TS2) run in parallel. TS2 must pass before the bulb compatibility characterization (TS3) and the haptic user study (TS4). The dimming range combines TS3 with the TS1 baselines; flicker and haptic acceptance are qualified by TS3 and TS4 alone.",
+      "identifier": "QS",
+      "version": "0.2"
+    }
+  ],
+  "test_specifications": [
+    {
+      "id": "ld:TS1",
+      "name": "Characterize undimmed baseline brightness and flicker of each bulb sample",
+      "identifier": "LightDimmer.TS1",
+      "status": "seed",
+      "version": "0.1",
+      "test_case": "ld:TC",
+      "test_object": [
+        "ss3: Bulb"
+      ],
+      "test_object_ref": [
+        "ld:ss3"
+      ],
+      "testing_approach": "hardware lab test, bulb on nominal supply without dimmer",
+      "target_measures": [
+        "ld:TM1",
+        "ld:TM3"
+      ],
+      "rationale": "Separates the dimmer's effect from bulb-to-bulb variation; feeds TS3.",
+      "uncertainty_sources": [
+        "VA1: LV supply voltage",
+        "VA2: Ambient light",
+        "VA4: Bulb sample within type"
+      ],
+      "varies_attribute": [
+        "ld:VA3",
+        "ld:VA4"
+      ],
+      "contributes_to": [
+        "ld:TCR1b"
+      ],
+      "prerequisite_for": [
+        "ld:TS3"
+      ],
+      "precedes": [
+        "ld:TS3"
+      ]
+    },
+    {
+      "id": "ld:TS2",
+      "name": "Verify toggle, dim/brighten and level memory of the dimmer",
+      "identifier": "LightDimmer.TS2",
+      "status": "seed",
+      "version": "0.1",
+      "test_case": "ld:TC",
+      "test_object": [
+        "ss2: Light dimmer"
+      ],
+      "test_object_ref": [
+        "ld:ss2"
+      ],
+      "testing_approach": "hardware lab test with one reference bulb",
+      "target_measures": [
+        "ld:TM1"
+      ],
+      "stopping_criteria": "test complete OR bulb fails to turn on OR bulb fails to dim",
+      "input_parameters": [
+        "user tap / hold sequence"
+      ],
+      "qualifies": [
+        "ld:TCR1a"
+      ],
+      "prerequisite_for": [
+        "ld:TS3",
+        "ld:TS4"
+      ],
+      "precedes": [
+        "ld:TS3",
+        "ld:TS4"
+      ]
+    },
+    {
+      "id": "ld:TS3",
+      "name": "Characterize dimming range and flicker across bulb types",
+      "identifier": "LightDimmer.TS3",
+      "status": "seed",
+      "version": "0.1",
+      "test_case": "ld:TC",
+      "test_object": [
+        "ss2: Light dimmer"
+      ],
+      "test_object_ref": [
+        "ld:ss2"
+      ],
+      "testing_approach": "hardware lab test; incandescent and LED as separate experiments",
+      "target_measures": [
+        "ld:TM1",
+        "ld:TM2",
+        "ld:TM3"
+      ],
+      "uncertainty_sources": [
+        "VA1: LV supply voltage",
+        "VA2: Ambient light",
+        "VA4: Bulb sample within type"
+      ],
+      "varies_attribute": [
+        "ld:VA3",
+        "ld:VA4"
+      ],
+      "qualifies": [
+        "ld:TCR2"
+      ],
+      "contributes_to": [
+        "ld:TCR1b"
+      ],
+      "test_system": "TS-SC: LightDimmer.TS3 (LV supply 240 V / 50 Hz, dimmer, bulb under test, operator)",
+      "test_system_ref": "ld:TS3-SC-graph"
+    },
+    {
+      "id": "ld:TS4",
+      "name": "Validate haptic operability with a user panel",
+      "identifier": "LightDimmer.TS4",
+      "status": "seed",
+      "version": "0.1",
+      "test_case": "ld:TC",
+      "test_object": [
+        "ss2: Light dimmer"
+      ],
+      "test_object_ref": [
+        "ld:ss2"
+      ],
+      "testing_approach": "user study with survey",
+      "target_measures": [
+        "ld:TM4"
+      ],
+      "varies_attribute": [
+        "ld:VA5"
+      ],
+      "qualifies": [
+        "ld:TCR3"
+      ]
+    }
+  ],
+  "experiment_specifications": [
+    {
+      "id": "ld:TS3-LED",
+      "name": "Characterization of dimming range and flicker with an LED bulb",
+      "identifier": "LightDimmer.TS3.LED",
+      "status": "settled",
+      "version": "1.0",
+      "test_specification": "ld:TS3",
+      "research_infrastructure": "B325-017",
+      "realisation": "hardware",
+      "setup": "240 V wall plug; Biard 1 Gang White Glass Designer Touch Light Switch; Ikea LEDARE 600 lm E14; Extech HD450 light meter; lab operator",
+      "setup_ref": "ld:TS3-LED-ESC-graph",
+      "experiment_design": "The same as the test design in the Test Specification, since it is realizable at the laboratory.",
+      "equipment_precision": "Light meter calibrated to +/- 5 %.",
+      "measurement_uncertainty": "5 % due to the light meter; no other significant uncertainty.",
+      "planned_data_storage": "A checklist is provided and filled in."
+    }
+  ]
+}

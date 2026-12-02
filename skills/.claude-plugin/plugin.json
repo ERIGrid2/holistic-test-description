@@ -1,6 +1,6 @@
 {
   "name": "holistic-test-description",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Skills for writing ERIGrid Holistic Test Descriptions: Test Case, Qualification Strategy and Test Specification outlines.",
   "author": {
     "name": "ERIGrid 2.0"
