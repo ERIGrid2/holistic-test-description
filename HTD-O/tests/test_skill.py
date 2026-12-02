@@ -40,3 +40,16 @@ def test_skill_refs_resolve_in_configurations():
     external = ("scmd:",)          # SCM-O's domain taxonomy, defined by SCM-O
     missing = [r for r in refs if not r.startswith(external) and URIRef(pr.expand(r)) not in defined]
     assert not missing, missing
+
+
+def test_skill_links_stay_inside_the_plugin():
+    """Only skills/ is copied on plugin install: no relative link in it may point outside that folder."""
+    import re
+    plugin = SKILL.parent
+    for md in plugin.rglob("*.md"):
+        for target in re.findall(r"\]\(([^)\s]+)\)", md.read_text(encoding="utf-8")):
+            if re.match(r"[a-z]+:", target) or target.startswith("#"):
+                continue
+            resolved = (md.parent / target.split("#")[0]).resolve()
+            assert resolved.is_relative_to(plugin.resolve()), f"{md.relative_to(plugin)}: {target}"
+            assert resolved.exists(), f"{md.relative_to(plugin)}: {target}"

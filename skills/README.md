@@ -4,7 +4,7 @@ Agent skills that help write ERIGrid Holistic Test Descriptions (HTD) together w
 
 | Skill | What it does |
 |---|---|
-| [`grill-test-case`](grill-test-case/SKILL.md) | Interviews you round by round to fill in a **Test Case**, top-down from a goal or bottom-up from an experiment (lifting the lab setup, E-SC, to the System under Test, TC-GSC): System under Test with a figure first, then typed PoIs, test criteria, metrics, variability and quality attributes. It then builds the **Qualification Strategy**: a mapping of every PoI and Test Criterion to outlined **Test Specifications**, with dependencies and sequencing. Output: one Markdown file with the Test Case, the mapping and seeded Test Specification templates, plus the same content machine-readable: an HTD-O test description (JSON, in the [HTD-O](../HTD-O) test-description schema) and its system configurations (SCM-O JSON-LD). |
+| [`grill-test-case`](grill-test-case/SKILL.md) | Interviews you round by round to fill in a **Test Case**, top-down from a goal or bottom-up from an experiment (lifting the lab setup, E-SC, to the System under Test, TC-GSC): System under Test with a figure first, then typed PoIs, test criteria, metrics, variability and quality attributes. It then builds the **Qualification Strategy**: a mapping of every PoI and Test Criterion to outlined **Test Specifications**, with dependencies and sequencing. Output: one Markdown file with the Test Case, the mapping and seeded Test Specification templates, plus the same content machine-readable: an HTD-O test description (JSON, in the [HTD-O](https://github.com/ERIGrid2/holistic-test-description/tree/master/HTD-O) test-description schema) and its system configurations (SCM-O JSON-LD). |
 
 ## Install
 
@@ -25,10 +25,10 @@ On older versions, add the marketplace first:
 
 Then run the skill with `/holistic-test-description:grill-test-case`, optionally followed by a path to an existing test description (`.docx`) or notes.
 
-To install from a branch other than the default (e.g. to try a branch before it is merged), add the marketplace by Git URL with the branch as the fragment, in a Claude Code prompt or terminal:
+To install from a branch other than the default (e.g. to try a branch before it is merged), add the marketplace by Git URL with the branch name in place of `<branch>`, in a Claude Code prompt or terminal:
 
 ```
-/plugin marketplace add https://github.com/ERIGrid2/holistic-test-description.git#htd-o
+/plugin marketplace add https://github.com/ERIGrid2/holistic-test-description.git#<branch>
 /plugin install holistic-test-description@erigrid-htd
 ```
 
@@ -48,10 +48,10 @@ It is then available as `/grill-test-case`. Other agents that read `SKILL.md` fo
 
 ## Checking the output
 
-`grill-test-case` writes `<ID>.test-description.json` in the HTD-O test-description schema. Validate it with HTD-O's tooling from this repository:
+`grill-test-case` writes `<ID>.test-description.json` in the HTD-O test-description schema. Validate it with HTD-O's tooling, installed from this repository (no checkout needed; in a checkout, `pip install "./HTD-O[schema]"` does the same):
 
 ```bash
-pip install "./HTD-O[schema]"
+pip install "htd-o[schema] @ git+https://github.com/ERIGrid2/holistic-test-description.git#subdirectory=HTD-O"
 htdo-description to-rdf <ID>.test-description.json -o <ID>.ttl   # checks the JSON Schema first
 htdo-validate <ID>.ttl                                           # HTD-O rules H01–H19
 ```

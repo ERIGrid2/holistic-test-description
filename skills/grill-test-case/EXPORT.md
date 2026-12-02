@@ -22,7 +22,7 @@ Worked example (forward planning): [`examples/LightDimmer.test-description.json`
 
 ## The test description (`*.test-description.json`)
 
-Schema: `https://w3id.org/erigrid/htd-o/schema/test-description`, i.e. [`HTD-O/schema/htd-test-description.yaml`](../../HTD-O/schema/htd-test-description.yaml) in this repository, with the JSON Schema and JSON-LD context next to it. HTD-O's own examples (`HTD-O/examples/`) follow the same schema. The schema forbids keys it does not define, so the file has no `@context`; HTD-O's context turns it into JSON-LD when RDF is needed.
+Schema: `https://w3id.org/erigrid/htd-o/schema/test-description`, i.e. [`HTD-O/schema/htd-test-description.yaml`](https://github.com/ERIGrid2/holistic-test-description/blob/master/HTD-O/schema/htd-test-description.yaml) in the ERIGrid2 HTD repository, with the JSON Schema and JSON-LD context next to it. HTD-O's own examples ([`HTD-O/examples/`](https://github.com/ERIGrid2/holistic-test-description/tree/master/HTD-O/examples)) follow the same schema. When installed, this skill folder has no copy of HTD-O: the field rules below and the worked examples are enough to write the file. The schema forbids keys it does not define, so the file has no `@context`; HTD-O's context turns it into JSON-LD when RDF is needed.
 
 - **Root:** `id` (`<p>:description`), `conforms_to` `https://w3id.org/erigrid/htd-o/schema/test-description/0.2`, `contributor`, `created`, `prefixes` (`<p>` = `urn:erigrid-htd:<TestCaseID>:`, plus `scmd` and any prefix used in a `_ref`), then the flat lists `test_cases`, `functions`, `purposes`, `criteria`, `target_metrics`, `variability_attributes`, `quality_attributes`, `qualification_strategies`, `test_specifications`, `experiment_specifications`.
 - **Ids** are CURIEs with the local labels of the Markdown (`<p>:PoI1`, `<p>:TCR1a`, `<p>:TS3`); the label also goes in `identifier`. Nodes link to each other by these ids.
@@ -57,7 +57,7 @@ A JSON-LD graph: `@context` = the object in `scm-o.context.jsonld` plus the pref
 
 ## Check
 
-Install the tooling from this repository with `pip install "./HTD-O[schema]"` (or run it from `HTD-O/` with `python -m …`).
+Install the tooling with `pip install "htd-o[schema] @ git+https://github.com/ERIGrid2/holistic-test-description.git#subdirectory=HTD-O"` (no checkout needed; in a checkout of the repository, `pip install "./HTD-O[schema]"`). If pip or the network is not available, skip to check 4.
 
 1. The description validates against the HTD-O JSON Schema and converts to RDF: `python -m htdo.description to-rdf <ID>.test-description.json -o <ID>.ttl` (it checks the schema first).
 2. `python -m htdo.validate <ID>.ttl`: HTD-O rules H01–H19 (the skill's focus checks).
