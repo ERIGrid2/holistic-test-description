@@ -23,7 +23,7 @@ One block per TS. Start with its outline from `QUALIFICATION.md`, then fill each
 | Reference to Test Case | Test Case ID; PoIs and TCRs covered (with Q/C/P) |
 | Title of Test | The TS subject |
 | Test Rationale | Why this TS exists in the QS: what it qualifies, what it feeds |
-| Specific Test System | The TS-SC: the subset of the SuT figure this TS uses, with concrete values, as its own Mermaid block titled `TS-SC: <TS ID>`, with the TS's OuI double-bordered |
+| Specific Test System | The cut of the SuT figure this TS uses, as its own Mermaid block, with the TS's OuI double-bordered (after phase 0: the reconstructed TS-SC, titled `TS-SC: <TS ID>`) |
 | Target measures | The TMs of the covered TCRs |
 | Input and output parameters | Inputs: controllable VAs and test signals. Outputs: the TMs |
 | Test Design | Which VAs are varied and how; step sequence only if the user gave one |

@@ -461,8 +461,7 @@
       "contributes_to": [
         "ld:TCR1b"
       ],
-      "test_system": "TS-SC: LightDimmer.TS3 (LV supply 240 V / 50 Hz, dimmer, bulb under test, operator)",
-      "test_system_ref": "ld:TS3-SC-graph"
+      "test_system": "Cut of the TC-GSC sketch: ss1 LV grid, ss2 dimmer (OuI), ss3 bulb, ss4 operator; LED and incandescent bulbs as separate experiments"
     },
     {
       "id": "ld:TS4",
@@ -487,24 +486,6 @@
       "qualifies": [
         "ld:TCR3"
       ]
-    }
-  ],
-  "experiment_specifications": [
-    {
-      "id": "ld:TS3-LED",
-      "name": "Characterization of dimming range and flicker with an LED bulb",
-      "identifier": "LightDimmer.TS3.LED",
-      "status": "settled",
-      "version": "1.0",
-      "test_specification": "ld:TS3",
-      "research_infrastructure": "B325-017",
-      "realisation": "hardware",
-      "setup": "240 V wall plug; Biard 1 Gang White Glass Designer Touch Light Switch; Ikea LEDARE 600 lm E14; Extech HD450 light meter; lab operator",
-      "setup_ref": "ld:TS3-LED-ESC-graph",
-      "experiment_design": "The same as the test design in the Test Specification, since it is realizable at the laboratory.",
-      "equipment_precision": "Light meter calibrated to +/- 5 %.",
-      "measurement_uncertainty": "5 % due to the light meter; no other significant uncertainty.",
-      "planned_data_storage": "A checklist is provided and filled in."
     }
   ]
 }

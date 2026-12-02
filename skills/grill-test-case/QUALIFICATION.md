@@ -43,7 +43,7 @@ One block per TS, at outline depth only:
 - **ID and subject**: `<TC>.TS1`, one line.
 - **OuI** (TC OuI or `TC.SuT.ssN`) and the **FuT** exercised.
 - **PoIs and TCRs** covered, with Q/C/P.
-- **Specific test system**: a **TS-SC** that conforms to the TC-GSC, i.e. the subset of SuT roles this TS uses, instantiated with concrete values (drawn as a cut of the SuT figure, titled `TS-SC: <TS ID>`); and the **testing approach** (e.g. hardware lab test, simulation, CHIL, user study).
+- **Specific test system**: the subset of SuT roles this TS uses, drawn as a cut of the SuT figure. It becomes a **TS-SC** (conforming to the TC-GSC, with concrete values) in the Test Specification step; only after phase 0 is it already a TS-SC, read from the material. And the **testing approach** (e.g. hardware lab test, simulation, CHIL, user study).
 - **Key variability**: which VAs are varied here.
 - **Feeds / fed by**: other TSs.
 
