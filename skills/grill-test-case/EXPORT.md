@@ -1,6 +1,6 @@
 # Machine-readable export: HTD-O test description + SCM-O configurations
 
-Beside the Markdown, write two files. They are the input of the next step (the Test Specification skill, run by a separate agent), so they carry everything confirmed in the session and nothing that was not.
+Beside the Markdown, write two files. Tools and later steps (completing the Test Specifications, grounding them in a research infrastructure) read them instead of the conversation, so they carry everything confirmed in the session and nothing that was not.
 
 | File | Content | Format |
 |---|---|---|
@@ -16,13 +16,13 @@ The test description points into the configurations file through its `_ref` slot
 | Top-down, bottom-up (forward planning) | **TC-GSC only**: the SuT sketch and its region | Test Specification seeds with `test_system` as text (a cut of the sketch at most), no `test_system_ref`; no Experiment Specifications |
 | From an experiment (phase 0) | TC-GSC **plus** the TS-SC(s) and E-SC(s) reconstructed in phase 0 | `test_system_ref` → the TS-SC, Experiment Specifications with `setup_ref` → the E-SC; every such node carries the material it was read from in `source`; `described_retrospectively: true` when the experiment has run |
 
-In forward planning a TS-SC needs concrete values and an E-SC a lab, which the next steps decide (the Test Specification step, with a topology generator, and the grounding in a research infrastructure). Phase 0 does not design them: it records what the material shows was set up and tested.
+In forward planning a TS-SC needs concrete values and an E-SC a lab, which are decided when the Test Specification is completed and grounded in a research infrastructure. Phase 0 does not design them: it records what the material shows was set up and tested.
 
 Worked example (forward planning): [`examples/LightDimmer.test-description.json`](examples/LightDimmer.test-description.json) and [`examples/LightDimmer.configurations.jsonld`](examples/LightDimmer.configurations.jsonld). Read both before writing; they are the pattern for the test description and the TC-GSC. The TS-SC and E-SC patterns below apply to phase 0 only.
 
 ## The test description (`*.test-description.json`)
 
-Schema: `https://w3id.org/erigrid/htd-o/schema/test-description` (HTD-O, `HTD-O/schema/htd-test-description.yaml` in the HTD repository; JSON Schema and JSON-LD context next to it). The schema forbids keys it does not define, so the file has no `@context`; HTD-O's context turns it into JSON-LD when RDF is needed.
+Schema: `https://w3id.org/erigrid/htd-o/schema/test-description`, i.e. [`HTD-O/schema/htd-test-description.yaml`](../../HTD-O/schema/htd-test-description.yaml) in this repository, with the JSON Schema and JSON-LD context next to it. HTD-O's own examples (`HTD-O/examples/`) follow the same schema. The schema forbids keys it does not define, so the file has no `@context`; HTD-O's context turns it into JSON-LD when RDF is needed.
 
 - **Root:** `id` (`<p>:description`), `conforms_to` `https://w3id.org/erigrid/htd-o/schema/test-description/0.2`, `contributor`, `created`, `prefixes` (`<p>` = `urn:erigrid-htd:<TestCaseID>:`, plus `scmd` and any prefix used in a `_ref`), then the flat lists `test_cases`, `functions`, `purposes`, `criteria`, `target_metrics`, `variability_attributes`, `quality_attributes`, `qualification_strategies`, `test_specifications`, `experiment_specifications`.
 - **Ids** are CURIEs with the local labels of the Markdown (`<p>:PoI1`, `<p>:TCR1a`, `<p>:TS3`); the label also goes in `identifier`. Nodes link to each other by these ids.
@@ -34,7 +34,7 @@ Schema: `https://w3id.org/erigrid/htd-o/schema/test-description` (HTD-O, `HTD-O/
 - **Test Specifications** are seeds (`status` `seed`, `version` `0.1`), plus every seed field the session produced (`testing_approach`, `rationale`, `target_measures`, `varies_attribute`, `input_parameters`, `output_parameters`, `test_design`, `initial_state`, `state_evolution`, `temporal_resolution`, `uncertainty_sources`, `stopping_criteria`, `ri_mapping`).
 - **Experiment Specifications** only after phase 0, from the material: `test_specification`, `research_infrastructure`, `realisation`, `setup` (text) + `setup_ref` (the E-SC container), `experiment_design`, `setup_uncertainties`, `equipment_precision`, `measurement_uncertainty`, `uncertainty_management`, `planned_data_storage`.
 - **Versions** `major.minor` on Test Case, Qualification Strategy, TS and ES: `0.x` concept, `1.x` test design, `2.x` post test. `described_retrospectively: true` after phase 0 on an experiment that has run.
-- **Control functions.** When the user supplies a machine-readable control function description (an SCM-O `scm:ControlFunction`, the structured form of the ERIGrid2 Control Function template), use its IRI as the `id` of the function node (`scm:ControlFunction` is a kind of `htd:Function`), add its prefix to `prefixes`, and put its identifier in `specification`. Its inputs, outputs and update rates are the Test Specification skill's business; this file only names the function.
+- **Control functions.** When the user supplies a machine-readable control function description (an SCM-O `scm:ControlFunction`, the structured form of the ERIGrid2 Control Function template), use its IRI as the `id` of the function node (`scm:ControlFunction` is a kind of `htd:Function`), add its prefix to `prefixes`, and put its identifier in `specification`. Its inputs, outputs and update rates matter when the Test Specification is completed; this file only names the function.
 
 Leave out fields that are `—` or open, unless the session deferred them (`status` `deferred` + `reason` on the node).
 
@@ -57,9 +57,11 @@ A JSON-LD graph: `@context` = the object in `scm-o.context.jsonld` plus the pref
 
 ## Check
 
+Install the tooling from this repository with `pip install "./HTD-O[schema]"` (or run it from `HTD-O/` with `python -m …`).
+
 1. The description validates against the HTD-O JSON Schema and converts to RDF: `python -m htdo.description to-rdf <ID>.test-description.json -o <ID>.ttl` (it checks the schema first).
 2. `python -m htdo.validate <ID>.ttl`: HTD-O rules H01–H19 (the skill's focus checks).
-3. With SCM-O's tooling: `python -m scmo.htd_alignment validate <ID>.ttl <ID>.configurations.jsonld --scm core,domains,gsc,realisation`, which adds the configuration rules and H10 (the SuT sketch agrees with OuI, functions and DuI).
+3. With SCM-O's tooling, where available (not part of this repository): `python -m scmo.htd_alignment validate <ID>.ttl <ID>.configurations.jsonld --scm core,domains,gsc,realisation`, which adds the configuration rules and H10 (the SuT sketch agrees with OuI, functions and DuI).
 4. Without the tooling: both files parse as JSON (the configurations as JSON-LD), every `_ref` and every id link resolves, and every label of the Markdown has its node.
 
 Fix every violation; report the warnings that remain and why, and which checks ran.

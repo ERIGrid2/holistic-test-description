@@ -4,7 +4,7 @@ Agent skills that help write ERIGrid Holistic Test Descriptions (HTD) together w
 
 | Skill | What it does |
 |---|---|
-| [`grill-test-case`](grill-test-case/SKILL.md) | Interviews you round by round to fill in a **Test Case**, top-down from a goal or bottom-up from an experiment (lifting the lab setup, E-SC, to the System under Test, TC-GSC): System under Test with a figure first, then typed PoIs, test criteria, metrics, variability and quality attributes. It then builds the **Qualification Strategy**: a mapping of every PoI and Test Criterion to outlined **Test Specifications**, with dependencies and sequencing. Output: one Markdown file with the Test Case, the mapping and seeded Test Specification templates, plus the same content machine-readable: an HTD-O test description (JSON, HTD-O test-description schema) and its system configurations (SCM-O JSON-LD), the input of the next step. |
+| [`grill-test-case`](grill-test-case/SKILL.md) | Interviews you round by round to fill in a **Test Case**, top-down from a goal or bottom-up from an experiment (lifting the lab setup, E-SC, to the System under Test, TC-GSC): System under Test with a figure first, then typed PoIs, test criteria, metrics, variability and quality attributes. It then builds the **Qualification Strategy**: a mapping of every PoI and Test Criterion to outlined **Test Specifications**, with dependencies and sequencing. Output: one Markdown file with the Test Case, the mapping and seeded Test Specification templates, plus the same content machine-readable: an HTD-O test description (JSON, in the [HTD-O](../HTD-O) test-description schema) and its system configurations (SCM-O JSON-LD). |
 
 ## Install
 
@@ -25,7 +25,16 @@ On older versions, add the marketplace first:
 
 Then run the skill with `/holistic-test-description:grill-test-case`, optionally followed by a path to an existing test description (`.docx`) or notes.
 
-To install from a branch other than the default, add the marketplace by Git URL with the branch as the fragment, e.g. `https://github.com/ERIGrid2/holistic-test-description.git#feature/skills`.
+To install from a branch other than the default (e.g. to try a branch before it is merged), add the marketplace by Git URL with the branch as the fragment, in a Claude Code prompt or terminal:
+
+```
+/plugin marketplace add https://github.com/ERIGrid2/holistic-test-description.git#htd-o
+/plugin install holistic-test-description@erigrid-htd
+```
+
+For a fork, use the fork's URL. The desktop app's "Add marketplace" dialog drops the `#branch` part and reads the default branch, so use the command for branches.
+
+To update an installed copy: `/plugin marketplace update erigrid-htd`.
 
 ### Manual copy
 
@@ -36,6 +45,18 @@ cp -r skills/grill-test-case ~/.claude/skills/
 ```
 
 It is then available as `/grill-test-case`. Other agents that read `SKILL.md` folders (the open Agent Skills format) can use the same folder.
+
+## Checking the output
+
+`grill-test-case` writes `<ID>.test-description.json` in the HTD-O test-description schema. Validate it with HTD-O's tooling from this repository:
+
+```bash
+pip install "./HTD-O[schema]"
+htdo-description to-rdf <ID>.test-description.json -o <ID>.ttl   # checks the JSON Schema first
+htdo-validate <ID>.ttl                                           # HTD-O rules H01–H19
+```
+
+The companion `<ID>.configurations.jsonld` uses SCM-O terms for the System under Test sketch; SCM-O's own tooling (not part of this repository) adds the configuration rules and the sketch check H10. See [`grill-test-case/EXPORT.md`](grill-test-case/EXPORT.md).
 
 ## Structure
 
@@ -54,7 +75,8 @@ skills/                # the plugin: only this folder is copied on install
     EXPORT.md          # machine-readable export: HTD-O test description (JSON) + SCM-O configurations (JSON-LD)
     scm-o.context.jsonld  # JSON-LD context of the configurations file, inlined into each export
     examples/LightDimmer.test-description.json   # worked export: HTD-O test description
-    examples/LightDimmer.configurations.jsonld   # worked export: TC-GSC, TS-SC, E-SC
+    examples/LightDimmer.configurations.jsonld   # worked export: TC-GSC sketch
+HTD-O/                 # the ontology, schema and htdo tooling the export follows (not part of the plugin)
 ```
 
 To add a skill, create a new folder with a `SKILL.md` next to `grill-test-case/`.
