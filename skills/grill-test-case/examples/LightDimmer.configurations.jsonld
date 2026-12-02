@@ -1,0 +1,349 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "htd": "https://w3id.org/erigrid/htd-o#",
+    "scm": "https://w3id.org/erigrid/scm-o#",
+    "scmd": "https://w3id.org/erigrid/scm-o/domains#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "graph": "@graph",
+    "name": "rdfs:label",
+    "identifier": "dcterms:identifier",
+    "description": "dcterms:description",
+    "format": "dcterms:format",
+    "value": "rdf:value",
+    "source": {
+      "@id": "dcterms:source",
+      "@type": "@id"
+    },
+    "scType": {
+      "@id": "htd:hasSCType",
+      "@type": "@vocab"
+    },
+    "representations": {
+      "@id": "htd:hasRepresentation",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "representationFormat": {
+      "@id": "htd:representationFormat",
+      "@type": "@vocab"
+    },
+    "conformsToGSC": {
+      "@id": "htd:conformsToGSC",
+      "@type": "@id"
+    },
+    "containerSCType": {
+      "@id": "scm:hasSCType",
+      "@type": "@vocab"
+    },
+    "representsArtifact": {
+      "@id": "scm:representsHTDArtifact",
+      "@type": "@id"
+    },
+    "containerConformsTo": {
+      "@id": "scm:conformsTo",
+      "@type": "@id"
+    },
+    "contains": {
+      "@id": "scm:contains",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "members": {
+      "@id": "scm:member",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "scmIdentifier": "scm:identifier",
+    "sutRole": {
+      "@id": "htd:sutRole",
+      "@type": "@vocab"
+    },
+    "terminals": {
+      "@id": "scm:hasTerminal",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "domain": {
+      "@id": "scm:hasDomain",
+      "@type": "@id"
+    },
+    "parentDomain": {
+      "@id": "scm:parentDomain",
+      "@type": "@id"
+    },
+    "joins": {
+      "@id": "scm:joins",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "allocatedFrom": {
+      "@id": "scm:allocatedFrom",
+      "@type": "@id"
+    },
+    "realizedByAsset": "scm:realizedByAsset",
+    "realiser": {
+      "@id": "scm:realiser",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "realised": {
+      "@id": "scm:realised",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "realizationMode": {
+      "@id": "scm:realizationMode",
+      "@type": "@vocab"
+    },
+    "direction": {
+      "@id": "scm:hasDirection",
+      "@type": "@vocab"
+    },
+    "fillsRole": {
+      "@id": "scm:fillsRole",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "pinsInstance": {
+      "@id": "scm:pinsInstance",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "ld": "urn:erigrid-htd:LightDimmer:"
+  },
+  "graph": [
+    {
+      "id": "ld:SuT",
+      "type": "htd:GenericSystemConfigurationArtifact",
+      "name": "LightDimmer SuT sketch (TC-GSC)",
+      "scType": "htd:TC-GSC",
+      "representations": [
+        "ld:SuT-figure",
+        "ld:SuT-graph"
+      ]
+    },
+    {
+      "id": "ld:SuT-figure",
+      "type": "htd:SCRepresentation",
+      "representationFormat": "htd:Diagram",
+      "format": "text/vnd.mermaid",
+      "value": "---\ntitle: \"TC-GSC: LightDimmer\"\n---\nflowchart LR\n  ss1[\"ss1: LV grid\"] -- \"electrical: 230 V AC\" --> ss2\n  ss2[[\"ss2: Light dimmer (OuI)\"]] -- \"electrical: dimmed AC\" --> ss3[\"ss3: Bulb\"]\n  ss4([\"ss4: User\"]) -- \"haptic: press / hold\" --> ss2\n  ss3 -- \"photometric: light\" --> ss4\n  ss5([\"ss5: Ambient light\"]) -- \"photometric: ambient light\" --> ss4"
+    },
+    {
+      "id": "ld:SuT-graph",
+      "type": [
+        "htd:SCRepresentation",
+        "scm:SystemConfigurationContainer"
+      ],
+      "representationFormat": "htd:RDF_OWL",
+      "representsArtifact": "ld:SuT",
+      "containerSCType": "htd:TC-GSC",
+      "contains": [
+        "ld:SuT-region",
+        "ld:ss1",
+        "ld:ss2",
+        "ld:ss3",
+        "ld:ss4",
+        "ld:ss5",
+        "ld:ss1.t1",
+        "ld:ss2.t1",
+        "ld:ss2.t2",
+        "ld:ss2.t3",
+        "ld:ss3.t1",
+        "ld:ss3.t2",
+        "ld:ss4.t1",
+        "ld:ss4.t2",
+        "ld:ss4.t3",
+        "ld:ss5.t1",
+        "ld:cp1",
+        "ld:cp2",
+        "ld:cp3",
+        "ld:cp4",
+        "ld:cp5",
+        "ld:Haptic",
+        "ld:Photometric"
+      ]
+    },
+    {
+      "id": "ld:SuT-region",
+      "type": "scm:Region",
+      "name": "System under Test",
+      "members": [
+        "ld:ss1",
+        "ld:ss2",
+        "ld:ss3",
+        "ld:ss4",
+        "ld:ss5"
+      ]
+    },
+    {
+      "id": "ld:ss1",
+      "type": "scm:Component",
+      "scmIdentifier": "ss1",
+      "name": "LV grid",
+      "terminals": [
+        "ld:ss1.t1"
+      ]
+    },
+    {
+      "id": "ld:ss2",
+      "type": "scm:Component",
+      "scmIdentifier": "ss2",
+      "name": "Light dimmer",
+      "terminals": [
+        "ld:ss2.t1",
+        "ld:ss2.t2",
+        "ld:ss2.t3"
+      ]
+    },
+    {
+      "id": "ld:ss3",
+      "type": "scm:Component",
+      "scmIdentifier": "ss3",
+      "name": "Bulb",
+      "terminals": [
+        "ld:ss3.t1",
+        "ld:ss3.t2"
+      ]
+    },
+    {
+      "id": "ld:ss4",
+      "type": "scm:Component",
+      "scmIdentifier": "ss4",
+      "name": "User",
+      "sutRole": "htd:Actor",
+      "terminals": [
+        "ld:ss4.t1",
+        "ld:ss4.t2",
+        "ld:ss4.t3"
+      ]
+    },
+    {
+      "id": "ld:ss5",
+      "type": "scm:Component",
+      "scmIdentifier": "ss5",
+      "name": "Ambient light",
+      "sutRole": "htd:Environment",
+      "terminals": [
+        "ld:ss5.t1"
+      ]
+    },
+    {
+      "id": "ld:ss1.t1",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:ss2.t1",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:ss2.t2",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:ss2.t3",
+      "type": "scm:Terminal",
+      "domain": "ld:Haptic"
+    },
+    {
+      "id": "ld:ss3.t1",
+      "type": "scm:Terminal",
+      "domain": "scmd:LV"
+    },
+    {
+      "id": "ld:ss3.t2",
+      "type": "scm:Terminal",
+      "domain": "ld:Photometric",
+      "direction": "scm:Outwards"
+    },
+    {
+      "id": "ld:ss4.t1",
+      "type": "scm:Terminal",
+      "domain": "ld:Haptic"
+    },
+    {
+      "id": "ld:ss4.t2",
+      "type": "scm:Terminal",
+      "domain": "ld:Photometric",
+      "direction": "scm:Inwards"
+    },
+    {
+      "id": "ld:ss4.t3",
+      "type": "scm:Terminal",
+      "domain": "ld:Photometric",
+      "direction": "scm:Inwards"
+    },
+    {
+      "id": "ld:ss5.t1",
+      "type": "scm:Terminal",
+      "domain": "ld:Photometric",
+      "direction": "scm:Outwards"
+    },
+    {
+      "id": "ld:cp1",
+      "type": "scm:ConnectionPoint",
+      "name": "electrical: 230 V AC",
+      "joins": [
+        "ld:ss1.t1",
+        "ld:ss2.t1"
+      ]
+    },
+    {
+      "id": "ld:cp2",
+      "type": "scm:ConnectionPoint",
+      "name": "electrical: dimmed AC",
+      "joins": [
+        "ld:ss2.t2",
+        "ld:ss3.t1"
+      ]
+    },
+    {
+      "id": "ld:cp3",
+      "type": "scm:ConnectionPoint",
+      "name": "haptic: press / hold",
+      "joins": [
+        "ld:ss4.t1",
+        "ld:ss2.t3"
+      ]
+    },
+    {
+      "id": "ld:cp4",
+      "type": "scm:ConnectionPoint",
+      "name": "photometric: light",
+      "joins": [
+        "ld:ss3.t2",
+        "ld:ss4.t2"
+      ]
+    },
+    {
+      "id": "ld:cp5",
+      "type": "scm:ConnectionPoint",
+      "name": "photometric: ambient light",
+      "joins": [
+        "ld:ss5.t1",
+        "ld:ss4.t3"
+      ]
+    },
+    {
+      "id": "ld:Haptic",
+      "type": "scm:Domain",
+      "name": "Haptic",
+      "parentDomain": "scmd:Mechanical"
+    },
+    {
+      "id": "ld:Photometric",
+      "type": "scm:Domain",
+      "name": "Photometric",
+      "parentDomain": "scmd:Radiation"
+    }
+  ]
+}
