@@ -23,5 +23,11 @@ RewriteRule ^htd-o/schema/test-description/?$ https://raw.githubusercontent.com/
 RewriteRule ^htd-o/schema/test-description/json-schema/?$ https://raw.githubusercontent.com/ERIGrid2/holistic-test-description/master/HTD-O/schema/htd-test-description.schema.json [R=303,L]
 RewriteRule ^htd-o/schema/test-description/context/?$ https://raw.githubusercontent.com/ERIGrid2/holistic-test-description/master/HTD-O/schema/htd-test-description.context.jsonld [R=303,L]
 
+# a schema version (major.minor, as in a description's conforms_to): the files at the tag htd-o-v<major.minor>.0;
+# patch releases do not change the schema
+RewriteRule ^htd-o/schema/test-description/([0-9]+\.[0-9]+)/?$ https://raw.githubusercontent.com/ERIGrid2/holistic-test-description/htd-o-v$1.0/HTD-O/schema/htd-test-description.yaml [R=303,L]
+RewriteRule ^htd-o/schema/test-description/([0-9]+\.[0-9]+)/json-schema/?$ https://raw.githubusercontent.com/ERIGrid2/holistic-test-description/htd-o-v$1.0/HTD-O/schema/htd-test-description.schema.json [R=303,L]
+RewriteRule ^htd-o/schema/test-description/([0-9]+\.[0-9]+)/context/?$ https://raw.githubusercontent.com/ERIGrid2/holistic-test-description/htd-o-v$1.0/HTD-O/schema/htd-test-description.context.jsonld [R=303,L]
+
 # everything else under htd-o (the namespace in a browser, terms htd-o#..., unknown paths): the documentation
 RewriteRule ^htd-o(/.*)?$ https://github.com/ERIGrid2/holistic-test-description/tree/master/HTD-O [R=303,L]

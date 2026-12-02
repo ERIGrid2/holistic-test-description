@@ -57,6 +57,9 @@ HTML = "text/html,application/xhtml+xml"
     ("htd-o/schema/test-description", HTML, "schema/htd-test-description.yaml", "master"),
     ("htd-o/schema/test-description/json-schema", HTML, "schema/htd-test-description.schema.json", "master"),
     ("htd-o/schema/test-description/context", HTML, "schema/htd-test-description.context.jsonld", "master"),
+    ("htd-o/schema/test-description/0.2", HTML, "schema/htd-test-description.yaml", "htd-o-v0.2.0"),
+    ("htd-o/schema/test-description/0.2/json-schema", HTML, "schema/htd-test-description.schema.json", "htd-o-v0.2.0"),
+    ("htd-o/schema/test-description/0.2/context", HTML, "schema/htd-test-description.context.jsonld", "htd-o-v0.2.0"),
 ])
 def test_iri_resolves_to_a_file_here(path, accept, file, branch):
     target = resolve(path, accept)
@@ -80,3 +83,14 @@ def test_every_ontology_iri_in_the_files_is_covered():
                 path = str(iri).removeprefix("https://w3id.org/erigrid/")
                 p, _ = local(resolve(path, TURTLE))
                 assert p == f, (iri, p)
+
+
+def test_conforms_to_resolves_to_this_schema_version():
+    """The conforms_to IRI that htdo.description writes resolves to the schema at the tag of its version."""
+    import yaml
+    from htdo.description import CONFORMS_TO
+    major_minor = CONFORMS_TO.rsplit("/", 1)[-1]
+    version = yaml.safe_load((HERE / "schema/htd-test-description.yaml").read_text())["version"]
+    assert version.startswith(major_minor + ".")
+    p, branch = local(resolve(CONFORMS_TO.removeprefix("https://w3id.org/erigrid/"), TURTLE))
+    assert p == HERE / "schema/htd-test-description.yaml" and branch == f"htd-o-v{major_minor}.0"

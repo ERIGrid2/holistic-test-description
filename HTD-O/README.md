@@ -14,7 +14,7 @@ with `htdo.migrate`. Changes are listed under [Changes](#changes).
 | `https://w3id.org/erigrid/htd-o#` | namespace of the terms (prefix `htd:`) |
 | `https://w3id.org/erigrid/htd-o` | the ontology (`ontology/htd-o.ttl`, imports the modules); version IRI `…/htd-o/0.2.0` |
 | `https://w3id.org/erigrid/htd-o/core`, `…/uncertainty` | the modules; their shapes `…/core/shapes`, `…/uncertainty/shapes` |
-| `https://w3id.org/erigrid/htd-o/schema/test-description` | the JSON/YAML schema for test descriptions |
+| `https://w3id.org/erigrid/htd-o/schema/test-description` | the JSON/YAML schema for test descriptions; a description's `conforms_to` names its version, `…/test-description/0.2` |
 
 The IRIs are w3id.org permanent identifiers. Their registration is prepared in `w3id/` and not yet submitted, so
 they do not resolve yet.
@@ -158,7 +158,8 @@ Since the OSMSES 2026 draft (v0.1, 2026, https://doi.org/10.5281/zenodo.18868542
 - **Domains and ranges** are documented with `schema:domainIncludes` / `schema:rangeIncludes`.
 - **v0.1 terms** stay as `owl:deprecated` with `dcterms:isReplacedBy`.
 - **JSON/YAML schema** for test descriptions (LinkML), with a generated JSON Schema and JSON-LD context;
-  `conforms_to` `https://w3id.org/erigrid/htd-o/schema/test-description/0.2`.
+  `conforms_to` `https://w3id.org/erigrid/htd-o/schema/test-description/0.2`, which resolves to the schema at the tag
+  `htd-o-v0.2.0`.
 - **Tooling:** the `htdo` package (validate, JSON/YAML ↔ RDF, v0.1 → v0.2 migration), installable with
   `pip install ./HTD-O`.
 - **Examples:** LightDimmer, GDRTS and MENB. The export of the HTD skill `grill-test-case`
