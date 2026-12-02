@@ -6,7 +6,8 @@ happened in an experiment. With it, a test description can be written as RDF or 
 rules of the guideline, and linked to other models (system configurations, experiment records) by IRI.
 
 Version 0.2.0, released 2026-12-02 (git tag `htd-o-v0.2.0`; Python package `htd-o` 0.2.0). It replaces the draft
-published with the OSMSES 2026 paper (v0.1, https://doi.org/10.5281/zenodo.18868542); v0.1 descriptions are migrated
+published with the OSMSES 2026 paper (https://doi.org/10.1109/OSMSES69376.2026.11457211; v0.1 in its dataset,
+https://doi.org/10.5281/zenodo.18868542); v0.1 descriptions are migrated
 with `htdo.migrate`. Changes are listed under [Changes](#changes).
 
 | IRI | What |

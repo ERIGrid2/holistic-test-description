@@ -30,6 +30,14 @@ The use of these additional templates is documented in [12].
 
 The ![HTD-O subfolder](https://github.com/ERIGrid2/holistic-test-description/tree/master/HTD-O) holds HTD-O, the Holistic Test Description ontology (`https://w3id.org/erigrid/htd-o`), with SHACL shapes for the rules of the guideline, a JSON/YAML schema for test descriptions, worked examples, and a small Python package (`htdo`) to validate, convert and migrate descriptions.
 It lets a test description written with the templates be stored, checked and linked to system configuration models and experiment records.
+HTD-O was introduced in [13]; its first draft (v0.1) is published with the paper's dataset [14], and the current version (0.2.0) replaces it.
+Install the `htdo` tooling with:
+
+```
+pip install "htd-o[schema] @ git+https://github.com/ERIGrid2/holistic-test-description.git#subdirectory=HTD-O"
+```
+
+See the [HTD-O README](HTD-O/README.md) for the modelling, the validation rules, the tooling and the changes since v0.1.
 
 ### Agent skills
 
@@ -76,6 +84,10 @@ Any source code within documents, source code and document sources (in case of L
 [11] Kai Heussen, Jan Sören Schwarz, Eike Schulte, Zhiwang Feng, Leonard Enrique Ramos Perez, John Nikoletatos, Filip Pröstl Andrén, "Uncertainty Annotations for Holistic Test Description of Cyber-physical Energy Systems", PowerTech 2025
 
 [12] P. Raussi, F. Pröstl Andrén, K. Heussen, E. Widl, "D-N4.3 Extended Test Description Method", Deliverable, ERIGrid 2.0 Consortium, 2024. (https://doi.org/10.5281/zenodo.14234745)
+
+[13] Kai Heussen, Jawad Kazmi, Narges Mehran, Artjoms Obushevs, Terence O'Donnell, Thomas I. Strasser, "Towards Reproducible Test Annotation for Cyber-Physical Energy Systems using Ontology-driven Dataspaces", 2026 Open Source Modelling and Simulation of Energy Systems (OSMSES), IEEE, 2026, pp. 1-7. (https://doi.org/10.1109/OSMSES69376.2026.11457211)
+
+[14] Kai Heussen, Jawad Kazmi, Narges Mehran, Artjoms Obushevs, Terence O'Donnell, Thomas Strasser, "Accompanying Dataset for paper 'Towards Reproducible Test Annotation for Cyber-Physical Energy Systems using Ontology-driven Dataspaces' (OSMSES 2026)", Zenodo, 24-Mar-2026. (https://doi.org/10.5281/zenodo.18868542)
 
 ### Funding acknowledment
 
