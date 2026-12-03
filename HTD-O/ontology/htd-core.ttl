@@ -1,0 +1,405 @@
+@prefix htd:     <https://w3id.org/htd-o#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema:  <https://schema.org/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+
+# HTD-O v0.2 core: the test-description (planning) ontology.
+# Labels: ERIGrid2 Test Description Template (with uncertainty extensions) and Test Case Canvas v3.
+# Definitions: HTD Guideline v2.0 (16.05.2025) where it defines the term, otherwise the template wording.
+# Domains and ranges are documented with schema:domainIncludes / schema:rangeIncludes (validation uses RDFS
+# inference; rdfs:domain/range would type nodes by inference).
+
+<https://w3id.org/htd-o/core> a owl:Ontology ;
+  dcterms:title "HTD-O v0.2 core: Holistic Test Description (planning)"@en ;
+  owl:versionInfo "0.2.0" ;
+  owl:versionIRI <https://w3id.org/htd-o/core/0.2.0> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/ERIGrid2/holistic-test-description/blob/master/Templates/ERIGrid2_Test_Description_Template.docx> ,
+                 <https://github.com/ERIGrid2/holistic-test-description/blob/master/Guidelines/ERIGrid_Holistic_Test_Description_and_Procedure_Guideline_wUncertainty.pdf> ,
+                 <https://doi.org/10.5281/zenodo.18868542> ;
+  rdfs:comment "Replaces the OSMSES 2026 draft (v0.1); its terms that changed are kept here as owl:deprecated with dcterms:isReplacedBy."@en .
+
+htd:guideline a dcterms:BibliographicResource ;
+  rdfs:label "ERIGrid Holistic Test Description Guideline, version 2.0 (16.05.2025)"@en .
+htd:template a dcterms:BibliographicResource ;
+  rdfs:label "ERIGrid2 Test Description Template (with uncertainty extensions)"@en .
+htd:cfTemplate a dcterms:BibliographicResource ;
+  rdfs:label "ERIGrid2 Control Function Template (version scheme: 0.x concept, 1.x test design, 2.x post test / documentation)"@en ;
+  dcterms:source <https://github.com/ERIGrid2/holistic-test-description/blob/master/Templates/ERIGrid2_Control_Function_Template.docx> .
+
+#################################################################
+# Meta: field properties, field values, status, versions
+#################################################################
+
+htd:FieldProperty a owl:Class ; rdfs:subClassOf rdf:Property ;
+  rdfs:label "Field property"@en ;
+  skos:definition "A property that holds the value of a template field. Its value may be a literal (the field's free text), an IRI (a structured target) or an htd:FieldValue node; validation expands the first two into FieldValue nodes (text first, structure second)."@en .
+
+htd:FieldValue a owl:Class ;
+  rdfs:label "Field value"@en ;
+  skos:definition "The value of a template field: free text (rdf:value), an optional structured target (htd:refersTo), and optional status and provenance."@en .
+
+htd:refersTo a owl:ObjectProperty ; rdfs:label "refers to"@en ;
+  schema:domainIncludes htd:FieldValue ;
+  skos:definition "The structured target of a field value (a configuration object, a region, a domain, a document)."@en .
+
+htd:DescriptionArtefact a owl:Class ;
+  rdfs:label "Description artefact"@en ;
+  skos:definition "A versioned part of a test description: Test Case, Test Specification, Experiment Specification or Qualification Strategy."@en .
+
+htd:Status a owl:Class ; rdfs:label "Status"@en ;
+  skos:definition "Working status of a node or field value while a test description is developed."@en .
+htd:Seed a htd:Status ; rdfs:label "seed"@en ; skos:definition "Derived from other fields, not yet discussed."@en .
+htd:Draft a htd:Status ; rdfs:label "draft"@en ; skos:definition "Proposed, not yet agreed."@en .
+htd:Settled a htd:Status ; rdfs:label "settled"@en ; skos:definition "Agreed."@en .
+htd:Deferred a htd:Status ; rdfs:label "deferred"@en ; skos:definition "Explicitly left open, with a reason (htd:reason)."@en .
+htd:Parked a htd:Status ; rdfs:label "parked"@en ; skos:definition "Belongs to a lower description level; kept as a seed there."@en .
+
+htd:descriptionStatus a owl:ObjectProperty ; rdfs:label "description status"@en ;
+  schema:rangeIncludes htd:Status ;
+  skos:definition "Status of a node of a test description (a PoI, a criterion, a Test Specification)."@en .
+htd:valueStatus a owl:ObjectProperty ; rdfs:label "value status"@en ;
+  schema:domainIncludes htd:FieldValue ; schema:rangeIncludes htd:Status ;
+  skos:definition "Status of a single field value."@en .
+htd:reason a owl:DatatypeProperty ; rdfs:label "reason"@en ;
+  skos:definition "Why something is deferred or parked."@en .
+
+htd:version a owl:DatatypeProperty ; rdfs:label "version"@en ;
+  schema:domainIncludes htd:DescriptionArtefact ;
+  skos:definition "Version of a description artefact, major.minor. The major version gives the maturity (htd:cfTemplate scheme)."@en .
+htd:Maturity a owl:Class ; rdfs:label "Maturity"@en ;
+  skos:definition "Maturity of a description artefact, derived from its major version following the Control Function template scheme."@en ;
+  dcterms:source htd:cfTemplate .
+htd:Concept a htd:Maturity ; rdfs:label "concept (0.x)"@en ; htd:majorVersion 0 .
+htd:TestDesignStage a htd:Maturity ; rdfs:label "test design (1.x)"@en ; htd:majorVersion 1 .
+htd:PostTest a htd:Maturity ; rdfs:label "post test / documentation (2.x)"@en ; htd:majorVersion 2 .
+htd:majorVersion a owl:DatatypeProperty ; rdfs:label "major version"@en ; schema:domainIncludes htd:Maturity .
+htd:maturity a owl:ObjectProperty ; rdfs:label "maturity"@en ;
+  schema:domainIncludes htd:DescriptionArtefact ; schema:rangeIncludes htd:Maturity ;
+  skos:definition "Derived from htd:version by the validator; not stated by hand."@en .
+htd:describedRetrospectively a owl:DatatypeProperty ; rdfs:label "described retrospectively"@en ;
+  schema:domainIncludes htd:DescriptionArtefact ;
+  skos:definition "True if the artefact was written after the experiment (e.g. reconstructed from a report)."@en .
+htd:project a owl:DatatypeProperty ; rdfs:label "Project"@en ; dcterms:source htd:template .
+
+#################################################################
+# Test Case
+#################################################################
+
+htd:TestCase a owl:Class ; rdfs:subClassOf htd:DescriptionArtefact ;
+  rdfs:label "Test Case"@en ;
+  skos:definition "A test case provides a set of conditions under which a test can determine whether or how well a system, component or one of its aspects is working given its expected function."@en ;
+  skos:note "The template header of a test case: Test Case ID (dcterms:identifier), Author (dcterms:creator, one per author), Project (htd:project), Version (htd:version), Date (dcterms:date)."@en ;
+  dcterms:source htd:guideline .
+
+htd:narrative a htd:FieldProperty, owl:DatatypeProperty ; rdfs:label "Narrative"@en ;
+  schema:domainIncludes htd:TestCase ;
+  skos:definition "Incl. use case and test objectives."@en ; dcterms:source htd:template .
+htd:relatesToUseCase a htd:FieldProperty ; rdfs:label "Use case"@en ;
+  schema:domainIncludes htd:TestCase ;
+  skos:definition "The use case the test case relates to: by default a text reference (a use case identifier or a short text such as a user story); an IRI only where a use case is published."@en .
+htd:testObjectives a htd:FieldProperty ; rdfs:label "Test Objectives"@en ;
+  schema:domainIncludes htd:TestCase ;
+  skos:definition "Why is the test needed? What do we expect to find out? (Test Case Canvas v3)"@en .
+htd:plannedInputData a htd:FieldProperty ; rdfs:label "Relevant Data Sets (inputs)"@en ;
+  schema:domainIncludes htd:TestCase ;
+  skos:definition "Are there existing key data sets that will be relevant for the test design and experiment execution? Text only. (Test Case Canvas v3)"@en .
+htd:plannedOutputData a htd:FieldProperty ; rdfs:label "Relevant Data Sets (output)"@en ;
+  schema:domainIncludes htd:TestCase ;
+  skos:definition "Will this work produce data sets that may be relevant beyond the scope of this specific test? What is the scope? Text only. (Test Case Canvas v3)"@en .
+
+htd:Function a owl:Class ; rdfs:label "Function"@en ;
+  skos:definition "A function relevant to the test case, realised by components of the system under test."@en .
+htd:hasFunctionUnderInvestigation a owl:ObjectProperty ; rdfs:subPropertyOf htd:hasFunctionUnderTest ;
+  rdfs:label "Function(s) under Investigation (FuI)"@en ;
+  schema:domainIncludes htd:TestCase ; schema:rangeIncludes htd:Function ;
+  skos:definition "The referenced specification of a function realized (operationalized) by the object under investigation; FuI: functions for which test criteria have to be defined."@en ;
+  dcterms:source htd:template, htd:guideline .
+htd:hasFunctionUnderTest a owl:ObjectProperty ;
+  rdfs:label "Functions under Test (FuT)"@en ;
+  schema:domainIncludes htd:TestCase ; schema:rangeIncludes htd:Function ;
+  skos:definition "Functions relevant to the operation of the system under test, including FuI and relevant interactions between OuI and SuT; functions required to be operational in the SuT."@en ;
+  dcterms:source htd:template, htd:guideline .
+htd:functionSpecification a htd:FieldProperty ; rdfs:label "function specification"@en ;
+  schema:domainIncludes htd:Function ;
+  skos:definition "The referenced specification of the function (datasheet, grid code, requirement identifier)."@en .
+htd:realisedBy a htd:FieldProperty ; rdfs:label "realised by"@en ;
+  schema:domainIncludes htd:Function ;
+  skos:definition "The subsystem or component that realises the function."@en .
+htd:subFunctionOf a owl:ObjectProperty ; rdfs:label "sub-function of"@en ;
+  schema:domainIncludes htd:Function ; schema:rangeIncludes htd:Function .
+
+htd:hasObjectUnderInvestigation skos:altLabel "device under test"@en , "DuT"@en , "OuI"@en .
+htd:hasObjectUnderInvestigation a htd:FieldProperty ;
+  rdfs:label "Object under Investigation (OuI)"@en ;
+  schema:domainIncludes htd:TestCase ;
+  skos:definition "The component(s) (1..n) that are to be qualified by the test."@en ; dcterms:source htd:template .
+htd:hasDomainUnderInvestigation a htd:FieldProperty ;
+  rdfs:label "Domain under Investigation (DuI)"@en ;
+  schema:domainIncludes htd:TestCase ;
+  skos:definition "The relevant domains or sub-domains of test parameters and connectivity."@en ; dcterms:source htd:template .
+htd:hasSystemUnderTest a htd:FieldProperty ;
+  rdfs:label "System under Test (SuT)"@en ;
+  schema:domainIncludes htd:TestCase ;
+  skos:definition "Systems, subsystems, components included in the test case or test setup. Structured form: a region of the system configuration model that represents the test case's TC-GSC artefact (e.g. with SCM-O an scm:Region)."@en ;
+  dcterms:source htd:template .
+htd:sutRole a owl:ObjectProperty ; rdfs:label "SuT role"@en ;
+  schema:rangeIncludes htd:SuTRole ;
+  skos:definition "Role of a node in the SuT sketch that is not a subsystem of the SuT."@en .
+htd:SuTRole a owl:Class ; rdfs:label "SuT role"@en .
+htd:Actor a htd:SuTRole ; rdfs:label "actor"@en .
+htd:Environment a htd:SuTRole ; rdfs:label "environment"@en .
+
+htd:PurposeOfInvestigation a owl:Class ; rdfs:label "Purpose of Investigation (PoI)"@en ;
+  skos:definition "The test purpose in terms of Characterization, Verification, or Validation; formulated with respect to a specific OuI and/or FuI."@en ;
+  dcterms:source htd:template, htd:guideline .
+htd:hasPurposeOfInvestigation a owl:ObjectProperty ; rdfs:label "has purpose of investigation"@en ;
+  schema:domainIncludes htd:TestCase ; schema:rangeIncludes htd:PurposeOfInvestigation .
+htd:PoIKind a owl:Class ; rdfs:label "PoI kind"@en .
+htd:Characterization a htd:PoIKind ; rdfs:label "Characterization"@en ;
+  skos:definition "A measure is given without specific requirements for passing the test."@en ; dcterms:source htd:guideline .
+htd:Validation a htd:PoIKind ; rdfs:label "Validation"@en ;
+  skos:definition "Functional requirements and abstract measures are provided but are subject to interpretation; qualitative test criteria."@en ; dcterms:source htd:guideline .
+htd:Verification a htd:PoIKind ; rdfs:label "Verification"@en ;
+  skos:definition "Requirements are formulated as quantitative measures and thresholds of acceptable values are quantified."@en ; dcterms:source htd:guideline .
+htd:poiKind a owl:ObjectProperty ; rdfs:label "PoI kind"@en ;
+  schema:domainIncludes htd:PurposeOfInvestigation ; schema:rangeIncludes htd:PoIKind .
+htd:concernsFunction a owl:ObjectProperty ; rdfs:label "concerns function"@en ;
+  schema:domainIncludes htd:PurposeOfInvestigation ; schema:rangeIncludes htd:Function .
+htd:concernsObject a htd:FieldProperty ; rdfs:label "concerns object"@en ;
+  schema:domainIncludes htd:PurposeOfInvestigation .
+htd:dependsOnPoI a owl:ObjectProperty ; rdfs:label "depends on PoI"@en ;
+  schema:domainIncludes htd:PurposeOfInvestigation ; schema:rangeIncludes htd:PurposeOfInvestigation ;
+  skos:definition "Qualifying this PoI needs the result of the other first (goal sharpening, PoI1 → PoI2)."@en .
+
+htd:TestCriterion a owl:Class ; rdfs:label "Test criterion (TCR)"@en ;
+  skos:definition "Formulation of criteria for each PoI based on properties of the SuT; encompasses properties of test signals and output measures."@en ;
+  dcterms:source htd:template .
+htd:forPoI a owl:ObjectProperty ; rdfs:label "for PoI"@en ;
+  schema:domainIncludes htd:TestCriterion, htd:VariabilityAttribute ; schema:rangeIncludes htd:PurposeOfInvestigation .
+htd:refinesCriterion a owl:ObjectProperty ; rdfs:label "refines criterion"@en ;
+  schema:domainIncludes htd:TestCriterion ; schema:rangeIncludes htd:TestCriterion ;
+  skos:definition "A sub-criterion of a criterion that is not directly quantifiable (TCR hierarchy)."@en .
+htd:judgesPropertyOf a htd:FieldProperty ; rdfs:label "judges property of"@en ;
+  schema:domainIncludes htd:TestCriterion ;
+  skos:definition "The subsystem whose property the criterion judges."@en .
+htd:combinationRule a htd:FieldProperty ; rdfs:label "combination rule"@en ;
+  schema:domainIncludes htd:TestCriterion ;
+  skos:definition "How the results of the contributing Test Specifications combine to qualify the criterion."@en .
+
+htd:TargetMetric a owl:Class ; rdfs:label "Target metric (TM)"@en ;
+  skos:definition "Measures required to quantify each identified test criterion; a quantity to be derived from SuT and DuI related variable types."@en ;
+  dcterms:source htd:template, htd:guideline .
+htd:forCriterion a owl:ObjectProperty ; rdfs:label "for criterion"@en ;
+  schema:domainIncludes htd:TargetMetric ; schema:rangeIncludes htd:TestCriterion .
+htd:measurementType a htd:FieldProperty ; rdfs:label "measurement type"@en ;
+  schema:domainIncludes htd:TargetMetric ; skos:definition "quantitative or qualitative"@en .
+htd:unit a htd:FieldProperty ; rdfs:label "unit"@en ; schema:domainIncludes htd:TargetMetric .
+
+htd:VariabilityAttribute a owl:Class ; rdfs:label "Variability attribute (VA)"@en ;
+  skos:definition "Controllable or uncontrollable factors and the required variability; ranges of relevant test parameters in terms of acceptable uncertainty and required variability. Anticipates the test factors of a design of experiments."@en ;
+  dcterms:source htd:template, htd:guideline .
+htd:Controllability a owl:Class ; rdfs:label "Controllability"@en .
+htd:Controllable a htd:Controllability ; rdfs:label "controllable"@en .
+htd:Uncontrollable a htd:Controllability ; rdfs:label "uncontrollable"@en .
+htd:controllability a owl:ObjectProperty ; rdfs:label "controllability"@en ;
+  schema:domainIncludes htd:VariabilityAttribute ; schema:rangeIncludes htd:Controllability .
+htd:variabilityRange a htd:FieldProperty ; rdfs:label "variability range"@en ; schema:domainIncludes htd:VariabilityAttribute .
+htd:actsOn a htd:FieldProperty ; rdfs:label "acts on"@en ; schema:domainIncludes htd:VariabilityAttribute ;
+  skos:definition "Where the factor enters the SuT (a subsystem)."@en .
+
+htd:QualityAttribute a owl:Class ; rdfs:label "Quality attribute (QA)"@en ;
+  skos:definition "Threshold levels for test result quality as well as pass/fail criteria. For a characterization PoI the remaining model uncertainty; for a verification PoI the acceptance threshold; for a validation PoI another criterion for ending the test execution."@en ;
+  dcterms:source htd:template, htd:guideline .
+htd:forMetric a owl:ObjectProperty ; rdfs:label "for metric"@en ;
+  schema:domainIncludes htd:QualityAttribute ; schema:rangeIncludes htd:TargetMetric .
+htd:threshold a htd:FieldProperty ; rdfs:label "threshold"@en ; schema:domainIncludes htd:QualityAttribute .
+htd:resultQuality a htd:FieldProperty ; rdfs:label "result quality"@en ; schema:domainIncludes htd:QualityAttribute ;
+  skos:definition "Required quality of the result: confidence, repetitions, accuracy."@en .
+htd:ThresholdProvenance a owl:Class ; rdfs:label "Threshold provenance"@en .
+htd:StatedInSource a htd:ThresholdProvenance ; rdfs:label "stated in source"@en .
+htd:Assumed a htd:ThresholdProvenance ; rdfs:label "assumed"@en .
+htd:thresholdProvenance a owl:ObjectProperty ; rdfs:label "threshold provenance"@en ;
+  schema:domainIncludes htd:QualityAttribute ; schema:rangeIncludes htd:ThresholdProvenance .
+
+htd:QualificationStrategy a owl:Class ; rdfs:subClassOf htd:DescriptionArtefact ;
+  rdfs:label "Qualification Strategy"@en ;
+  skos:definition "How the PoIs are to be met by the different tests and how the test results will be combined to yield the desired PoI outcomes."@en ;
+  dcterms:source htd:template .
+htd:hasQualificationStrategy a owl:ObjectProperty ; rdfs:label "has qualification strategy"@en ;
+  schema:domainIncludes htd:TestCase ; schema:rangeIncludes htd:QualificationStrategy .
+
+#################################################################
+# Test Specification
+#################################################################
+
+htd:TestSpecification a owl:Class ; rdfs:subClassOf htd:DescriptionArtefact ;
+  rdfs:label "Test Specification"@en ;
+  skos:definition "Defines the test system (how the object under investigation is to be embedded in a specific system under test), which parameters of the system will be varied and observed for the evaluation of the test objective, and in what manner the test is to be carried out (test design)."@en ;
+  dcterms:source htd:guideline .
+# reference to the test case: dcterms:isPartOf
+htd:hasTestObject a htd:FieldProperty ; rdfs:label "object under investigation of the test"@en ;
+  schema:domainIncludes htd:TestSpecification ;
+  skos:definition "The OuI of this Test Specification: the test case's OuI or a subsystem of its SuT (decomposition dependency TC.SuT.ssN → TSi.OuI)."@en .
+htd:testingApproach a htd:FieldProperty ; rdfs:label "testing approach"@en ; schema:domainIncludes htd:TestSpecification .
+htd:testRationale a htd:FieldProperty ; rdfs:label "Test Rationale"@en ; schema:domainIncludes htd:TestSpecification ; dcterms:source htd:template .
+htd:hasTestSystem a htd:FieldProperty ; rdfs:label "Specific Test System"@en ; schema:domainIncludes htd:TestSpecification ;
+  skos:definition "The test system of this specification: a region (a subset of the SuT) or a TS-SC container; with a graphical representation."@en ; dcterms:source htd:template .
+htd:targetMeasures a htd:FieldProperty ; rdfs:label "Target measures"@en ; schema:domainIncludes htd:TestSpecification ; dcterms:source htd:template .
+htd:inputParameter a htd:FieldProperty ; rdfs:label "Input parameters"@en ; schema:domainIncludes htd:TestSpecification ; dcterms:source htd:template .
+htd:outputParameter a htd:FieldProperty ; rdfs:label "Output parameters"@en ; schema:domainIncludes htd:TestSpecification ; dcterms:source htd:template .
+htd:testDesign a htd:FieldProperty ; rdfs:label "Test Design"@en ; schema:domainIncludes htd:TestSpecification ; dcterms:source htd:template .
+htd:variesAttribute a owl:ObjectProperty ; rdfs:label "varies attribute"@en ;
+  schema:domainIncludes htd:TestSpecification ; schema:rangeIncludes htd:VariabilityAttribute .
+htd:initialState a htd:FieldProperty ; rdfs:label "Initial system state"@en ; schema:domainIncludes htd:TestSpecification ; dcterms:source htd:template .
+htd:stateEvolution a htd:FieldProperty ; rdfs:label "Evolution of system state and test signals"@en ; schema:domainIncludes htd:TestSpecification ; dcterms:source htd:template .
+htd:otherParameters a htd:FieldProperty ; rdfs:label "Other parameters"@en ; schema:domainIncludes htd:TestSpecification ; dcterms:source htd:template .
+htd:temporalResolution a htd:FieldProperty ; rdfs:label "Temporal resolution"@en ; schema:domainIncludes htd:TestSpecification ; dcterms:source htd:template .
+htd:stoppingCriteria a htd:FieldProperty ; rdfs:label "Suspension criteria / Stopping criteria"@en ; schema:domainIncludes htd:TestSpecification ; dcterms:source htd:template .
+
+# Qualification Strategy structure: properties of the Test Specification
+htd:qualifiesCriteria a owl:ObjectProperty ; rdfs:label "qualifies criterion (Q)"@en ;
+  schema:domainIncludes htd:TestSpecification ; schema:rangeIncludes htd:TestCriterion .
+htd:contributesToCriteria a owl:ObjectProperty ; rdfs:label "contributes to criterion (C)"@en ;
+  schema:domainIncludes htd:TestSpecification ; schema:rangeIncludes htd:TestCriterion .
+htd:prerequisiteFor a owl:ObjectProperty ; rdfs:label "prerequisite for (P)"@en ;
+  schema:domainIncludes htd:TestSpecification ; schema:rangeIncludes htd:TestSpecification .
+htd:precedes a owl:ObjectProperty ; rdfs:label "precedes"@en ;
+  schema:domainIncludes htd:TestSpecification ; schema:rangeIncludes htd:TestSpecification ;
+  skos:definition "Sequencing: this Test Specification is carried out before the other (TS1 < TS2). Parallel = no order stated."@en .
+
+htd:RIMapping a owl:Class ; rdfs:label "Mapping to Research Infrastructure"@en ;
+  skos:definition "How the specified test system is planned to be distributed (mapped) and executed in a given research infrastructure; lists the intended Experiment Specifications."@en ;
+  dcterms:source htd:template .
+htd:hasRIMapping a htd:FieldProperty ; rdfs:label "Mapping to Research Infrastructure"@en ; schema:domainIncludes htd:TestSpecification .
+
+#################################################################
+# Experiment Specification
+#################################################################
+
+htd:ExperimentSpecification a owl:Class ; rdfs:subClassOf htd:DescriptionArtefact ;
+  rdfs:label "Experiment Specification"@en ;
+  skos:definition "Defines by what exact means a given test specification is to be realized in a given laboratory infrastructure."@en ;
+  dcterms:source htd:guideline .
+htd:realizesTestSpecification a owl:ObjectProperty ; rdfs:label "Reference to Test Specification"@en ;
+  schema:domainIncludes htd:ExperimentSpecification ; schema:rangeIncludes htd:TestSpecification ; dcterms:source htd:template .
+htd:ResearchInfrastructure a owl:Class ; rdfs:label "Research Infrastructure"@en ;
+  skos:definition "A laboratory or research infrastructure: a set of resources that can be used together."@en .
+htd:inResearchInfrastructure a htd:FieldProperty ; rdfs:label "Research Infrastructure"@en ; schema:domainIncludes htd:ExperimentSpecification ; dcterms:source htd:template .
+htd:realisation a owl:ObjectProperty ; rdfs:label "Experiment Realisation"@en ;
+  schema:domainIncludes htd:ExperimentSpecification ; schema:rangeIncludes htd:RealisationKind ; dcterms:source htd:template .
+htd:realisationText a htd:FieldProperty ; rdfs:label "Experiment Realisation (text)"@en ; schema:domainIncludes htd:ExperimentSpecification .
+htd:RealisationKind a owl:Class ; rdfs:label "Realisation kind"@en .
+htd:Simulation a htd:RealisationKind ; rdfs:label "simulation"@en .
+htd:CoSimulation a htd:RealisationKind ; rdfs:label "co-simulation"@en .
+htd:Hardware a htd:RealisationKind ; rdfs:label "hardware"@en .
+htd:HIL a htd:RealisationKind ; rdfs:label "hardware in the loop"@en .
+htd:PHIL a htd:RealisationKind ; rdfs:label "power hardware in the loop"@en .
+htd:Field a htd:RealisationKind ; rdfs:label "field"@en .
+htd:Mixed a htd:RealisationKind ; rdfs:label "mixed"@en .
+htd:setup a htd:FieldProperty ; rdfs:label "Experiment Setup (concrete lab equipment)"@en ; schema:domainIncludes htd:ExperimentSpecification ; dcterms:source htd:template .
+htd:experimentDesign a htd:FieldProperty ; rdfs:label "Experimental Design and Justification"@en ; schema:domainIncludes htd:ExperimentSpecification ; dcterms:source htd:template .
+htd:plannedDataStorage a htd:FieldProperty ; rdfs:label "Storage of experiment data"@en ; schema:domainIncludes htd:ExperimentSpecification ; dcterms:source htd:template .
+
+#################################################################
+# System configuration artefacts (from v0.1, same IRIs; D-NA5.1 Table 3.2)
+#################################################################
+
+htd:SystemConfigurationArtifact a owl:Class ;
+  rdfs:label "System Configuration Artifact"@en ;
+  skos:definition "An information artifact describing a system configuration in a given HTD context (e.g., TC-GSC, TS-SC, E-SC)."@en .
+htd:GenericSystemConfigurationArtifact a owl:Class ; rdfs:subClassOf htd:SystemConfigurationArtifact ;
+  rdfs:label "Generic System Configuration Artifact (GSC)"@en .
+htd:SpecificSystemConfigurationArtifact a owl:Class ; rdfs:subClassOf htd:SystemConfigurationArtifact ;
+  rdfs:label "Specific System Configuration Artifact ((S)SC)"@en .
+htd:SCType a owl:Class ; rdfs:label "System Configuration Type"@en .
+htd:SCRepresentation a owl:Class ; rdfs:label "System Configuration Representation"@en .
+htd:RepresentationFormat a owl:Class ; rdfs:label "Representation Format"@en .
+htd:hasSCType a owl:ObjectProperty ; rdfs:label "has system configuration type"@en ;
+  schema:domainIncludes htd:SystemConfigurationArtifact ; schema:rangeIncludes htd:SCType .
+htd:conformsToGSC a owl:ObjectProperty ; rdfs:label "conforms to GSC"@en ;
+  schema:domainIncludes htd:SpecificSystemConfigurationArtifact ; schema:rangeIncludes htd:GenericSystemConfigurationArtifact .
+htd:hasRepresentation a owl:ObjectProperty ; rdfs:label "has representation"@en ;
+  schema:domainIncludes htd:SystemConfigurationArtifact ; schema:rangeIncludes htd:SCRepresentation .
+htd:representationFormat a owl:ObjectProperty ; rdfs:label "representation format"@en ;
+  schema:domainIncludes htd:SCRepresentation ; schema:rangeIncludes htd:RepresentationFormat .
+htd:conformsToSchema a owl:ObjectProperty ; rdfs:label "conforms to schema"@en ; schema:domainIncludes htd:SCRepresentation .
+
+htd:UC-GSC a htd:SCType ; rdfs:label "UC-GSC"@en ; skos:definition "Use Case - Generic System Configuration (function-system alignment reference)."@en .
+htd:TC-GSC a htd:SCType ; rdfs:label "TC-GSC"@en ; skos:definition "Test Case context model - Generic System Configuration (type conventions, SuT/OuI categories, multiplicities)."@en .
+htd:TS-SC a htd:SCType ; rdfs:label "TS-SC"@en ; skos:definition "Test System - Test Specification - Specific System Configuration (concrete instance of TC-GSC; labelled terminals; specific connections)."@en .
+htd:E-SC a htd:SCType ; rdfs:label "E-SC"@en ; skos:definition "Experiment Setup - Experiment Specification - Specific System Configuration (concrete lab test setup, RI components, includes OuI)."@en .
+htd:RI-SC a htd:SCType ; rdfs:label "RI-SC"@en ; skos:definition "Research Infrastructure Description - Specific System Configuration (lab configuration and potential connectivity)."@en .
+htd:RI-GSC a htd:SCType ; rdfs:label "RI-GSC"@en ; skos:definition "Research Infrastructure profiling model - Generic System Configuration (profiling data structures and types)."@en .
+
+htd:RDF_OWL a htd:RepresentationFormat ; rdfs:label "RDF/OWL"@en .
+htd:Diagram a htd:RepresentationFormat ; rdfs:label "Diagram"@en .
+htd:CIM_CGMES a htd:RepresentationFormat ; rdfs:label "CIM/CGMES"@en .
+htd:IEC61850_SCL a htd:RepresentationFormat ; rdfs:label "IEC 61850 SCL"@en .
+htd:SysML a htd:RepresentationFormat ; rdfs:label "SysML"@en .
+
+#################################################################
+# Definitions from the guideline's field tables (Test Specification, Experiment Specification)
+# and short definitions of the value classes
+#################################################################
+
+htd:testRationale skos:definition "Motivation and explanation for choice of test criteria and test system of the subtest specified here. If the test system and test criteria represent a specific subset of the referenced Test Case objective, identify the test decomposition."@en ; dcterms:source htd:guideline .
+htd:targetMeasures skos:definition "Specification of the target metrics that will be derived from measured parameters in order to evaluate the test objectives. Which variables will be quantified by the test? (formula and explanation)"@en ; dcterms:source htd:guideline .
+htd:inputParameter skos:definition "Inputs for the system under test relevant to the object under investigation, and inputs relevant to the object under investigation itself, divided into controllable and uncontrollable input parameters."@en ; dcterms:source htd:guideline .
+htd:outputParameter skos:definition "Outputs / measured parameters of the test."@en ; dcterms:source htd:guideline .
+htd:testDesign skos:definition "The choice of mapping between required testing target and factors, and available test parameters: motive, test sequence, decision criteria and controlled parameters. Textual or graphical description of the sequence of steps carried out during the test including parameter ranges and variation of input parameters."@en ; dcterms:source htd:guideline .
+htd:initialState skos:definition "Description of conditions that are prerequisites to actually run the test and initial choices of parameters."@en ; dcterms:source htd:guideline .
+htd:stateEvolution skos:definition "Quantitative characterization of the temporal evolution of test events and evolution of the relevant test parameters, as adjustable by the input parameters (e.g. opening breakers after a certain amount of seconds); incl. variability attributes."@en ; dcterms:source htd:guideline .
+htd:otherParameters skos:definition "Information or data that should be tracked apart from the input and output parameters and system state, test signals."@en ; dcterms:source htd:guideline .
+htd:temporalResolution skos:definition "Discrete or continuous simulation and (if applicable) resolution of the discrete time steps."@en ; dcterms:source htd:guideline .
+htd:stoppingCriteria skos:definition "Under which conditions are the test results not valid or the test is interrupted."@en ; dcterms:source htd:guideline .
+htd:hasRIMapping skos:definition "How it is planned to identify, distribute (map) and execute a specified test system in one of a set of given research infrastructures; lists the intended Experiment Specifications."@en ; dcterms:source htd:guideline .
+htd:testingApproach skos:definition "The kind of test that realises the Test Specification (e.g. hardware lab test, simulation, CHIL, user study)."@en .
+htd:inResearchInfrastructure skos:definition "The research infrastructure where the experiment is carried out."@en ; dcterms:source htd:guideline .
+htd:realisationText skos:definition "The setup can be realised in different ways (e.g. simulation, hardware): a brief description of the realisation."@en ; dcterms:source htd:guideline .
+htd:setup skos:definition "Graphical and textual description of the concrete lab equipment and interconnections. Structured form: an E-SC container."@en ; dcterms:source htd:guideline .
+htd:experimentDesign skos:definition "For all parameters, the reason why they have been chosen that way: concrete values and sequences of values of the variability attributes, concrete combinations of variability attributes, number of repetitions for each combination."@en ; dcterms:source htd:guideline .
+htd:plannedDataStorage skos:definition "In which format are the parameters stored? (planned; where the data actually went belongs to the experiment's record)"@en ; dcterms:source htd:guideline .
+htd:concernsObject skos:definition "The object under investigation the PoI is formulated against."@en .
+htd:measurementType skos:definition "Whether the target metric is quantitative or qualitative."@en .
+htd:unit skos:definition "Unit of the target metric (text; a QUDT unit may be given as structured target)."@en .
+htd:variabilityRange skos:definition "Range or distribution of the factor (text)."@en .
+htd:threshold skos:definition "Threshold level for the test result: acceptance threshold (verification), end criterion (validation), or remaining uncertainty (characterization)."@en ; dcterms:source htd:guideline .
+htd:project skos:definition "The project the test description belongs to."@en .
+
+htd:PoIKind skos:definition "Classification of a purpose of investigation: characterization, validation or verification."@en ; dcterms:source htd:guideline .
+htd:Controllability skos:definition "Whether a variability attribute can be controlled in the test."@en .
+htd:SuTRole skos:definition "Role of a node in the SuT sketch that is not a subsystem of the SuT (actor, environment)."@en .
+htd:ThresholdProvenance skos:definition "Whether a threshold is stated in a source document or assumed by the author of the description."@en .
+htd:RealisationKind skos:definition "Kind of experiment realisation (simulation, co-simulation, hardware, HIL, PHIL, field, mixed)."@en .
+htd:GenericSystemConfigurationArtifact skos:definition "A contextual or type-level system configuration description (GSC)."@en .
+htd:SpecificSystemConfigurationArtifact skos:definition "A concrete instance-level system configuration description ((S)SC)."@en .
+htd:SCType skos:definition "Classification of a system configuration artifact by its HTD/ERIGrid context (UC-GSC, TC-GSC, TS-SC, E-SC, RI-SC, RI-GSC; D-NA5.1 Table 3.2)."@en .
+htd:SCRepresentation skos:definition "A concrete representation of a system configuration artifact (an SCM-O graph, a CIM or SCL file, a SysML model, a diagram)."@en .
+htd:RepresentationFormat skos:definition "A format or schema family for a representation (RDF/OWL, CIM, IEC 61850 SCL, SysML, diagram)."@en .
+
+# ---------------------------------------------------------------------------------------------------------------
+# Deprecated v0.1 terms (OSMSES 2026 draft and the HTD skill's JSON-LD export). Kept so v0.1 data still resolves;
+# htdo.migrate rewrites them. No subclass/subproperty axioms: v0.1 data must not silently validate as v0.2.
+# ---------------------------------------------------------------------------------------------------------------
+htd:HolisticTestCase a owl:Class ; owl:deprecated true ; dcterms:isReplacedBy htd:TestCase ;
+  rdfs:label "Holistic Test Case (v0.1)"@en ; skos:definition "v0.1 name of htd:TestCase."@en .
+htd:TestCriteria a owl:Class ; owl:deprecated true ; dcterms:isReplacedBy htd:TestCriterion ;
+  rdfs:label "Test Criteria (v0.1)"@en ; skos:definition "v0.1 name of htd:TestCriterion."@en .
+htd:hasTestCriteria a owl:ObjectProperty ; owl:deprecated true ; dcterms:isReplacedBy htd:forPoI ;
+  rdfs:label "has test criteria (v0.1)"@en ; skos:definition "v0.1, PoI to criterion; replaced by htd:forPoI in the reverse direction."@en .
+htd:hasTargetMetric a owl:ObjectProperty ; owl:deprecated true ; dcterms:isReplacedBy htd:forCriterion ;
+  rdfs:label "has target metric (v0.1)"@en ; skos:definition "v0.1, criterion to metric; replaced by htd:forCriterion in the reverse direction."@en .
+htd:hasVariabilityAttribute a owl:ObjectProperty ; owl:deprecated true ; dcterms:isReplacedBy htd:forPoI ;
+  rdfs:label "has variability attribute (v0.1)"@en ; skos:definition "v0.1, criterion to variability attribute; replaced by htd:forPoI from the attribute to the criterion's PoI."@en .
+htd:hasQualityAttribute a owl:ObjectProperty ; owl:deprecated true ; dcterms:isReplacedBy htd:forMetric ;
+  rdfs:label "has quality attribute (v0.1)"@en ; skos:definition "v0.1, criterion to quality attribute; replaced by htd:forMetric from the attribute to its metric."@en .
+htd:hasPoIType a owl:ObjectProperty ; owl:deprecated true ; dcterms:isReplacedBy htd:poiKind ;
+  rdfs:label "has PoI type (v0.1)"@en ; skos:definition "v0.1 name of htd:poiKind."@en .
+htd:refinesCriteria a owl:ObjectProperty ; owl:deprecated true ; dcterms:isReplacedBy htd:refinesCriterion ;
+  rdfs:label "refines criteria (v0.1)"@en ; skos:definition "HTD skill v0.1 name of htd:refinesCriterion."@en .

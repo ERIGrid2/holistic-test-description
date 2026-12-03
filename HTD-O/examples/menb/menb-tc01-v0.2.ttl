@@ -1,0 +1,242 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix htd: <https://w3id.org/htd-o#> .
+@prefix menb: <https://w3id.org/htd-o/examples/menb/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix scmd: <https://w3id.org/scm-o/domains#> .
+
+menb:ES01.01 a htd:ExperimentSpecification ;
+    rdfs:label "MENB.01.01: co-simulation in a single RI"@en ;
+    dcterms:source "HTD example, Experiment Specification MENB.01.01" ;
+    htd:experimentDesign "TS01 reference design (with and without voltage controller): method baseline_comparison, design points with_voltage_ctrl, baseline_no_voltage_ctrl; DoE toolbox design 'inter_domain_sobol_scenario_metamodel_2': method sobol"@en ;
+    htd:inResearchInfrastructure "AIT (reference implementation author); RI field empty in source"@en ;
+    htd:plannedDataStorage "Time series data (HDF5 per PreCISE TS; published as CSV in MENB-TS01_sim_results.zip)"@en ;
+    htd:realisation htd:CoSimulation ;
+    htd:realizesTestSpecification menb:TS01 ;
+    htd:setup "co-simulation setup menb:SC-E-disheatlib"@en ;
+    htd:setupUncertainties "Model accuracy; type of simulation (EMT vs RMS vs power flow); Synchronization and interface between multi-vendor simulation platforms with different time scales; Synchronization between multiple domain simulations at different time scales; Computational capacity"@en .
+
+menb:F-1.2_Network_parameters a htd:UncertaintyFactor ;
+    rdfs:label "Network parameters"@en ;
+    dcterms:description "The variability of the resistance and reactance matrices due to temperature or ageing of the conductors and transformers of the network could thus affect the results of the voltage control."@en ;
+    dcterms:source "USAT SC Parameter Analysis row '1.2-Network parameters'" ;
+    htd:experimentalParameter "el_network.line_0_length; el_network.line_1_length"@en ;
+    htd:factorOf menb:line_1.l ;
+    htd:representation "distribution"@en ;
+    htd:screeningRank "15" ;
+    htd:uncertaintyNature htd:AleatoryAndEpistemic ;
+    htd:uncertaintyType "seasonal variability and spatial uncertainty"@en .
+
+menb:F-2.1_Supply_temperature a htd:UncertaintyFactor ;
+    rdfs:label "Supply temperature"@en ;
+    dcterms:description "like a grid supply voltage -"@en ;
+    dcterms:source "USAT SC Parameter Analysis row '2.1-Supply temperature'" ;
+    htd:experimentalParameter "dh_network.T_supply_grid"@en ;
+    htd:factorOf menb:ext_th_grid.T_supply_ext ;
+    htd:representation "interval"@en ;
+    htd:screeningRank "11" ;
+    htd:uncertaintyNature htd:AleatoryAndEpistemic ;
+    htd:uncertaintyType "seasonal and random variability"@en .
+
+menb:F-3.2_tank_size a htd:UncertaintyFactor ;
+    rdfs:label "tank size"@en ;
+    dcterms:source "USAT SC Parameter Analysis row '3.2-tank size'" ;
+    htd:experimentalParameter "storage_tank.INNER_DIAMETER; storage_tank.INSULATION_THICKNESS"@en ;
+    htd:factorOf menb:tank ;
+    htd:representation "interval"@en ;
+    htd:screeningRank "17" ;
+    htd:uncertaintyNature htd:Epistemic ;
+    htd:uncertaintyType "control parameter"@en .
+
+menb:F-4.1_Controller_deadband a htd:UncertaintyFactor ;
+    rdfs:label "Controller deadband"@en ;
+    dcterms:source "USAT SC Parameter Analysis row '4.1-Controller deadband'" ;
+    htd:experimentalParameter "voltage_ctrl.delta_vm_deadband"@en ;
+    htd:factorOf menb:voltage_ctrl.delta_vm_deadband ;
+    htd:representation "unspecified"@en ;
+    htd:screeningRank "6" ;
+    htd:uncertaintyNature htd:Epistemic ;
+    htd:uncertaintyType "control parameter"@en .
+
+menb:QA-SC-improves a htd:QualityAttribute ;
+    rdfs:label "Self-consumption improves with voltage controller"@en ;
+    htd:forMetric menb:TM-SCratio ;
+    htd:threshold "Derived from HTD Target measures: 'assess if power flows to the external network are reduced compared to a scenario without the voltage controller'. No numeric threshold given in sources."@en ;
+    htd:thresholdProvenance htd:StatedInSource .
+
+menb:QA-Vband a htd:QualityAttribute ;
+    rdfs:label "Voltage within band"@en ;
+    htd:forMetric menb:TM-Vbus ;
+    htd:threshold "Implied by the PoI (reduced range of slow voltage variations); band limits not stated in sources. Placeholder: [0.9, 1.1] p.u. (assumed, EN 50160-like)."@en ;
+    htd:thresholdProvenance htd:Assumed .
+
+menb:TM-Ehp a htd:TargetMetric ;
+    rdfs:label "Total electrical energy consumption of heat pump"@en ;
+    dcterms:description "integral of heat pump electrical power over the analysis window"@en ;
+    htd:forCriterion menb:TCR-1 ;
+    htd:measurementType "quantitative" ;
+    htd:unit "MWh" .
+
+menb:TM-LineLoading a htd:TargetMetric ;
+    rdfs:label "Line loading"@en ;
+    dcterms:description "max loading_percent per line over the analysis window"@en ;
+    htd:forCriterion menb:TCR-1 ;
+    htd:measurementType "quantitative" ;
+    htd:unit "%" .
+
+menb:TM-Qext a htd:TargetMetric ;
+    rdfs:label "Total heat supplied by the external thermal grid"@en ;
+    dcterms:description "integral of heat flow from ext_th_grid over the analysis window"@en ;
+    htd:forCriterion menb:TCR-1 ;
+    htd:measurementType "quantitative" ;
+    htd:unit "MWh" .
+
+menb:F-1.1_Grid_voltage a htd:UncertaintyFactor ;
+    rdfs:label "Grid voltage"@en ;
+    dcterms:description "Voltage at PCC. This voltage depends on the conditions on the upstream MV grid, and can vary in an unpredictable way. This voltage influences the overall behaviour of the voltage controller at the point of interest."@en ;
+    dcterms:source "USAT SC Parameter Analysis row '1.1-Grid voltage'" ;
+    htd:factorOf menb:ext_el_grid ;
+    htd:representation "distribution"@en ;
+    htd:uncertaintyNature htd:AleatoryAndEpistemic ;
+    htd:uncertaintyType "seasonal and random variability"@en .
+
+menb:F-1.4_Time_dependent_load_demand_variation a htd:UncertaintyFactor ;
+    rdfs:label "Time-dependent load demand variation"@en ;
+    dcterms:description "Variation of load, type of load (const power, zip, or dynamic)"@en ;
+    dcterms:source "USAT SC Parameter Analysis row '1.4-Time-dependent load demand variation'" ;
+    htd:experimentalParameter "consumer_load.scale"@en ;
+    htd:factorOf menb:load_1.p ;
+    htd:representation "unspecified"@en ;
+    htd:screeningRank "20" ;
+    htd:uncertaintyNature htd:AleatoryAndEpistemic ;
+    htd:uncertaintyType "seasonal and random variability"@en .
+
+menb:F-1.5_Environmental_Temperature a htd:UncertaintyFactor ;
+    rdfs:label "Environmental Temperature"@en ;
+    dcterms:description "Temperature influences the output power of the PV panels, which may result in unpredictable voltage deviations, especially when actual PVs are used. The dependence of PV power as a function of temperature is usually known through mathematical models and manufacturers's datasheets."@en ;
+    dcterms:source "USAT SC Parameter Analysis row '1.5-Environmental Temperature'" ;
+    htd:experimentalParameter "dh_network.T_amb"@en ;
+    htd:representation "interval"@en ;
+    htd:screeningRank "1" ;
+    htd:uncertaintyNature htd:AleatoryAndEpistemic ;
+    htd:uncertaintyType "seasonal and random variability"@en .
+
+menb:F-1.5_PV_capacity a htd:UncertaintyFactor ;
+    rdfs:label "PV capacity"@en ;
+    dcterms:source "USAT SC Parameter Analysis row '1.5-PV capacity'" ;
+    htd:experimentalParameter "gen_pv.scale"@en ;
+    htd:factorOf menb:pv_1.P_peak ;
+    htd:representation "interval"@en ;
+    htd:screeningRank "19" ;
+    htd:uncertaintyNature htd:Epistemic ;
+    htd:uncertaintyType "control parameter"@en .
+
+menb:F-2.4_load_profile a htd:UncertaintyFactor ;
+    rdfs:label "load profile"@en ;
+    dcterms:source "USAT SC Parameter Analysis row '2.4-load profile'" ;
+    htd:experimentalParameter "heat_profiles.scale"@en ;
+    htd:representation "unspecified"@en ;
+    htd:screeningRank "16" ;
+    htd:uncertaintyNature htd:AleatoryAndEpistemic ;
+    htd:uncertaintyType "seasonal and random variability"@en .
+
+menb:TC01 a htd:TestCase ;
+    rdfs:label "MENB-TC01: Characterization of the effect of the voltage controller"@en ;
+    dcterms:identifier "TC01" ;
+    dcterms:source "HTD example ERIGrid_Test_Description_template_menb_v1.doc",
+        "PreCISE MENB_test_case.pdf (v1.0)" ;
+    dcterms:subject "Algorithm Testing",
+        "Characterisation",
+        "Control",
+        "Electrical Power",
+        "Energy Balance",
+        "Heat Storage",
+        "Heating/Cooling",
+        "Local Energy Community",
+        "Low Voltage Grid",
+        "Sector Coupling",
+        "Sector Coupling Component",
+        "Voltage Quality" ;
+    htd:hasDomainUnderInvestigation [ a htd:FieldValue ;
+            rdf:value "ICT"@en ;
+            htd:refersTo scmd:Communication ],
+        [ a htd:FieldValue ;
+            rdf:value "electrical"@en ;
+            htd:refersTo scmd:ElectricPower ],
+        [ a htd:FieldValue ;
+            rdf:value "control"@en ;
+            htd:refersTo scmd:Control ],
+        [ a htd:FieldValue ;
+            rdf:value "heat"@en ;
+            htd:refersTo scmd:Thermal ] ;
+    htd:hasFunctionUnderInvestigation <https://w3id.org/htd-o/examples/menb/TC01/FuI1>,
+        <https://w3id.org/htd-o/examples/menb/TC01/FuI2> ;
+    htd:hasFunctionUnderTest <https://w3id.org/htd-o/examples/menb/TC01/FuT1>,
+        <https://w3id.org/htd-o/examples/menb/TC01/FuT2> ;
+    htd:hasObjectUnderInvestigation menb:voltage_ctrl ;
+    htd:hasPurposeOfInvestigation menb:PoI-1 ;
+    htd:hasQualificationStrategy <https://w3id.org/htd-o/examples/menb/TC01/QS> ;
+    htd:hasSystemUnderTest menb:MENB-SuT ;
+    htd:narrative "An electrical and a thermal network supply power and heat to their connected consumers. The networks are coupled through a power-to-heat facility (heat pump + thermal tank feeding the thermal network's supply line). In periods of high PV generation and low load, overvoltage and congestion may occur; the voltage controller then requests an increase of heat pump consumption. In peak load (undervoltage) it requests a decrease or stop. The flex heat controller operates the power-to-heat facility and decides whether it supports the thermal network by discharging the tank."@en ;
+    htd:relatesToUseCase "MENB-UC01"@en .
+
+<https://w3id.org/htd-o/examples/menb/TC01/FuI1> a htd:Function ;
+    rdfs:label "Voltage control based on an active power-voltage characteristic P(V) relating heat pump active power to the measured local voltage"@en .
+
+<https://w3id.org/htd-o/examples/menb/TC01/FuI2> a htd:Function ;
+    rdfs:label "Interaction of the voltage control with the local heat network control and the combined effect on the local networks"@en .
+
+<https://w3id.org/htd-o/examples/menb/TC01/FuT1> a htd:Function ;
+    rdfs:label "Voltage control: P(V) characteristic for the heat pump"@en .
+
+<https://w3id.org/htd-o/examples/menb/TC01/FuT2> a htd:Function ;
+    rdfs:label "Flex heat control: activation of heat pump and thermal tank to support thermal network supply"@en .
+
+<https://w3id.org/htd-o/examples/menb/TC01/QS> a htd:QualificationStrategy ;
+    dcterms:description "(empty in source) Single simulation-based test specification; an additional run without voltage controller is required as baseline (HTD Test Design field)."@en .
+
+menb:TM-SCratio a htd:TargetMetric ;
+    rdfs:label "Self-consumption ratio"@en ;
+    dcterms:description "SCratio = (Epv - Eout) / (Ein + Epv - Eout); Epv PV energy, Eout export, Ein import at PCC"@en ;
+    htd:forCriterion menb:TCR-1 ;
+    htd:measurementType "quantitative" ;
+    htd:unit "1" .
+
+menb:TM-Vbus a htd:TargetMetric ;
+    rdfs:label "Voltage at consumer connection points"@en ;
+    dcterms:description "min and max of vm_pu per bus over the analysis window"@en ;
+    htd:forCriterion menb:TCR-1 ;
+    htd:measurementType "quantitative" ;
+    htd:unit "p.u." .
+
+menb:TS01 a htd:TestSpecification ;
+    rdfs:label "MENB-TS01: simulation-based assessment over one week"@en ;
+    dcterms:isPartOf menb:TC01 ;
+    rdfs:comment "Note: the PreCISE test spec says results from the first simulated day are discarded (Test Design) and, in 'Storage of Data', the first two days. Recorded here: one day (86400 s), as in 'Test Design'; the reference implementation drops two days (see the run's deviation)."@en ;
+    htd:hasTestObject menb:voltage_ctrl ;
+    htd:hasTestSystem menb:MENB-SC ;
+    htd:initialState "Flex heat controller in mode 2 (network supplies, heat pump charges tank); tank temperature 70 degC."@en ;
+    htd:otherParameters "duration 604800 s; first 86400 s discarded from analysis"@en ;
+    htd:outputParameter menb:bus_1.meas_voltage_pu,
+        menb:bus_2.meas_voltage_pu,
+        menb:hp.meas_p_el,
+        menb:tank.meas_temp ;
+    htd:qualifiesCriteria menb:TCR-1 ;
+    htd:temporalResolution "60 s"@en ;
+    htd:testDesign "Run the test system for an entire week (daily variations of loads/generators). Additional run with the voltage controller disabled (baseline). Repetitions may be required for seasonal variations."@en ;
+    htd:testRationale "Assess the operation of the overall system over one week with significant PV generation and heat demand, to analyse the effect of the voltage controller and its interplay with the flex heat controller on the electrical and thermal sub-systems."@en ;
+    htd:uncertaintySource menb:F-1.1_Grid_voltage,
+        menb:F-1.4_Time_dependent_load_demand_variation,
+        menb:F-1.5_Environmental_Temperature,
+        menb:F-1.5_PV_capacity,
+        menb:F-2.4_load_profile .
+
+menb:PoI-1 a htd:PurposeOfInvestigation ;
+    rdfs:label "Characterization of the effect of the voltage controller on the self-consumption of RES within the local network and on operating characteristics of the electrical network."@en ;
+    rdfs:comment "USAT effect type: sensitivity" ;
+    htd:poiKind htd:Characterization .
+
+menb:TCR-1 a htd:TestCriterion ;
+    rdfs:label "Quantify the export/import from the external networks and the range of voltage at the consumer connection points."@en ;
+    htd:forPoI menb:PoI-1 .
+

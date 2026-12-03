@@ -1,0 +1,31 @@
+migrated examples/lightdimmer/skill-export-v0.1.jsonld -> examples/lightdimmer/lightdimmer-v0.2.ttl: 30 change(s)
+namespace: 61 IRI(s) moved from https://w3id.org/erigrid/htd-o to https://w3id.org/htd-o
+class urn:erigrid-htd:LightDimmer:TC: htd:HolisticTestCase -> htd:TestCase
+class urn:erigrid-htd:LightDimmer:TCR1a: htd:TestCriteria -> htd:TestCriterion
+class urn:erigrid-htd:LightDimmer:TCR1b: htd:TestCriteria -> htd:TestCriterion
+class urn:erigrid-htd:LightDimmer:TCR2: htd:TestCriteria -> htd:TestCriterion
+class urn:erigrid-htd:LightDimmer:TCR3: htd:TestCriteria -> htd:TestCriterion
+reversed: urn:erigrid-htd:LightDimmer:TCR1a forPoI urn:erigrid-htd:LightDimmer:PoI1
+reversed: urn:erigrid-htd:LightDimmer:TCR1b forPoI urn:erigrid-htd:LightDimmer:PoI2
+reversed: urn:erigrid-htd:LightDimmer:TCR2 forPoI urn:erigrid-htd:LightDimmer:PoI2
+reversed: urn:erigrid-htd:LightDimmer:TCR3 forPoI urn:erigrid-htd:LightDimmer:PoI3
+reversed: urn:erigrid-htd:LightDimmer:TM1 forCriterion urn:erigrid-htd:LightDimmer:TCR1a
+reversed: urn:erigrid-htd:LightDimmer:TM1 forCriterion urn:erigrid-htd:LightDimmer:TCR1b
+reversed: urn:erigrid-htd:LightDimmer:TM2 forCriterion urn:erigrid-htd:LightDimmer:TCR1b
+reversed: urn:erigrid-htd:LightDimmer:TM3 forCriterion urn:erigrid-htd:LightDimmer:TCR2
+reversed: urn:erigrid-htd:LightDimmer:TM4 forCriterion urn:erigrid-htd:LightDimmer:TCR3
+moved: urn:erigrid-htd:LightDimmer:VA3 forPoI urn:erigrid-htd:LightDimmer:PoI1 (via urn:erigrid-htd:LightDimmer:TCR1a)
+moved: urn:erigrid-htd:LightDimmer:VA3 forPoI urn:erigrid-htd:LightDimmer:PoI2 (via urn:erigrid-htd:LightDimmer:TCR1b)
+moved: urn:erigrid-htd:LightDimmer:VA1 forPoI urn:erigrid-htd:LightDimmer:PoI2 (via urn:erigrid-htd:LightDimmer:TCR1b)
+moved: urn:erigrid-htd:LightDimmer:VA4 forPoI urn:erigrid-htd:LightDimmer:PoI2 (via urn:erigrid-htd:LightDimmer:TCR1b)
+moved: urn:erigrid-htd:LightDimmer:VA5 forPoI urn:erigrid-htd:LightDimmer:PoI3 (via urn:erigrid-htd:LightDimmer:TCR3)
+renamed: urn:erigrid-htd:LightDimmer:PoI1 hasPoIType -> poiKind
+renamed: urn:erigrid-htd:LightDimmer:PoI2 hasPoIType -> poiKind
+renamed: urn:erigrid-htd:LightDimmer:PoI3 hasPoIType -> poiKind
+status 'illustrative' of urn:erigrid-htd:LightDimmer:TC is not an HTD-O status; kept as a comment
+status: urn:erigrid-htd:LightDimmer:TS1 'seed' -> htd:Seed
+status: urn:erigrid-htd:LightDimmer:TS2 'seed' -> htd:Seed
+status: urn:erigrid-htd:LightDimmer:TS3 'seed' -> htd:Seed
+status: urn:erigrid-htd:LightDimmer:TS4 'seed' -> htd:Seed
+version '02' of urn:erigrid-htd:LightDimmer:TC is not major.minor; kept as owl:versionInfo (maturity not derived)
+SuT urn:erigrid-htd:LightDimmer:SuT: now the region urn:erigrid-htd:LightDimmer:SuT-region over 4 component(s) of urn:erigrid-htd:LightDimmer:SuT-graph; the artefact stays as document view.

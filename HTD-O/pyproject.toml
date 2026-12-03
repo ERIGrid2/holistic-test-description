@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "htd-o"
+version = "0.2.0"
+description = "HTD-O, the ERIGrid Holistic Test Description ontology: ontology, SHACL shapes, a JSON/YAML schema for test descriptions, and validation tooling (htdo)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["rdflib>=7", "pyshacl>=0.25", "pyyaml>=6", "jsonschema>=4.18"]
+
+[project.optional-dependencies]
+# htdo.description (JSON/YAML <-> RDF) reads the LinkML schema; linkml also regenerates the JSON Schema
+schema = ["linkml-runtime>=1.8"]
+dev = ["linkml>=1.8", "pytest>=7"]
+
+[project.urls]
+Repository = "https://github.com/ERIGrid2/holistic-test-description"
+Ontology = "https://w3id.org/htd-o"
+
+[project.scripts]
+htdo-validate = "htdo.validate:main"
+htdo-migrate = "htdo.migrate:main"
+htdo-description = "htdo.description:main"
+
+[tool.setuptools]
+# the ontology and schema folders sit next to the package in the repository; installed, they are inside it
+package-dir = { "htdo" = "htdo", "htdo.ontology" = "ontology", "htdo.schema" = "schema" }
+packages = ["htdo", "htdo.ontology", "htdo.schema"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+"htdo.ontology" = ["*.ttl"]
+"htdo.schema" = ["*.yaml", "*.json", "*.jsonld"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

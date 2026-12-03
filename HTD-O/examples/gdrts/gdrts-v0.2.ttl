@@ -1,0 +1,117 @@
+@prefix htd:     <https://w3id.org/htd-o#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix gd:      <https://w3id.org/htd-o/examples/gdrts/> .
+
+# GDRTS time-delay case (ERIGrid 2.0 demonstration 2), text-first fixture for HTD-O v0.2.
+# Source: holistic-test-description/Examples/GDRTS_Time-Delay_Case/Holistic_Test_Description_DEMO2.docx
+# (field texts copied, shortened where marked "…"); ES uncertainty fields from the USAT "ES viewpoint" of the same
+# example as quoted in Heussen et al., PowerTech 2025, Fig. 3(b).
+# No SuT sketch: every field is text. Structure added here, not in the source, carries status seed.
+
+gd:description-D2 dcterms:conformsTo <https://w3id.org/htd-o/schema/test-description/0.2> ;
+  dcterms:created "2026-11-23T10:11:24+00:00" ;
+  dcterms:description "Converted from the HTD template document Examples/GDRTS_Time-Delay_Case/Holistic_Test_Description_DEMO2.docx, field texts copied (shortened where marked …); structure not in the source has status seed."@en .
+
+gd:D2 a htd:TestCase ; rdfs:label "Time Delay Compensation" ; dcterms:identifier "D2" ;
+  dcterms:creator "Mazher Syed" , "Zhiwang Feng" , "Steffen Vogel" , "Alkistis Kontou" , "Alexandros Paspatis" , "Tran The" ;
+  htd:project "ERIGRID 2.0"@en ; htd:version "0.1" ;
+  dcterms:source "Examples/GDRTS_Time-Delay_Case/Holistic_Test_Description_DEMO2.docx" ;
+  htd:describedRetrospectively false ;
+  htd:narrative "Time delay is an inherent characteristic of any closed-loop power hardware in the loop (PHIL) setup affecting both accuracy and stability of the setup. … The renewed challenge is presented through the emergence of geographically distributed simulations …"@en ;
+  htd:hasObjectUnderInvestigation "The two DRTS at the two research infrastructures."@en ;
+  htd:hasDomainUnderInvestigation "Electrical Domain; ICT Domain"@en ;
+  htd:hasSystemUnderTest "Voltage divider circuit split for simulation across the two DRTS."@en ;
+  htd:hasFunctionUnderInvestigation gd:FuI1, gd:FuI2, gd:FuI3 ;
+  htd:hasFunctionUnderTest gd:FuT1, gd:FuT2 ;
+  htd:hasPurposeOfInvestigation gd:PoI1, gd:PoI2 ;
+  htd:hasQualificationStrategy gd:QS .
+
+gd:FuI1 a htd:Function ; rdfs:label "GPS based time delay compensation"@en .
+gd:FuI2 a htd:Function ; rdfs:label "Probabilistic time delay compensation"@en .
+gd:FuI3 a htd:Function ; rdfs:label "Data-driven time delay compensation"@en .
+gd:FuT1 a htd:Function ; rdfs:label "Interface signals reconstruction (depends on the transformation chosen)"@en .
+gd:FuT2 a htd:Function ; rdfs:label "GPS time-stamp signal (for GPS based time delay compensation)"@en .
+
+gd:PoI1 a htd:PurposeOfInvestigation ; dcterms:identifier "PoI 1" ; htd:poiKind htd:Validation ;
+  rdfs:label "To validate the developed time delay compensation methods"@en ;
+  htd:concernsFunction gd:FuI1, gd:FuI2, gd:FuI3 .
+gd:PoI2 a htd:PurposeOfInvestigation ; dcterms:identifier "PoI 2" ; htd:poiKind htd:Characterization ;
+  rdfs:label "To characterize the accuracy of the setups realized through the integration of the three time delay compensation methods"@en ;
+  htd:concernsFunction gd:FuI1, gd:FuI2, gd:FuI3 .
+
+# The source states one criterion for the test case; it is split per PoI here (seed).
+gd:TCR1 a htd:TestCriterion ; htd:forPoI gd:PoI1 ; htd:descriptionStatus htd:Seed ;
+  rdfs:label "Evaluation of accuracy of the setups realized through the incorporation of the time-delay compensation methods (validation)"@en .
+gd:TCR2 a htd:TestCriterion ; htd:forPoI gd:PoI2 ; htd:descriptionStatus htd:Seed ;
+  rdfs:label "Evaluation of accuracy of the setups realized through the incorporation of the time-delay compensation methods (characterization)"@en ;
+  htd:combinationRule "Compared against the GPS based method as reference (TS D2.2 rationale)."@en .
+
+gd:TM1 a htd:TargetMetric ; rdfs:label "Time delay"@en ; htd:forCriterion gd:TCR1, gd:TCR2 ; htd:measurementType "quantitative" ; htd:unit "ms" .
+gd:TM2 a htd:TargetMetric ; rdfs:label "Error in active and reactive power exchange at the point of common coupling"@en ;
+  htd:forCriterion gd:TCR1, gd:TCR2 ; htd:measurementType "quantitative" .
+
+gd:VA1 a htd:VariabilityAttribute ; rdfs:label "Time of day of experiment"@en ; htd:forPoI gd:PoI1, gd:PoI2 ; htd:controllability htd:Uncontrollable .
+gd:VA2 a htd:VariabilityAttribute ; rdfs:label "Size of data packet"@en ; htd:forPoI gd:PoI2 ; htd:controllability htd:Controllable .
+
+gd:QA1 a htd:QualityAttribute ; htd:forMetric gd:TM2 ; htd:thresholdProvenance htd:StatedInSource ;
+  htd:threshold "Successful (stable) realization of the voltage divider circuit synchronization over the two DRTS with incorporation of the time-delay compensation methods."@en .
+gd:QA2 a htd:QualityAttribute ; htd:forMetric gd:TM1 ; htd:descriptionStatus htd:Seed ;
+  htd:resultQuality "Delay distribution over 100 k samples (relative probability per 0.01 ms bin), as in the published characterisation."@en .
+
+gd:QS a htd:QualificationStrategy ;
+  dcterms:description "TS D2.1 validates the compensation methods on a voltage divider; TS D2.2 characterises them against the GPS based method in an inertia-provision application. (Summarised from the two Test Rationale fields; the source leaves the Qualification Strategy section empty.)"@en ;
+  htd:descriptionStatus htd:Seed .
+
+gd:TS1 a htd:TestSpecification ; dcterms:isPartOf gd:D2 ; dcterms:identifier "D2.1" ;
+  rdfs:label "Validation of Time Delay Compensation"@en ;
+  htd:qualifiesCriteria gd:TCR1 ; htd:precedes gd:TS2 ; htd:testingApproach "geographically distributed real-time simulation (two RIs)"@en ;
+  htd:hasTestObject "the two DRTS with the compensation methods"@en ;
+  htd:testRationale "This test aims to validate the developed time delay compensation methods."@en ;
+  htd:hasTestSystem "A voltage divider circuit split for simulation in DRTS at two research infrastructures."@en ;
+  htd:targetMeasures gd:TM1, gd:TM2 ;
+  htd:testDesign "The simulation at either end is started and the two systems synchronized without time delay compensation. Voltage and frequency step up and down are emulated … The above events are repeated when time delay compensation method is turned on."@en ;
+  htd:initialState "The system is initialised and synchronized at nominal values of voltage (230 V) and frequency (50 Hz)."@en ;
+  htd:stateEvolution "A positive 23 V (0.1 pu) step is initiated, followed by a negative 23 V step … The frequency is changed from 50 Hz to 51 Hz and back, and from 50 Hz to 49 Hz and back."@en ;
+  htd:otherParameters "All other parameters are kept constant."@en ;
+  htd:temporalResolution "20 kHz, 50 us"@en ;
+  htd:uncertaintySource "Time of Day"@en ;
+  htd:stoppingCriteria "Suspension: instability. Stopping: successful evolution of system states and recording of target measures."@en .
+
+gd:TS2 a htd:TestSpecification ; dcterms:isPartOf gd:D2 ; dcterms:identifier "D2.2" ;
+  rdfs:label "Characterization of Time Delay Compensation Methods in Smart Grid Application"@en ;
+  htd:qualifiesCriteria gd:TCR2 ; htd:testingApproach "geographically distributed real-time simulation, smart grid application (inertia provision)"@en ;
+  htd:hasTestObject "the compensation methods, against the GPS based method"@en ;
+  htd:testRationale "This test aims to characterize the performance of the developed time delay compensation methods against the time delay compensation method using GPS … inertia provision …"@en ;
+  htd:hasTestSystem "The reduced model of the GB power system, split for simulation in two research infrastructures; implementation of inertial control."@en ;
+  htd:targetMeasures gd:TM2 ;
+  htd:testDesign "The simulation at either end is started and the two systems synchronized with GPS based time delay compensation. A frequency event is initiated and the target measures are recorded. The above events are repeated for different time delay compensation methods."@en ;
+  htd:initialState "The system is initialised and synchronized at nominal values of voltage (230 V) and frequency (50 Hz)."@en ;
+  htd:stateEvolution "To initiate a frequency event, a 1 GW load is added on to the network to emulate a generator loss."@en ;
+  htd:otherParameters "All other parameters are kept constant."@en ;
+  htd:temporalResolution "20 kHz"@en ;
+  htd:uncertaintySource "Time of Day; Size of data packet"@en ;
+  htd:stoppingCriteria "Suspension: instability. Stopping: successful evolution of system states and recording of target measures."@en .
+
+gd:ES1 a htd:ExperimentSpecification ; dcterms:identifier "D2.1.RI" ; htd:realizesTestSpecification gd:TS1 ;
+  rdfs:label "Validation of Time Delay Compensation"@en ;
+  htd:inResearchInfrastructure "DPSL (Strathclyde) and RWTH Aachen? (question mark in source)"@en ;
+  htd:realisation htd:CoSimulation ;
+  htd:realisationText "The subsystem with voltage source and controlled current source is simulated in the DRTS at DPSL and the subsystem with load and controlled voltage source at RWTH Aachen. The GT-NET cards communicate over the internet (reference case) …"@en ;
+  htd:setup "DRTS with GT-Sync and GT-NET (x2) cards at each RI; DRTS host PC at each RI; mobile units at each RI; GPS clock for time synchronization at each RI."@en ;
+  htd:experimentDesign "Same as the test design of TS D2.1."@en ;
+  htd:equipmentPrecision "50 us time step; GPS time synchronization (source field: Precision of equipment and measurement uncertainty)."@en ;
+  htd:setupUncertainties "Experimental measurement offset (sensor noise and offset, signal conversion quantization noise); different time steps of the real-time simulation platforms in different RIs; synchronization of signals with different time scales in multi-domain simulation across RIs."@en ;
+  htd:measurementUncertainty "UDP packet loss; data sending/receiving rate (USAT ES viewpoint, precision of equipment)."@en ;
+  htd:plannedDataStorage "RSCAD, various formats."@en .
+
+gd:ES2 a htd:ExperimentSpecification ; dcterms:identifier "D2.2.RI" ; htd:realizesTestSpecification gd:TS2 ;
+  rdfs:label "Characterization of Time Delay Compensation Methods in Smart Grid Application"@en ;
+  htd:inResearchInfrastructure "DPSL (Strathclyde) and RWTH Aachen? (question mark in source)"@en ;
+  htd:realisation htd:CoSimulation ;
+  htd:realisationText "The reduced Great Britain power system: three of the five areas simulated in the DRTS at DPSL, the remaining two at RWTH."@en ;
+  htd:setup "DRTS with GT-Sync and GT-NET (x2) cards at each RI; DRTS host PC at each RI; mobile units at each RI; GPS clock for time synchronization at each RI."@en ;
+  htd:experimentDesign "Same as the test design of TS D2.2."@en ;
+  htd:equipmentPrecision "50 us time step; GPS time synchronization."@en ;
+  htd:plannedDataStorage "RSCAD, various formats."@en .

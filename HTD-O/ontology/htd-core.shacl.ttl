@@ -1,0 +1,115 @@
+@prefix htd:     <https://w3id.org/htd-o#> .
+@prefix htdsh:   <https://w3id.org/htd-o/core/shapes#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+
+# HTD-O v0.2 core shapes: the skill's focus checks. Data is expanded first (literal and IRI field values
+# become htd:FieldValue nodes). H10, H14 and H15 are computed in Python (tools/htdo/rules.py).
+
+<https://w3id.org/htd-o/core/shapes> a owl:Ontology ; owl:versionInfo "0.2.0" .
+
+htdsh:prefixes sh:declare
+  [ sh:prefix "htd" ; sh:namespace "https://w3id.org/htd-o#"^^<http://www.w3.org/2001/XMLSchema#anyURI> ] ,
+  [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^<http://www.w3.org/2001/XMLSchema#anyURI> ] ,
+  [ sh:prefix "dcterms" ; sh:namespace "http://purl.org/dc/terms/"^^<http://www.w3.org/2001/XMLSchema#anyURI> ] .
+
+# H01 PoI typed
+htdsh:H01 a sh:NodeShape ; sh:targetClass htd:PurposeOfInvestigation ;
+  sh:property [ sh:path htd:poiKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:class htd:PoIKind ;
+    sh:message "[H01] A PoI has exactly one kind: htd:Characterization, htd:Verification or htd:Validation." ] .
+
+# H02 TCR -> PoI
+htdsh:H02 a sh:NodeShape ; sh:targetClass htd:TestCriterion ;
+  sh:property [ sh:path htd:forPoI ; sh:minCount 1 ; sh:maxCount 1 ; sh:class htd:PurposeOfInvestigation ;
+    sh:message "[H02] A test criterion is for exactly one PoI (htd:forPoI)." ] .
+
+# H03 TM -> TCR, QA -> TM
+htdsh:H03a a sh:NodeShape ; sh:targetClass htd:TargetMetric ;
+  sh:property [ sh:path htd:forCriterion ; sh:minCount 1 ; sh:class htd:TestCriterion ;
+    sh:message "[H03] A target metric is for at least one test criterion (htd:forCriterion)." ] .
+htdsh:H03b a sh:NodeShape ; sh:targetClass htd:QualityAttribute ;
+  sh:property [ sh:path htd:forMetric ; sh:minCount 1 ; sh:maxCount 1 ; sh:class htd:TargetMetric ;
+    sh:message "[H03] A quality attribute is for exactly one target metric (htd:forMetric)." ] .
+
+# H04 every PoI has a TCR
+htdsh:H04 a sh:NodeShape ; sh:targetClass htd:PurposeOfInvestigation ; sh:severity sh:Warning ;
+  sh:sparql [ sh:prefixes htdsh:prefixes ;
+    sh:message "[H04] The PoI has no test criterion." ;
+    sh:select """SELECT $this WHERE { FILTER NOT EXISTS { ?c a htd:TestCriterion ; htd:forPoI $this } }""" ] .
+
+# H05 no orphans
+htdsh:H05a a sh:NodeShape ; sh:targetClass htd:TargetMetric ; sh:severity sh:Warning ;
+  sh:sparql [ sh:prefixes htdsh:prefixes ;
+    sh:message "[H05] The target metric is used by no quality attribute and no Test Specification." ;
+    sh:select """SELECT $this WHERE {
+      FILTER NOT EXISTS { ?qa htd:forMetric $this }
+      FILTER NOT EXISTS { ?ts htd:targetMeasures ?fv . ?fv htd:refersTo $this } }""" ] .
+htdsh:H05b a sh:NodeShape ; sh:targetClass htd:VariabilityAttribute ;
+  sh:property [ sh:path htd:forPoI ; sh:minCount 1 ; sh:severity sh:Warning ; sh:class htd:PurposeOfInvestigation ;
+    sh:message "[H05] The variability attribute refers to no PoI (htd:forPoI)." ] .
+
+# H06 verify has a spec
+htdsh:H06 a sh:NodeShape ; sh:targetClass htd:PurposeOfInvestigation ; sh:severity sh:Warning ;
+  sh:sparql [ sh:prefixes htdsh:prefixes ;
+    sh:message "[H06] A verification PoI should concern a function with a referenced specification (htd:functionSpecification)." ;
+    sh:select """SELECT $this WHERE { $this htd:poiKind htd:Verification .
+      FILTER NOT EXISTS { $this htd:concernsFunction ?f . ?f htd:functionSpecification ?s } }""" ] .
+
+# H07 OuI bounded: never a function
+htdsh:H07 a sh:NodeShape ; sh:targetSubjectsOf htd:hasObjectUnderInvestigation ;
+  sh:sparql [ sh:prefixes htdsh:prefixes ;
+    sh:message "[H07] The object under investigation is a function; name the component(s) that realise it." ;
+    sh:select """SELECT $this ?value WHERE { $this htd:hasObjectUnderInvestigation ?fv .
+      ?fv htd:refersTo ?value . ?value a htd:Function }""" ] .
+
+# H08 QA form follows the PoI kind
+htdsh:H08 a sh:NodeShape ; sh:targetClass htd:QualityAttribute ; sh:severity sh:Warning ;
+  sh:sparql [ sh:prefixes htdsh:prefixes ;
+    sh:message "[H08] A quality attribute for a verification PoI states an acceptance threshold (htd:threshold). (Not checked when its metric also serves a characterization PoI: the quality attribute names a metric, not the criterion it is for.)" ;
+    sh:select """SELECT $this WHERE { $this htd:forMetric/htd:forCriterion/htd:forPoI/htd:poiKind ?kind .
+      FILTER (?kind = htd:Verification)
+      FILTER NOT EXISTS { $this htd:threshold ?t }
+      FILTER NOT EXISTS { $this htd:forMetric/htd:forCriterion/htd:forPoI/htd:poiKind htd:Characterization } }""" ] ,
+  [ sh:prefixes htdsh:prefixes ;
+    sh:message "[H08] A quality attribute states a threshold or the required result quality (htd:resultQuality)." ;
+    sh:select """SELECT $this WHERE { FILTER NOT EXISTS { $this htd:threshold ?t } FILTER NOT EXISTS { $this htd:resultQuality ?q } }""" ] .
+
+# H11 every TCR covered (only once the test case has Test Specifications)
+htdsh:H11 a sh:NodeShape ; sh:targetClass htd:TestCriterion ; sh:severity sh:Warning ;
+  sh:sparql [ sh:prefixes htdsh:prefixes ;
+    sh:message "[H11] The criterion is not qualified (Q), not covered by contributions (C) with a combination rule, and not deferred." ;
+    sh:select """SELECT $this WHERE {
+      $this htd:forPoI ?poi . ?tc htd:hasPurposeOfInvestigation ?poi . ?anyts dcterms:isPartOf ?tc .
+      FILTER NOT EXISTS { ?q htd:qualifiesCriteria $this }
+      FILTER NOT EXISTS { ?c htd:contributesToCriteria $this . $this htd:combinationRule ?r }
+      FILTER NOT EXISTS { $this htd:descriptionStatus htd:Deferred } }""" ] .
+
+# H12 every TS earns its place
+htdsh:H12 a sh:NodeShape ; sh:targetClass htd:TestSpecification ; sh:severity sh:Warning ;
+  sh:sparql [ sh:prefixes htdsh:prefixes ;
+    sh:message "[H12] The Test Specification qualifies and contributes to no test criterion." ;
+    sh:select """SELECT $this WHERE { FILTER NOT EXISTS { $this htd:qualifiesCriteria|htd:contributesToCriteria ?c } }""" ] .
+
+# H13 prerequisites explicit
+htdsh:H13 a sh:NodeShape ; sh:targetSubjectsOf htd:prerequisiteFor ; sh:severity sh:Warning ;
+  sh:sparql [ sh:prefixes htdsh:prefixes ;
+    sh:message "[H13] A prerequisite Test Specification also precedes the one it serves (htd:precedes) and names its test object (htd:hasTestObject)." ;
+    sh:select """SELECT $this ?value WHERE { $this htd:prerequisiteFor ?value .
+      FILTER (NOT EXISTS { $this htd:precedes+ ?value } || NOT EXISTS { $this htd:hasTestObject ?o }) }""" ] .
+
+# Required links between artefacts (stated exceptions to text first)
+htdsh:TS a sh:NodeShape ; sh:targetClass htd:TestSpecification ;
+  sh:property [ sh:path dcterms:isPartOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class htd:TestCase ;
+    sh:message "[H16] A Test Specification is part of exactly one Test Case (dcterms:isPartOf)." ] .
+htdsh:ES a sh:NodeShape ; sh:targetClass htd:ExperimentSpecification ;
+  sh:property [ sh:path htd:realizesTestSpecification ; sh:minCount 1 ; sh:maxCount 1 ; sh:class htd:TestSpecification ;
+    sh:message "[H17] An Experiment Specification realises exactly one Test Specification." ] .
+htdsh:FV a sh:NodeShape ; sh:targetClass htd:FieldValue ;
+  sh:or ( [ sh:path rdf:value ; sh:minCount 1 ] [ sh:path htd:refersTo ; sh:minCount 1 ] [ sh:path htd:valueStatus ; sh:minCount 1 ] ) ;
+  sh:message "[H18] A field value has text, a structured target, or a status." .
+htdsh:Version a sh:NodeShape ; sh:targetClass htd:DescriptionArtefact ;
+  sh:property [ sh:path htd:version ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:pattern "^[0-9]+\\.[0-9]+$" ;
+    sh:message "[H19] A description artefact has at most one version, written major.minor (e.g. 1.2)." ] .

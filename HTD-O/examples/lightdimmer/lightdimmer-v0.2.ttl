@@ -1,0 +1,354 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix htd: <https://w3id.org/htd-o#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix scm: <https://w3id.org/scm-o#> .
+@prefix scmd: <https://w3id.org/scm-o/domains#> .
+@prefix tc: <urn:erigrid-htd:LightDimmer:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+tc:QA1 a htd:QualityAttribute ;
+    htd:forMetric tc:TM1 ;
+    htd:threshold "restored brightness within +/- 5 % of the level before switch-off (illustrative)" .
+
+tc:QA2 a htd:QualityAttribute ;
+    htd:forMetric tc:TM2 ;
+    htd:threshold "95 % confidence interval per bulb type, p < 0.05 for type differences" .
+
+tc:QA3 a htd:QualityAttribute ;
+    htd:forMetric tc:TM4 ;
+    htd:threshold "at least 80 % of users rate >= 4 (illustrative)" .
+
+tc:TM3 a htd:TargetMetric ;
+    rdfs:label "Short-term light flicker Pst_LM (IEC TR 61547-1)" ;
+    htd:forCriterion tc:TCR2 ;
+    htd:measurementType "quantitative" ;
+    htd:unit "1" .
+
+tc:TS1 a htd:TestSpecification ;
+    rdfs:label "Characterize undimmed baseline brightness and flicker of each bulb sample" ;
+    dcterms:isPartOf tc:TC ;
+    htd:contributesToCriteria tc:TCR1b ;
+    htd:descriptionStatus htd:Seed ;
+    htd:hasTestObject tc:ss3 ;
+    htd:outputParameter "TM1 brightness [lm]",
+        "TM3 Pst_LM [1]" ;
+    htd:precedes tc:TS3 ;
+    htd:prerequisiteFor tc:TS3 ;
+    htd:testRationale "Separates the dimmer's effect from bulb-to-bulb variation; feeds TS3." ;
+    htd:testingApproach "hardware lab test, bulb on nominal supply without dimmer" ;
+    htd:uncertaintySource tc:VA1,
+        tc:VA2,
+        tc:VA4 ;
+    htd:variesAttribute tc:VA3,
+        tc:VA4 .
+
+tc:TS2 a htd:TestSpecification ;
+    rdfs:label "Verify toggle, dim/brighten and level memory of the dimmer" ;
+    dcterms:isPartOf tc:TC ;
+    htd:descriptionStatus htd:Seed ;
+    htd:hasTestObject tc:ss2 ;
+    htd:inputParameter "user tap / hold sequence" ;
+    htd:outputParameter "TM1 brightness [lm]" ;
+    htd:precedes tc:TS3,
+        tc:TS4 ;
+    htd:prerequisiteFor tc:TS3,
+        tc:TS4 ;
+    htd:qualifiesCriteria tc:TCR1a ;
+    htd:stoppingCriteria "test complete OR bulb fails to turn on OR bulb fails to dim" ;
+    htd:testingApproach "hardware lab test with one reference bulb" .
+
+tc:FuT5 a htd:Function ;
+    rdfs:label "LV supply" ;
+    htd:realisedBy tc:ss1 .
+
+tc:QS a htd:QualificationStrategy ;
+    dcterms:description "Bulb baselines (TS1) and functional verification (TS2) run in parallel. TS2 must pass before the bulb compatibility characterization (TS3) and the haptic user study (TS4). The dimming range combines TS3 with the TS1 baselines; flicker and haptic acceptance are qualified by TS3 and TS4 alone." .
+
+tc:SuT a htd:GenericSystemConfigurationArtifact ;
+    rdfs:label "LightDimmer SuT" ;
+    htd:hasRepresentation tc:SuT-figure,
+        tc:SuT-graph ;
+    htd:hasSCType htd:TC-GSC .
+
+tc:SuT-figure a htd:SCRepresentation ;
+    dcterms:format "text/vnd.mermaid" ;
+    rdf:value """flowchart LR
+  ss1["ss1: LV grid"] -- "electrical: 230 V AC" --> ss2
+  ss2[["ss2: Light dimmer (OuI)"]] -- "electrical: dimmed AC" --> ss3["ss3: Bulb"]
+  ss4(["ss4: User"]) -- "haptic: press / hold" --> ss2
+  ss3 -- "photometric: light" --> ss4""" ;
+    htd:representationFormat htd:Diagram .
+
+tc:SuT-graph a htd:SCRepresentation,
+        scm:SystemConfigurationContainer ;
+    htd:representationFormat htd:RDF_OWL ;
+    scm:contains tc:Haptic,
+        tc:Photometric,
+        tc:SuT-region,
+        tc:cp1,
+        tc:cp2,
+        tc:cp3,
+        tc:cp4,
+        tc:ss1,
+        tc:ss1.t1,
+        tc:ss2,
+        tc:ss2.t1,
+        tc:ss2.t2,
+        tc:ss2.t3,
+        tc:ss3,
+        tc:ss3.t1,
+        tc:ss3.t2,
+        tc:ss4,
+        tc:ss4.t1,
+        tc:ss4.t2 ;
+    scm:hasSCType htd:TC-GSC ;
+    scm:representsHTDArtifact tc:SuT .
+
+tc:TM1 a htd:TargetMetric ;
+    rdfs:label "Brightness" ;
+    htd:forCriterion tc:TCR1a,
+        tc:TCR1b ;
+    htd:measurementType "quantitative" ;
+    htd:unit "lm" .
+
+tc:TM2 a htd:TargetMetric ;
+    rdfs:label "Relative dimming range" ;
+    htd:forCriterion tc:TCR1b ;
+    htd:measurementType "quantitative" ;
+    htd:unit "%" .
+
+tc:TM4 a htd:TargetMetric ;
+    rdfs:label "Haptic satisfaction score" ;
+    htd:forCriterion tc:TCR3 ;
+    htd:measurementType "qualitative" ;
+    htd:unit "Likert 1-5" .
+
+tc:VA5 a htd:VariabilityAttribute ;
+    rdfs:label "User press force and switching frequency" ;
+    htd:actsOn tc:ss4 ;
+    htd:controllability htd:Controllable ;
+    htd:forPoI tc:PoI3 ;
+    htd:variabilityRange "users sampled across 3 sigma of the population distribution" .
+
+tc:cp1 a scm:ConnectionPoint ;
+    rdfs:label "electrical: 230 V AC" ;
+    scm:joins tc:ss1.t1,
+        tc:ss2.t1 .
+
+tc:cp2 a scm:ConnectionPoint ;
+    rdfs:label "electrical: dimmed AC" ;
+    scm:joins tc:ss2.t2,
+        tc:ss3.t1 .
+
+tc:cp3 a scm:ConnectionPoint ;
+    rdfs:label "haptic: press / hold" ;
+    scm:joins tc:ss2.t3,
+        tc:ss4.t1 .
+
+tc:cp4 a scm:ConnectionPoint ;
+    rdfs:label "photometric: light" ;
+    scm:joins tc:ss3.t2,
+        tc:ss4.t2 .
+
+tc:FuT4 a htd:Function ;
+    rdfs:label "Bulb light emission" ;
+    htd:realisedBy tc:ss3 .
+
+tc:SuT-region a scm:Region ;
+    rdfs:label "System under Test"@en ;
+    scm:member tc:ss1,
+        tc:ss2,
+        tc:ss3,
+        tc:ss4 .
+
+tc:TCR1a a htd:TestCriterion ;
+    rdfs:label "On/off state and restored level are correct" ;
+    htd:forPoI tc:PoI1 .
+
+tc:TCR2 a htd:TestCriterion ;
+    rdfs:label "Flicker per bulb and dimming level" ;
+    htd:forPoI tc:PoI2 .
+
+tc:TCR3 a htd:TestCriterion ;
+    rdfs:label "Touch feedback and click sound are acceptable" ;
+    htd:forPoI tc:PoI3 .
+
+tc:TS4 a htd:TestSpecification ;
+    rdfs:label "Validate haptic operability with a user panel" ;
+    dcterms:isPartOf tc:TC ;
+    htd:descriptionStatus htd:Seed ;
+    htd:hasTestObject tc:ss2 ;
+    htd:outputParameter "TM4 haptic satisfaction score" ;
+    htd:qualifiesCriteria tc:TCR3 ;
+    htd:testingApproach "user study with survey" ;
+    htd:variesAttribute tc:VA5 .
+
+tc:VA1 a htd:VariabilityAttribute ;
+    rdfs:label "LV supply voltage" ;
+    htd:actsOn tc:ss1 ;
+    htd:controllability htd:Uncontrollable ;
+    htd:forPoI tc:PoI2 ;
+    htd:variabilityRange "normal(mean = nominal, sd = 5 % of nominal)" .
+
+tc:VA2 a htd:VariabilityAttribute ;
+    rdfs:label "Ambient light" ;
+    htd:controllability htd:Uncontrollable ;
+    htd:variabilityRange "[100, 1000] W/m2 equivalent irradiance" .
+
+tc:VA3 a htd:VariabilityAttribute ;
+    rdfs:label "Bulb type" ;
+    htd:actsOn tc:ss3 ;
+    htd:controllability htd:Controllable ;
+    htd:forPoI tc:PoI1,
+        tc:PoI2 ;
+    htd:variabilityRange "{incandescent, LED}" .
+
+tc:FuI3 a htd:Function ;
+    rdfs:label "Level memory" ;
+    htd:functionSpecification "When turned on, the light resumes its previous dimming level." ;
+    htd:realisedBy tc:ss2 .
+
+tc:PoI1 a htd:PurposeOfInvestigation ;
+    rdfs:label "Verify that the dimmer's toggle, dim/brighten and level-memory functions operate as specified." ;
+    htd:concernsFunction tc:FuI1,
+        tc:FuI2,
+        tc:FuI3 ;
+    htd:concernsObject tc:ss2 ;
+    htd:poiKind htd:Verification .
+
+tc:PoI3 a htd:PurposeOfInvestigation ;
+    rdfs:label "Validate that users with different dexterity can operate the switch comfortably." ;
+    htd:concernsFunction tc:FuI1,
+        tc:FuI2 ;
+    htd:concernsObject tc:ss2 ;
+    htd:poiKind htd:Validation .
+
+tc:ss1.t1 a scm:Terminal ;
+    scm:hasDomain scmd:LV .
+
+tc:ss2.t1 a scm:Terminal ;
+    scm:hasDomain scmd:LV .
+
+tc:ss2.t2 a scm:Terminal ;
+    scm:hasDomain scmd:LV .
+
+tc:ss2.t3 a scm:Terminal ;
+    scm:hasDomain tc:Haptic .
+
+tc:ss3.t1 a scm:Terminal ;
+    scm:hasDomain scmd:LV .
+
+tc:ss3.t2 a scm:Terminal ;
+    scm:hasDomain tc:Photometric .
+
+tc:ss4 a scm:Component ;
+    rdfs:label "User" ;
+    scm:hasTerminal tc:ss4.t1,
+        tc:ss4.t2 ;
+    scm:identifier "ss4" .
+
+tc:ss4.t1 a scm:Terminal ;
+    scm:hasDomain tc:Haptic .
+
+tc:ss4.t2 a scm:Terminal ;
+    scm:hasDomain tc:Photometric .
+
+tc:FuI1 a htd:Function ;
+    rdfs:label "Toggle" ;
+    htd:functionSpecification "A single tap toggles the light between on and off." ;
+    htd:realisedBy tc:ss2 .
+
+tc:Haptic a scm:Domain ;
+    rdfs:label "Haptic" ;
+    scm:parentDomain scmd:Mechanical .
+
+tc:Photometric a scm:Domain ;
+    rdfs:label "Photometric" .
+
+tc:TC a htd:TestCase ;
+    rdfs:label "Light Dimmer" ;
+    dcterms:creator "Tue V. Jensen" ;
+    dcterms:date "2026-11-21"^^xsd:date ;
+    dcterms:description "Illustrative export of the LightDimmer example (Examples/BASIC_Light_Dimmer), restructured by the grill-test-case skill. Thresholds not in the original example are invented for illustration." ;
+    rdfs:comment "status: illustrative" ;
+    owl:versionInfo "02" ;
+    htd:hasDomainUnderInvestigation scmd:LV,
+        tc:Haptic,
+        tc:Photometric ;
+    htd:hasFunctionUnderInvestigation tc:FuI1,
+        tc:FuI2,
+        tc:FuI3 ;
+    htd:hasFunctionUnderTest tc:FuI1,
+        tc:FuI2,
+        tc:FuI3,
+        tc:FuT4,
+        tc:FuT5 ;
+    htd:hasObjectUnderInvestigation tc:ss2 ;
+    htd:hasPurposeOfInvestigation tc:PoI1,
+        tc:PoI2,
+        tc:PoI3 ;
+    htd:hasQualificationStrategy tc:QS ;
+    htd:hasSystemUnderTest tc:SuT-region ;
+    htd:narrative "A push-button light dimmer is marketed as working with any bulb on the market and being easy to operate for all users. This test case verifies that its switching, dimming and memory functions work as specified, characterizes how its dimming performance varies across LED and incandescent bulbs, and validates that users with different dexterity can operate it comfortably." ;
+    htd:project "Distributed controller course" .
+
+tc:TCR1b a htd:TestCriterion ;
+    rdfs:label "Dimming range per bulb, relative to its undimmed baseline" ;
+    htd:combinationRule "TM2 = dimmed brightness from TS3 divided by baseline brightness from TS1, per bulb sample; pooled per bulb type." ;
+    htd:forPoI tc:PoI2 .
+
+tc:TS3 a htd:TestSpecification ;
+    rdfs:label "Characterize dimming range and flicker across bulb types" ;
+    dcterms:isPartOf tc:TC ;
+    htd:contributesToCriteria tc:TCR1b ;
+    htd:descriptionStatus htd:Seed ;
+    htd:hasTestObject tc:ss2 ;
+    htd:outputParameter "TM1 brightness [lm]",
+        "TM3 Pst_LM [1]" ;
+    htd:qualifiesCriteria tc:TCR2 ;
+    htd:testingApproach "hardware lab test; incandescent and LED as separate experiments" ;
+    htd:uncertaintySource tc:VA1,
+        tc:VA2,
+        tc:VA4 ;
+    htd:variesAttribute tc:VA3,
+        tc:VA4 .
+
+tc:VA4 a htd:VariabilityAttribute ;
+    rdfs:label "Bulb sample within type" ;
+    htd:actsOn tc:ss3 ;
+    htd:controllability htd:Uncontrollable ;
+    htd:forPoI tc:PoI2 ;
+    htd:variabilityRange "normal around nominal ratings" .
+
+tc:ss1 a scm:Component ;
+    rdfs:label "LV grid" ;
+    scm:hasTerminal tc:ss1.t1 ;
+    scm:identifier "ss1" .
+
+tc:FuI2 a htd:Function ;
+    rdfs:label "Dim / brighten" ;
+    htd:functionSpecification "While on, a long hold first dims, then brightens the light." ;
+    htd:realisedBy tc:ss2 .
+
+tc:PoI2 a htd:PurposeOfInvestigation ;
+    rdfs:label "Characterize how the dimming performance varies across LED and incandescent bulbs." ;
+    htd:concernsFunction tc:FuI2,
+        tc:FuT4 ;
+    htd:concernsObject tc:ss2 ;
+    htd:poiKind htd:Characterization .
+
+tc:ss3 a scm:Component ;
+    rdfs:label "Bulb" ;
+    scm:hasTerminal tc:ss3.t1,
+        tc:ss3.t2 ;
+    scm:identifier "ss3" .
+
+tc:ss2 a scm:Component ;
+    rdfs:label "Light dimmer" ;
+    scm:hasTerminal tc:ss2.t1,
+        tc:ss2.t2,
+        tc:ss2.t3 ;
+    scm:identifier "ss2" .
+

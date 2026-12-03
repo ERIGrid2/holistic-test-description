@@ -1,0 +1,1735 @@
+{
+    "$defs": {
+        "Artefact": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "described_retrospectively": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "local label, e.g. PoI1, TCR1a, TC01.TS1",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "where the text comes from (a document, template file, page)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Status"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "version": {
+                    "pattern": "^[0-9]+\\.[0-9]+$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "Artefact",
+            "type": "object"
+        },
+        "Controllability": {
+            "description": "",
+            "enum": [
+                "controllable",
+                "uncontrollable"
+            ],
+            "title": "Controllability",
+            "type": "string"
+        },
+        "ExperimentSpecification": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "described_retrospectively": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "equipment_precision": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "experiment_design": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "local label, e.g. PoI1, TCR1a, TC01.TS1",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "measurement_uncertainty": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "planned_data_storage": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "realisation": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/RealisationKind"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "realisation_text": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "research_infrastructure": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "research_infrastructure_ref": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "setup": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "setup_ref": {
+                    "description": "the experiment setup (E-SC) as a system configuration model",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "setup_uncertainties": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "where the text comes from (a document, template file, page)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Status"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "test_specification": {
+                    "type": "string"
+                },
+                "uncertainty_management": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "pattern": "^[0-9]+\\.[0-9]+$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "test_specification",
+                "id"
+            ],
+            "title": "ExperimentSpecification",
+            "type": "object"
+        },
+        "Function": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "local label, e.g. PoI1, TCR1a, TC01.TS1",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "realised_by": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "realised_by_ref": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "where the text comes from (a document, template file, page)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "specification": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Status"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "sub_function_of": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "Function",
+            "type": "object"
+        },
+        "Node": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "local label, e.g. PoI1, TCR1a, TC01.TS1",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "where the text comes from (a document, template file, page)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Status"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "Node",
+            "type": "object"
+        },
+        "PoIKind": {
+            "description": "",
+            "enum": [
+                "characterization",
+                "verification",
+                "validation"
+            ],
+            "title": "PoIKind",
+            "type": "string"
+        },
+        "PrefixDeclaration": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "namespace": {
+                    "format": "uri",
+                    "type": "string"
+                },
+                "prefix": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "prefix",
+                "namespace"
+            ],
+            "title": "PrefixDeclaration",
+            "type": "object"
+        },
+        "PrefixDeclaration__identifier_optional": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "namespace": {
+                    "format": "uri",
+                    "type": "string"
+                },
+                "prefix": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "namespace"
+            ],
+            "title": "PrefixDeclaration",
+            "type": "object"
+        },
+        "PurposeOfInvestigation": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "concerns_function": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "concerns_object": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "depends_on": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "local label, e.g. PoI1, TCR1a, TC01.TS1",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "kind": {
+                    "$ref": "#/$defs/PoIKind"
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "where the text comes from (a document, template file, page)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Status"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "kind",
+                "id"
+            ],
+            "title": "PurposeOfInvestigation",
+            "type": "object"
+        },
+        "QualificationStrategy": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "described_retrospectively": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "local label, e.g. PoI1, TCR1a, TC01.TS1",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "where the text comes from (a document, template file, page)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Status"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "uncertainty_strategy": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "pattern": "^[0-9]+\\.[0-9]+$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "QualificationStrategy",
+            "type": "object"
+        },
+        "QualityAttribute": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "for_metric": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "local label, e.g. PoI1, TCR1a, TC01.TS1",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "result_quality": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "where the text comes from (a document, template file, page)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Status"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "threshold": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "threshold_provenance": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ThresholdProvenance"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "threshold_ref": {
+                    "description": "a structured statement of the threshold, e.g. a constraint of a system configuration model",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "for_metric",
+                "id"
+            ],
+            "title": "QualityAttribute",
+            "type": "object"
+        },
+        "RealisationKind": {
+            "description": "",
+            "enum": [
+                "simulation",
+                "co_simulation",
+                "hardware",
+                "hil",
+                "phil",
+                "field",
+                "mixed"
+            ],
+            "title": "RealisationKind",
+            "type": "string"
+        },
+        "Status": {
+            "description": "",
+            "enum": [
+                "seed",
+                "draft",
+                "settled",
+                "deferred",
+                "parked"
+            ],
+            "title": "Status",
+            "type": "string"
+        },
+        "TargetMetric": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "for_criterion": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "local label, e.g. PoI1, TCR1a, TC01.TS1",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "measurement_type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "where the text comes from (a document, template file, page)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Status"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "unit": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "for_criterion",
+                "id"
+            ],
+            "title": "TargetMetric",
+            "type": "object"
+        },
+        "TestCase": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "author": {
+                    "description": "the template header's Author: every author, first author first (one entry per person)",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "date": {
+                    "description": "the template header's Date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "described_retrospectively": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "domains_under_investigation": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "domains_under_investigation_ref": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "factor_analysis": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "functions_under_investigation": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "functions_under_test": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "local label, e.g. PoI1, TCR1a, TC01.TS1",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "narrative": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "objects_under_investigation": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "objects_under_investigation_ref": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "planned_input_data": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "planned_output_data": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "project": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "purposes": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "qualification_strategy": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "where the text comes from (a document, template file, page)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Status"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "system_under_test": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "system_under_test_ref": {
+                    "description": "a region of a system configuration model (e.g. an SCM-O scm:Region)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "test_objectives": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "use_case": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "pattern": "^[0-9]+\\.[0-9]+$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "TestCase",
+            "type": "object"
+        },
+        "TestCriterion": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "combination_rule": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "for_poi": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "local label, e.g. PoI1, TCR1a, TC01.TS1",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "judges_property_of": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "refines": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "where the text comes from (a document, template file, page)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Status"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "for_poi",
+                "id"
+            ],
+            "title": "TestCriterion",
+            "type": "object"
+        },
+        "TestDescription": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "conforms_to": {
+                    "description": "the schema version, https://w3id.org/htd-o/schema/test-description/0.2",
+                    "format": "uri",
+                    "type": "string"
+                },
+                "created": {
+                    "description": "when this file was written (date or date-time)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "criteria": {
+                    "items": {
+                        "$ref": "#/$defs/TestCriterion"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "how the file was prepared, e.g. converted from a template document, or written in an interview with an agent skill; the authors of the test description are the test case's author",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "experiment_specifications": {
+                    "items": {
+                        "$ref": "#/$defs/ExperimentSpecification"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "functions": {
+                    "items": {
+                        "$ref": "#/$defs/Function"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "part_of": {
+                    "description": "what the description belongs to, e.g. a project, a benchmark or an experiment record",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "prefixes": {
+                    "additionalProperties": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/PrefixDeclaration__identifier_optional"
+                            },
+                            {
+                                "format": "uri",
+                                "type": "string"
+                            }
+                        ]
+                    },
+                    "description": "CURIE prefixes used in ids and _ref values, e.g. {gd: https://w3id.org/htd-o/examples/gdrts/}",
+                    "type": [
+                        "object",
+                        "null"
+                    ]
+                },
+                "purposes": {
+                    "items": {
+                        "$ref": "#/$defs/PurposeOfInvestigation"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "qualification_strategies": {
+                    "items": {
+                        "$ref": "#/$defs/QualificationStrategy"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "quality_attributes": {
+                    "items": {
+                        "$ref": "#/$defs/QualityAttribute"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "target_metrics": {
+                    "items": {
+                        "$ref": "#/$defs/TargetMetric"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "test_cases": {
+                    "items": {
+                        "$ref": "#/$defs/TestCase"
+                    },
+                    "type": "array"
+                },
+                "test_specifications": {
+                    "items": {
+                        "$ref": "#/$defs/TestSpecification"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "variability_attributes": {
+                    "items": {
+                        "$ref": "#/$defs/VariabilityAttribute"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "conforms_to",
+                "test_cases"
+            ],
+            "title": "TestDescription",
+            "type": "object"
+        },
+        "TestSpecification": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "contributes_to": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "described_retrospectively": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "local label, e.g. PoI1, TCR1a, TC01.TS1",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "initial_state": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "input_parameters": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "input_parameters_ref": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "other_parameters": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "output_parameters": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "output_parameters_ref": {
+                    "description": "e.g. measurement points of a system configuration model",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "precedes": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "prerequisite_for": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "qualifies": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "rationale": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "ri_mapping": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "where the text comes from (a document, template file, page)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "state_evolution": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Status"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "stopping_criteria": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "target_measures": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "temporal_resolution": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "test_case": {
+                    "type": "string"
+                },
+                "test_design": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "test_object": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "test_object_ref": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "test_system": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "test_system_ref": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "testing_approach": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "uncertainty_sources": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "uncertainty_sources_ref": {
+                    "description": "e.g. uncontrollable variability attributes or uncertainty factors",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "varies_attribute": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "pattern": "^[0-9]+\\.[0-9]+$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "test_case",
+                "id"
+            ],
+            "title": "TestSpecification",
+            "type": "object"
+        },
+        "ThresholdProvenance": {
+            "description": "",
+            "enum": [
+                "stated_in_source",
+                "assumed"
+            ],
+            "title": "ThresholdProvenance",
+            "type": "string"
+        },
+        "VariabilityAttribute": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "acts_on": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "acts_on_ref": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "controllability": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Controllability"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "for_poi": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "local label, e.g. PoI1, TCR1a, TC01.TS1",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "where the text comes from (a document, template file, page)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Status"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "variability_range": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "VariabilityAttribute",
+            "type": "object"
+        }
+    },
+    "$id": "https://w3id.org/htd-o/schema/test-description",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": false,
+    "description": "",
+    "metamodel_version": "1.12.0",
+    "properties": {
+        "conforms_to": {
+            "description": "the schema version, https://w3id.org/htd-o/schema/test-description/0.2",
+            "format": "uri",
+            "type": "string"
+        },
+        "created": {
+            "description": "when this file was written (date or date-time)",
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "criteria": {
+            "items": {
+                "$ref": "#/$defs/TestCriterion"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "description": {
+            "description": "how the file was prepared, e.g. converted from a template document, or written in an interview with an agent skill; the authors of the test description are the test case's author",
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "experiment_specifications": {
+            "items": {
+                "$ref": "#/$defs/ExperimentSpecification"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "functions": {
+            "items": {
+                "$ref": "#/$defs/Function"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "id": {
+            "type": "string"
+        },
+        "part_of": {
+            "description": "what the description belongs to, e.g. a project, a benchmark or an experiment record",
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "prefixes": {
+            "additionalProperties": {
+                "anyOf": [
+                    {
+                        "$ref": "#/$defs/PrefixDeclaration__identifier_optional"
+                    },
+                    {
+                        "format": "uri",
+                        "type": "string"
+                    }
+                ]
+            },
+            "description": "CURIE prefixes used in ids and _ref values, e.g. {gd: https://w3id.org/htd-o/examples/gdrts/}",
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "purposes": {
+            "items": {
+                "$ref": "#/$defs/PurposeOfInvestigation"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "qualification_strategies": {
+            "items": {
+                "$ref": "#/$defs/QualificationStrategy"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "quality_attributes": {
+            "items": {
+                "$ref": "#/$defs/QualityAttribute"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "target_metrics": {
+            "items": {
+                "$ref": "#/$defs/TargetMetric"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "test_cases": {
+            "items": {
+                "$ref": "#/$defs/TestCase"
+            },
+            "type": "array"
+        },
+        "test_specifications": {
+            "items": {
+                "$ref": "#/$defs/TestSpecification"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "variability_attributes": {
+            "items": {
+                "$ref": "#/$defs/VariabilityAttribute"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        }
+    },
+    "required": [
+        "id",
+        "conforms_to",
+        "test_cases"
+    ],
+    "title": "htd_test_description",
+    "type": "object",
+    "version": "0.2.0"
+}
