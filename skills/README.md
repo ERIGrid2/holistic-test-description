@@ -1,6 +1,6 @@
 # HTD agent skills
 
-Agent skills that help write ERIGrid Holistic Test Descriptions (HTD) together with an AI coding agent such as Claude Code.
+Agent skills that help write ERIGrid Holistic Test Descriptions (HTD) together with an AI coding agent such as Claude Code, GitHub Copilot or OpenAI Codex. Each skill is a folder with a `SKILL.md`, in the open Agent Skills format: the plugin install below is for Claude Code, and the manual copy works for any agent that reads skill folders.
 
 | Skill | What it does |
 |---|---|
@@ -44,7 +44,7 @@ Each skill is a self-contained folder. Copy it into your personal or project ski
 cp -r skills/grill-test-case ~/.claude/skills/
 ```
 
-It is then available as `/grill-test-case`. Other agents that read `SKILL.md` folders (the open Agent Skills format) can use the same folder.
+It is then available as `/grill-test-case`. For other agents that read `SKILL.md` folders (e.g. GitHub Copilot, OpenAI Codex), copy the same folder into that agent's skills directory; see its documentation for where that is.
 
 ## Checking the output
 

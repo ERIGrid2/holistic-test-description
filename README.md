@@ -41,7 +41,7 @@ See the [HTD-O README](HTD-O/README.md) for the modelling, the validation rules,
 
 ### Agent skills
 
-The ![skills subfolder](skills) contains agent skills (e.g. for Claude Code). `grill-test-case` interviews you round by round to write a Test Case and its Qualification Strategy, top-down from a goal or bottom-up from an experiment, and outlines the resulting Test Specifications. It writes the result as Markdown and as an HTD-O test description (JSON, in the HTD-O schema above). In Claude Code, install the skills with:
+The ![skills subfolder](skills) contains agent skills for AI coding agents (e.g. Claude Code, GitHub Copilot, OpenAI Codex). `grill-test-case` interviews you round by round to write a Test Case and its Qualification Strategy, top-down from a goal or bottom-up from an experiment, and outlines the resulting Test Specifications. It writes the result as Markdown and as an HTD-O test description (JSON, in the HTD-O schema above). In Claude Code, install the skills with:
 
 ```
 /plugin install holistic-test-description --marketplace ERIGrid2/holistic-test-description
