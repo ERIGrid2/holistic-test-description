@@ -89,7 +89,8 @@ they do not resolve yet.
 ## Tooling (`htdo`)
 
 ```bash
-pip install ./HTD-O                  # or: pip install "./HTD-O[schema]" for JSON/YAML (LinkML runtime)
+pip install "./HTD-O[schema]"        # in a checkout; [schema] adds JSON/YAML (LinkML runtime)
+# without a checkout: pip install "htd-o[schema] @ git+https://github.com/ERIGrid2/holistic-test-description.git#subdirectory=HTD-O"
 htdo-validate DESCRIPTION.ttl [MORE.ttl|.jsonld ...] [--modules core,uncertainty] [--report R.txt]
 htdo-description to-rdf DESCRIPTION.json|yaml -o DESCRIPTION.ttl      # checks the JSON Schema first
 htdo-description from-rdf DESCRIPTION.ttl --id ID -o DESCRIPTION.json

@@ -56,7 +56,7 @@ htdo-description to-rdf <ID>.test-description.json -o <ID>.ttl   # checks the JS
 htdo-validate <ID>.ttl                                           # HTD-O rules H01–H19
 ```
 
-The companion `<ID>.configurations.jsonld` uses SCM-O terms for the System under Test sketch; SCM-O's own tooling (not part of this repository) adds the configuration rules and the sketch check H10. See [`grill-test-case/EXPORT.md`](grill-test-case/EXPORT.md).
+The companion `<ID>.configurations.jsonld` uses SCM-O terms for the System under Test sketch; SCM-O's own tooling (not part of this repository) adds the configuration rules and the sketch check H10. SCM-O is not published yet, so its `scm:` and `scmd:` IRIs do not resolve; the files do not need them to (the context is inlined), and HTD-O's validation ignores SCM-O terms. See [`grill-test-case/EXPORT.md`](grill-test-case/EXPORT.md).
 
 ## Structure
 

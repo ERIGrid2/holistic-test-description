@@ -7,7 +7,7 @@ Beside the Markdown, write two files. Tools and later steps (completing the Test
 | `<TestCaseID>.test-description.json` | Test Case, functions, PoIs, criteria, metrics, VAs, QAs, Qualification Strategy, Test Specification seeds, Experiment Specifications (if settled) | **HTD-O test-description schema v0.2**: plain JSON; it becomes JSON-LD with HTD-O's context |
 | `<TestCaseID>.configurations.jsonld` | the SuT sketch (TC-GSC), TS-SCs, E-SCs and their artefacts | JSON-LD with SCM-O terms, context inlined from [`scm-o.context.jsonld`](scm-o.context.jsonld) |
 
-The test description points into the configurations file through its `_ref` slots. HTD-O itself holds no system configuration model; the configuration file is the structured side.
+The test description points into the configurations file through its `_ref` slots. HTD-O itself holds no system configuration model; the configuration file is the structured side. SCM-O is not published yet, so its `scm:` and `scmd:` IRIs do not resolve; the files do not need them to (the context is inlined), and HTD-O's validation ignores SCM-O terms.
 
 **What goes in depends on the entry** (`SKILL.md`):
 
