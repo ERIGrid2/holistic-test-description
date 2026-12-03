@@ -27,14 +27,19 @@ CASES = [
     ("H19", lambda t: t.replace('htd:version "1.0"', 'htd:version "v1"'), "Warning"),
     ("H19", lambda t: t.replace('htd:version "1.0"', 'htd:version "1.2.3"'), "Warning"),
     ("H19", lambda t: t.replace('htd:version "1.0"', 'htd:version "02"'), "Warning"),
-    # H08 holds for validation PoIs as for verification PoIs
-    ("H08", lambda t: t.replace("htd:poiKind htd:Verification ;", "htd:poiKind htd:Validation ;").replace(
-        'htd:threshold "error < 2 %"', 'htd:resultQuality "3 runs"'), "Warning"),
     # H15 covers the Qualification Strategy, functions under investigation and the PoIs' variability attributes
     ("H15", lambda t: t.replace("ex:fDim a htd:Function ;", "ex:fDim a htd:Function ; htd:descriptionStatus htd:Seed ;"), "Warning"),
     ("H15", lambda t: t.replace("ex:va1 a htd:VariabilityAttribute ;", "ex:va1 a htd:VariabilityAttribute ; htd:descriptionStatus htd:Seed ;"), "Warning"),
     ("H15", lambda t: t.replace("htd:hasPurposeOfInvestigation ex:poi1, ex:poi2 .", "htd:hasPurposeOfInvestigation ex:poi1, ex:poi2 ; htd:hasQualificationStrategy ex:qs .\nex:qs a htd:QualificationStrategy ; htd:descriptionStatus htd:Seed .") , "Warning"),
 ]
+
+
+def test_h08_needs_no_threshold_for_validation():
+    """A validation result is interpreted by the user or engineer: its quality attribute may give an end criterion
+    as result quality, without a pass/fail threshold."""
+    validation = BASE.replace("htd:poiKind htd:Verification ;", "htd:poiKind htd:Validation ;").replace(
+        'htd:threshold "error < 2 %"', 'htd:resultQuality "until the operators have rated 20 dimming sequences"')
+    assert not fires(check(validation), "H08")
 
 
 def test_negative_or_malformed_versions_do_not_crash_validation():

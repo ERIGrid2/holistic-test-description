@@ -76,7 +76,7 @@ they do not resolve yet.
 | H05 | no orphan target metric (used by a quality attribute or a Test Specification) or variability attribute (has `forPoI`) | warning |
 | H06 | a verification PoI concerns a function with a specification | warning |
 | H07 | the object under investigation is not a function | violation |
-| H08 | the quality attribute's form follows the PoI kind (threshold for verification / validation, result quality for characterization); a metric shared with a characterization PoI is not checked for a threshold | warning |
+| H08 | every quality attribute states a threshold or a result quality; for a verification PoI an acceptance threshold (not checked when the metric also serves a characterization PoI). A validation PoI needs no pass/fail threshold: its result is interpreted by the user or engineer, and its quality attribute gives an end criterion (`htd:threshold` or `htd:resultQuality`) | warning |
 | H09 | assumed thresholds yield no pass/fail (a rule for evaluations, outside the description) | – |
 | H10 | the SuT figure agrees with the domains, functions and objects under investigation (needs the configuration model; checked by the configuration ontology's tooling) | warning |
 | H11 | every test criterion is qualified, contributed to with a combination rule, or deferred | warning |

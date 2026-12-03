@@ -341,8 +341,7 @@
       "id": "ld:QA3",
       "identifier": "QA3",
       "for_metric": "ld:TM4",
-      "threshold": "at least 80 % of users rate >= 4",
-      "threshold_provenance": "assumed"
+      "result_quality": "End criterion: ratings (1-5) from at least 20 users across the dexterity groups; the product engineer interprets them, no pass/fail threshold."
     },
     {
       "id": "ld:QA4",
