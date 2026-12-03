@@ -10,7 +10,13 @@
 # example as quoted in Heussen et al., PowerTech 2025, Fig. 3(b).
 # No SuT sketch: every field is text. Structure added here, not in the source, carries status seed.
 
+gd:description-D2 dcterms:conformsTo <https://w3id.org/erigrid/htd-o/schema/test-description/0.2> ;
+  dcterms:created "2026-11-23T10:11:24+00:00" ;
+  dcterms:description "Converted from the HTD template document Examples/GDRTS_Time-Delay_Case/Holistic_Test_Description_DEMO2.docx, field texts copied (shortened where marked …); structure not in the source has status seed."@en .
+
 gd:D2 a htd:TestCase ; rdfs:label "Time Delay Compensation" ; dcterms:identifier "D2" ;
+  dcterms:creator "Mazher Syed" , "Zhiwang Feng" , "Steffen Vogel" , "Alkistis Kontou" , "Alexandros Paspatis" , "Tran The" ;
+  htd:project "ERIGRID 2.0"@en ; htd:version "0.1" ;
   dcterms:source "Examples/GDRTS_Time-Delay_Case/Holistic_Test_Description_DEMO2.docx" ;
   htd:describedRetrospectively false ;
   htd:narrative "Time delay is an inherent characteristic of any closed-loop power hardware in the loop (PHIL) setup affecting both accuracy and stability of the setup. … The renewed challenge is presented through the emergence of geographically distributed simulations …"@en ;

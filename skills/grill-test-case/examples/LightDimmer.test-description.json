@@ -1,8 +1,8 @@
 {
   "id": "ld:description",
   "conforms_to": "https://w3id.org/erigrid/htd-o/schema/test-description/0.2",
-  "contributor": "Tue V. Jensen",
   "created": "2026-11-21",
+  "description": "Written in an interview with the grill-test-case agent skill, from the LightDimmer HTD example (Examples/BASIC_Light_Dimmer).",
   "prefixes": {
     "ld": "urn:erigrid-htd:LightDimmer:",
     "scmd": "https://w3id.org/erigrid/scm-o/domains#"
@@ -12,9 +12,13 @@
       "id": "ld:TC",
       "name": "Light Dimmer",
       "identifier": "LightDimmer",
+      "author": [
+        "Tue V. Jensen"
+      ],
       "description": "Illustrative export of the LightDimmer example (Examples/BASIC_Light_Dimmer), restructured by the grill-test-case skill. Thresholds marked htd:Assumed are not in the original example.",
       "project": "Distributed controller course",
       "version": "0.2",
+      "date": "2026-11-21",
       "narrative": "A push-button light dimmer is marketed as working with any bulb on the market and being easy to operate for all users. This test case verifies that its switching, dimming and memory functions work as specified, characterizes how its dimming performance varies across LED and incandescent bulbs, and validates that users with different dexterity can operate it comfortably.",
       "objects_under_investigation": [
         "ss2: Light dimmer"

@@ -9,6 +9,7 @@ description: >-
   Text first: fields are strings. A field that may also point at a structured target (e.g. a component, region or
   domain of a system configuration model) has a second slot with the suffix `_ref`; both map to the same HTD-O
   property. Per-field status (htd:FieldValue) is only available in the RDF form; node status uses `status`.
+  The template header of a Test Case is identifier, author, project, version and date.
   Other vocabularies extend this schema by importing it (e.g. constraints from a system configuration ontology).
 version: 0.2.0
 license: https://creativecommons.org/licenses/by/4.0/
@@ -58,10 +59,10 @@ classes:
     tree_root: true
     attributes:
       id: {identifier: true, range: uriorcurie}
-      conforms_to: {required: true, slot_uri: dcterms:conformsTo}
+      conforms_to: {required: true, range: uri, slot_uri: dcterms:conformsTo, description: "the schema version, https://w3id.org/erigrid/htd-o/schema/test-description/0.2"}
       part_of: {range: uriorcurie, slot_uri: dcterms:isPartOf, description: "what the description belongs to, e.g. a project, a benchmark or an experiment record"}
-      contributor: {slot_uri: dcterms:creator}
-      created: {slot_uri: dcterms:created}
+      created: {slot_uri: dcterms:created, description: "when this file was written (date or date-time)"}
+      description: {slot_uri: dcterms:description, description: "how the file was prepared, e.g. converted from a template document, or written in an interview with an agent skill; the authors of the test description are the test case's author"}
       prefixes:
         range: PrefixDeclaration
         multivalued: true
@@ -105,6 +106,8 @@ classes:
     is_a: Artefact
     class_uri: htd:TestCase
     attributes:
+      author: {multivalued: true, slot_uri: dcterms:creator, description: "the template header's Author: every author, first author first (one entry per person)"}
+      date: {slot_uri: dcterms:date, description: "the template header's Date"}
       project: {slot_uri: htd:project}
       narrative: {slot_uri: htd:narrative}
       use_case: {slot_uri: htd:relatesToUseCase}

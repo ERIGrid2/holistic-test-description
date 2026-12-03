@@ -22,6 +22,13 @@
     "experiment_specifications": "@included",
     "type": "@type",
     "TestCase": "htd:TestCase",
+    "author": {
+      "@id": "dcterms:creator",
+      "@container": "@set"
+    },
+    "date": {
+      "@id": "dcterms:date"
+    },
     "project": {
       "@id": "htd:project"
     },
@@ -345,6 +352,17 @@
     },
     "planned_data_storage": {
       "@id": "htd:plannedDataStorage"
+    },
+    "conforms_to": {
+      "@id": "dcterms:conformsTo",
+      "@type": "@id"
+    },
+    "part_of": {
+      "@id": "dcterms:isPartOf",
+      "@type": "@id"
+    },
+    "created": {
+      "@id": "dcterms:created"
     },
     "characterization": "htd:Characterization",
     "verification": "htd:Verification",

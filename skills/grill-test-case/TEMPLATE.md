@@ -4,7 +4,7 @@ Source: ERIGrid 2.0 Holistic Test Description, https://github.com/ERIGrid2/holis
 
 ## Header
 
-Test Case ID (`TC##` or a short name, e.g. `LightDimmer`), Author, Project, Version, Date. Version is `major.minor`: `0.x` concept, `1.x` test design, `2.x` post test / documentation. Note when the description is written after the experiment (retrospective). Show it as a single confirmation line, never as a numbered question.
+Test Case ID (`TC##` or a short name, e.g. `LightDimmer`), Author, Project, Version, Date. Author lists every person who wrote the test case, first author first, as the user names them; ask once if the user has not said. The agent is not an author. Version is `major.minor`: `0.x` concept, `1.x` test design, `2.x` post test / documentation. Note when the description is written after the experiment (retrospective). Show it as a single confirmation line, never as a numbered question.
 
 ## Fields in dependency order
 

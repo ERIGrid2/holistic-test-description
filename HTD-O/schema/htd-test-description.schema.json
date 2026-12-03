@@ -776,6 +776,23 @@
             "additionalProperties": false,
             "description": "",
             "properties": {
+                "author": {
+                    "description": "the template header's Author: every author, first author first (one entry per person)",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "date": {
+                    "description": "the template header's Date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "described_retrospectively": {
                     "type": [
                         "boolean",
@@ -1048,15 +1065,12 @@
             "description": "",
             "properties": {
                 "conforms_to": {
+                    "description": "the schema version, https://w3id.org/erigrid/htd-o/schema/test-description/0.2",
+                    "format": "uri",
                     "type": "string"
                 },
-                "contributor": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
                 "created": {
+                    "description": "when this file was written (date or date-time)",
                     "type": [
                         "string",
                         "null"
@@ -1068,6 +1082,13 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "how the file was prepared, e.g. converted from a template document, or written in an interview with an agent skill; the authors of the test description are the test case's author",
+                    "type": [
+                        "string",
                         "null"
                     ]
                 },
@@ -1540,15 +1561,12 @@
     "metamodel_version": "1.12.0",
     "properties": {
         "conforms_to": {
+            "description": "the schema version, https://w3id.org/erigrid/htd-o/schema/test-description/0.2",
+            "format": "uri",
             "type": "string"
         },
-        "contributor": {
-            "type": [
-                "string",
-                "null"
-            ]
-        },
         "created": {
+            "description": "when this file was written (date or date-time)",
             "type": [
                 "string",
                 "null"
@@ -1560,6 +1578,13 @@
             },
             "type": [
                 "array",
+                "null"
+            ]
+        },
+        "description": {
+            "description": "how the file was prepared, e.g. converted from a template document, or written in an interview with an agent skill; the authors of the test description are the test case's author",
+            "type": [
+                "string",
                 "null"
             ]
         },
@@ -1679,4 +1704,3 @@
     "type": "object",
     "version": "0.2.0"
 }
-

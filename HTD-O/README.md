@@ -46,6 +46,10 @@ they do not resolve yet.
   - a variability attribute `forPoI` its purpose of investigation;
   - a Test Specification is `dcterms:isPartOf` its Test Case;
   - an Experiment Specification `realizesTestSpecification` its Test Specification.
+- **Template header.** A test case's header is Dublin Core where it fits: Test Case ID `dcterms:identifier`, Author
+  `dcterms:creator` (one per author; RDF keeps no order, the JSON list does), Project `htd:project`, Version
+  `htd:version`, Date `dcterms:date`. A description file itself carries `dcterms:conformsTo` (the schema version),
+  `dcterms:created` and, in `dcterms:description`, how it was prepared; tools are not authors.
 - **Text first.** Every template field takes a literal.
   - A field may instead point at a structured target, such as a component, region or domain of a system configuration
     model. It may also carry both, plus a status, as an `htd:FieldValue` (`rdf:value`, `htd:refersTo`,
@@ -150,6 +154,10 @@ Since the OSMSES 2026 draft (v0.1, 2026, https://doi.org/10.5281/zenodo.18868542
   `dcterms:isPartOf` Test Case). This reverses v0.1's `hasTestCriteria`, `hasTargetMetric`,
   `hasVariabilityAttribute`, `hasQualityAttribute` and `dcterms:hasPart`.
 - **Renamed:** `HolisticTestCase` → `TestCase`, `TestCriteria` → `TestCriterion`, `hasPoIType` → `poiKind`.
+- **Template header.** A test case's header is Dublin Core where it fits: Test Case ID `dcterms:identifier`, Author
+  `dcterms:creator` (one per author; RDF keeps no order, the JSON list does), Project `htd:project`, Version
+  `htd:version`, Date `dcterms:date`. A description file itself carries `dcterms:conformsTo` (the schema version),
+  `dcterms:created` and, in `dcterms:description`, how it was prepared; tools are not authors.
 - **Text first.** Every template field takes a literal. A field may also carry a structured target and a status
   through `htd:FieldValue`.
 - **Statuses** are individuals (`htd:Seed` … `htd:Parked`). `htd:version` (major.minor) gives the artefact
@@ -159,6 +167,8 @@ Since the OSMSES 2026 draft (v0.1, 2026, https://doi.org/10.5281/zenodo.18868542
 - **Rules** H01–H19 and U01 (table above), as SHACL shapes and Python checks.
 - **Domains and ranges** are documented with `schema:domainIncludes` / `schema:rangeIncludes`.
 - **v0.1 terms** stay as `owl:deprecated` with `dcterms:isReplacedBy`.
+- **Template header** on the Test Case: `author` (`dcterms:creator`) and `date` (`dcterms:date`) next to `identifier`,
+  `project` and `version`.
 - **JSON/YAML schema** for test descriptions (LinkML), with a generated JSON Schema and JSON-LD context;
   `conforms_to` `https://w3id.org/erigrid/htd-o/schema/test-description/0.2`, which resolves to the schema at the tag
   `htd-o-v0.2.0`.

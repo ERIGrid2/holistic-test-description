@@ -94,6 +94,7 @@ htd:project a owl:DatatypeProperty ; rdfs:label "Project"@en ; dcterms:source ht
 htd:TestCase a owl:Class ; rdfs:subClassOf htd:DescriptionArtefact ;
   rdfs:label "Test Case"@en ;
   skos:definition "A test case provides a set of conditions under which a test can determine whether or how well a system, component or one of its aspects is working given its expected function."@en ;
+  skos:note "The template header of a test case: Test Case ID (dcterms:identifier), Author (dcterms:creator, one per author), Project (htd:project), Version (htd:version), Date (dcterms:date)."@en ;
   dcterms:source htd:guideline .
 
 htd:narrative a htd:FieldProperty, owl:DatatypeProperty ; rdfs:label "Narrative"@en ;

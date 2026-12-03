@@ -35,9 +35,50 @@ def test_jsonld_context_gives_same_graph():
     doc = json.loads(GDRTS_JSON.read_text())
     ctx = context()["@context"] | doc["prefixes"]
     # every node carries its class name; the lists are only groupings
-    nodes = [{**n, "type": cname} for lst, cname in Profile().lists.items() for n in doc.get(lst, [])]
+    pr = Profile()
+    nodes = [{**n, "type": cname} for lst, cname in pr.lists.items() for n in doc.get(lst, [])]
+    nodes.append({k: v for k, v in doc.items() if k not in pr.lists and k != "prefixes"})   # the description itself
     g = Graph().parse(data=json.dumps({"@context": ctx, "@graph": nodes}), format="json-ld")
     assert _plain(g) == _plain(to_rdf(doc))
+
+
+def test_template_header_reaches_rdf():
+    """The Test Case header of the template: Author (every author, dcterms:creator), Project, Version, Date."""
+    from rdflib import DCTERMS, URIRef
+    from htdo.graphs import HTD
+    doc = json.loads(GDRTS_JSON.read_text())
+    doc["test_cases"][0]["date"] = "2023-05-01"
+    g = to_rdf(doc)
+    tc = URIRef("https://w3id.org/erigrid/examples/gdrts/D2")
+    assert {str(a) for a in g.objects(tc, DCTERMS.creator)} == set(doc["test_cases"][0]["author"])
+    assert len(doc["test_cases"][0]["author"]) == 6
+    assert str(g.value(tc, DCTERMS.date)) == "2023-05-01"
+    assert str(g.value(tc, HTD.version)) == "0.1" and str(g.value(tc, HTD.project)) == "ERIGRID 2.0"
+    back = from_rdf(g, "gd:description-D2")["test_cases"][0]
+    assert set(back["author"]) == set(doc["test_cases"][0]["author"]) and back["date"] == "2023-05-01"
+
+
+def test_description_fields_reach_rdf_and_back():
+    """conforms_to (an IRI), part_of, created and description are properties of the description node."""
+    from rdflib import DCTERMS, Literal, URIRef
+    doc = json.loads(GDRTS_JSON.read_text())
+    doc["part_of"] = "gd:benchmark"
+    g = to_rdf(doc)
+    d = URIRef("https://w3id.org/erigrid/examples/gdrts/description-D2")
+    assert g.value(d, DCTERMS.conformsTo) == URIRef(doc["conforms_to"])
+    assert g.value(d, DCTERMS.isPartOf) == URIRef("https://w3id.org/erigrid/examples/gdrts/benchmark")
+    assert g.value(d, DCTERMS.created) == Literal(doc["created"])
+    assert str(g.value(d, DCTERMS.description)).startswith("Converted from the HTD template")
+    back = from_rdf(g, "gd:description-D2")
+    assert {k: back[k] for k in ("conforms_to", "part_of", "created", "description")} == \
+        {k: doc[k] for k in ("conforms_to", "part_of", "created", "description")}
+    assert validate(g).conforms
+
+
+def test_schema_has_no_contributor_and_rejects_it():
+    doc = json.loads(GDRTS_JSON.read_text())
+    doc["contributor"] = "Claude Code"
+    assert any("contributor" in e for e in check(doc))
 
 
 def test_schema_rejects_bad_enum_and_missing_poi():
