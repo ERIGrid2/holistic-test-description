@@ -4,6 +4,7 @@ Also derives htd:maturity from htd:version. All functions take an expanded data 
 module ontologies (for subclass and domain-taxonomy lookups)."""
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 
 from rdflib import Graph, Literal, URIRef
@@ -14,11 +15,13 @@ from .graphs import DCTERMS, HTD, RDF
 MATURITY = {0: HTD.Concept, 1: HTD.TestDesignStage, 2: HTD.PostTest}
 
 
+VERSION = re.compile(r"^([0-9]+)\.[0-9]+$")     # major.minor (H19)
+
+
 def major(version: str) -> int | None:
-    try:
-        return int(str(version).split(".")[0])
-    except ValueError:
-        return None
+    """The major number of a major.minor version; None for anything else (H19 reports it)."""
+    m = VERSION.match(str(version))
+    return int(m.group(1)) if m else None
 
 
 def derive_maturity(g: Graph) -> Graph:
@@ -48,12 +51,14 @@ def h14(g: Graph) -> list[tuple[str, URIRef, str]]:
 
 
 def _tc_nodes(g: Graph, tc) -> set:
-    nodes = {tc} | set(g.objects(tc, HTD.hasPurposeOfInvestigation)) | set(g.objects(tc, HTD.hasFunctionUnderTest))
     pois = set(g.objects(tc, HTD.hasPurposeOfInvestigation))
+    nodes = {tc} | pois | set(g.objects(tc, HTD.hasFunctionUnderTest)) | \
+        set(g.objects(tc, HTD.hasFunctionUnderInvestigation)) | set(g.objects(tc, HTD.hasQualificationStrategy))
+    vas = {v for v in g.subjects(RDF.type, HTD.VariabilityAttribute) if set(g.objects(v, HTD.forPoI)) & pois}
     tcrs = {c for c in g.subjects(HTD.forPoI, None) if g.value(c, HTD.forPoI) in pois}
     tms = {m for m in g.subjects(HTD.forCriterion, None) if set(g.objects(m, HTD.forCriterion)) & tcrs}
     qas = {q for q in g.subjects(HTD.forMetric, None) if g.value(q, HTD.forMetric) in tms}
-    return nodes | tcrs | tms | qas
+    return nodes | vas | tcrs | tms | qas
 
 
 def h15(g: Graph) -> list[tuple[str, URIRef, str]]:

@@ -16,7 +16,7 @@
   owl:versionIRI <https://w3id.org/erigrid/htd-o/0.2.0> ;
   dcterms:issued "2026-12-02"^^xsd:date ;
   owl:priorVersion <https://doi.org/10.5281/zenodo.18868542> ;
-  owl:imports <https://w3id.org/erigrid/htd-o/core> , <https://w3id.org/erigrid/htd-o/uncertainty> ;
+  owl:imports <https://w3id.org/erigrid/htd-o/core/0.2.0> , <https://w3id.org/erigrid/htd-o/uncertainty/0.2.0> ;
   vann:preferredNamespacePrefix "htd" ;
   vann:preferredNamespaceUri "https://w3id.org/erigrid/htd-o#"^^xsd:anyURI ;
   dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;

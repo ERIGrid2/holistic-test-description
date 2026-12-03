@@ -36,7 +36,7 @@ VERBS = {"verify": HTD.Verification, "verification": HTD.Verification,
          "characterize": HTD.Characterization, "characterise": HTD.Characterization, "characterization": HTD.Characterization,
          "validate": HTD.Validation, "validation": HTD.Validation}
 ARTEFACTS = (HTD.TestCase, HTD.TestSpecification, HTD.ExperimentSpecification, HTD.QualificationStrategy)
-VERSION_RE = re.compile(r"^\d+(\.\d+)*$")
+VERSION_RE = re.compile(r"^\d+\.\d+$")       # major.minor, as H19
 _SCM = Namespace("https://w3id.org/erigrid/scm-o#")     # only to recognise SCM-O v0.1 terms
 SCM_V01 = (_SCM.Connection, _SCM.SubSystem, _SCM.connects, _SCM.belongsToDomain, _SCM.hasSubSystem)
 
@@ -95,13 +95,14 @@ def migrate(g: Graph) -> tuple[Graph, list[str]]:
             g.remove((s, HTD.descriptionStatus, v))
             if str(v).lower() in STATUS:
                 g.add((s, HTD.descriptionStatus, STATUS[str(v).lower()]))
+                notes.append(f"status: {s} '{v}' -> {STATUS[str(v).lower()].n3(g.namespace_manager)}")
             else:
                 g.add((s, RDFS.comment, Literal(f"status: {v}")))
                 notes.append(f"status '{v}' of {s} is not an HTD-O status; kept as a comment")
 
     for s, v in list(g.subject_objects(OWL.versionInfo)):
         if any((s, RDF.type, t) in g for t in ARTEFACTS):
-            if VERSION_RE.match(str(v)) and "." in str(v):
+            if VERSION_RE.match(str(v)):
                 g.remove((s, OWL.versionInfo, v)); g.add((s, HTD.version, Literal(str(v))))
                 notes.append(f"version: {s} owl:versionInfo -> htd:version {v}")
             else:

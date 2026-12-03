@@ -12,7 +12,7 @@
   dcterms:title "HTD-O v0.2 uncertainty module"@en ;
   owl:versionInfo "0.2.0" ;
   owl:versionIRI <https://w3id.org/erigrid/htd-o/uncertainty/0.2.0> ;
-  owl:imports <https://w3id.org/erigrid/htd-o/core> ;
+  owl:imports <https://w3id.org/erigrid/htd-o/core/0.2.0> ;
   dcterms:source <https://github.com/ERIGrid2/holistic-test-description/tree/master/UncertaintyStructureAnalysis> ,
                  <https://arxiv.org/abs/2506.23436> .
 

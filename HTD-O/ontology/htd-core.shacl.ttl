@@ -68,9 +68,11 @@ htdsh:H07 a sh:NodeShape ; sh:targetSubjectsOf htd:hasObjectUnderInvestigation ;
 # H08 QA form follows the PoI kind
 htdsh:H08 a sh:NodeShape ; sh:targetClass htd:QualityAttribute ; sh:severity sh:Warning ;
   sh:sparql [ sh:prefixes htdsh:prefixes ;
-    sh:message "[H08] A quality attribute for a verification PoI states an acceptance threshold (htd:threshold)." ;
-    sh:select """SELECT $this WHERE { $this htd:forMetric/htd:forCriterion/htd:forPoI/htd:poiKind htd:Verification .
-      FILTER NOT EXISTS { $this htd:threshold ?t } }""" ] ,
+    sh:message "[H08] A quality attribute for a verification or validation PoI states an acceptance threshold (htd:threshold). (Not checked when its metric also serves a characterization PoI: the quality attribute names a metric, not the criterion it is for.)" ;
+    sh:select """SELECT $this WHERE { $this htd:forMetric/htd:forCriterion/htd:forPoI/htd:poiKind ?kind .
+      FILTER (?kind IN (htd:Verification, htd:Validation))
+      FILTER NOT EXISTS { $this htd:threshold ?t }
+      FILTER NOT EXISTS { $this htd:forMetric/htd:forCriterion/htd:forPoI/htd:poiKind htd:Characterization } }""" ] ,
   [ sh:prefixes htdsh:prefixes ;
     sh:message "[H08] A quality attribute states a threshold or the required result quality (htd:resultQuality)." ;
     sh:select """SELECT $this WHERE { FILTER NOT EXISTS { $this htd:threshold ?t } FILTER NOT EXISTS { $this htd:resultQuality ?q } }""" ] .
@@ -109,5 +111,5 @@ htdsh:FV a sh:NodeShape ; sh:targetClass htd:FieldValue ;
   sh:or ( [ sh:path rdf:value ; sh:minCount 1 ] [ sh:path htd:refersTo ; sh:minCount 1 ] [ sh:path htd:valueStatus ; sh:minCount 1 ] ) ;
   sh:message "[H18] A field value has text, a structured target, or a status." .
 htdsh:Version a sh:NodeShape ; sh:targetClass htd:DescriptionArtefact ;
-  sh:property [ sh:path htd:version ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:pattern "^[0-9]+(\\.[0-9]+)*$" ;
+  sh:property [ sh:path htd:version ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:pattern "^[0-9]+\\.[0-9]+$" ;
     sh:message "[H19] A description artefact has at most one version, written major.minor (e.g. 1.2)." ] .

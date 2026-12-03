@@ -28,7 +28,7 @@ they do not resolve yet.
 | `ontology/htd-core.ttl` | Test Case, Purpose of Investigation, Function, Test Criterion, Target Metric, Variability and Quality Attributes, Qualification Strategy, Test and Experiment Specifications, RI mapping; field values (text first, per-field status); description status; artefact maturity (0.x concept, 1.x test design, 2.x post test); system configuration artefacts and types (UC-GSC, TC-GSC, TS-SC, E-SC, RI-SC, RI-GSC); deprecated v0.1 terms |
 | `ontology/htd-core.shacl.ttl` | shapes H01–H08, H11–H13, H16–H19 |
 | `ontology/htd-uncertainty.ttl`, `.shacl.ttl` | uncertainty factors (USAT) refining variability attributes; experiment-specification uncertainty fields; shape U01 |
-| `schema/htd-test-description.yaml` | LinkML schema of a test description as JSON/YAML; `.schema.json` (JSON Schema) and `.context.jsonld` (JSON-LD context) are generated from it |
+| `schema/htd-test-description.yaml` | LinkML schema of a test description as JSON/YAML; `.schema.json` (JSON Schema) and `.context.jsonld` (JSON-LD context of the `to-jsonld` form) are generated from it |
 | `htdo/` | Python tooling: validation, JSON/YAML ↔ RDF, migration |
 | `examples/` | LightDimmer, GDRTS and MENB test descriptions (from `../Examples` and the HTD skill) |
 | `tests/` | tests of the tooling and examples |
@@ -76,7 +76,7 @@ they do not resolve yet.
 | H05 | no orphan target metric (used by a quality attribute or a Test Specification) or variability attribute (has `forPoI`) | warning |
 | H06 | a verification PoI concerns a function with a specification | warning |
 | H07 | the object under investigation is not a function | violation |
-| H08 | the quality attribute's form follows the PoI kind (threshold for verification / validation, result quality for characterization) | warning |
+| H08 | the quality attribute's form follows the PoI kind (threshold for verification / validation, result quality for characterization); a metric shared with a characterization PoI is not checked for a threshold | warning |
 | H09 | assumed thresholds yield no pass/fail (a rule for evaluations, outside the description) | – |
 | H10 | the SuT figure agrees with the domains, functions and objects under investigation (needs the configuration model; checked by the configuration ontology's tooling) | warning |
 | H11 | every test criterion is qualified, contributed to with a combination rule, or deferred | warning |
@@ -87,7 +87,7 @@ they do not resolve yet.
 | H16 | a Test Specification is part of exactly one Test Case | violation |
 | H17 | an Experiment Specification realizes exactly one Test Specification | violation |
 | H18 | a field value has text, a target or a status | violation |
-| H19 | `htd:version` has the form major.minor | warning |
+| H19 | `htd:version` has the form major.minor (exactly two numbers); other forms derive no maturity | warning |
 | U01 | an uncertainty factor has at most one nature | violation |
 
 ## Tooling (`htdo`)
@@ -97,7 +97,8 @@ pip install "./HTD-O[schema]"        # in a checkout; [schema] adds JSON/YAML (L
 # without a checkout: pip install "htd-o[schema] @ git+https://github.com/ERIGrid2/holistic-test-description.git#subdirectory=HTD-O"
 htdo-validate DESCRIPTION.ttl [MORE.ttl|.jsonld ...] [--modules core,uncertainty] [--report R.txt]
 htdo-description to-rdf DESCRIPTION.json|yaml -o DESCRIPTION.ttl      # checks the JSON Schema first
-htdo-description from-rdf DESCRIPTION.ttl --id ID -o DESCRIPTION.json
+htdo-description from-rdf DESCRIPTION.ttl --id ID -o DESCRIPTION.json     # lists values the schema has no slot for
+htdo-description to-jsonld DESCRIPTION.json|yaml -o DESCRIPTION.jsonld  # the same RDF as JSON-LD
 htdo-description context -o htd-test-description.context.jsonld
 htdo-migrate V01.ttl|jsonld -o V02.ttl [--report R.txt]              # v0.1 -> v0.2
 ```
@@ -172,7 +173,8 @@ Since the OSMSES 2026 draft (v0.1, 2026, https://doi.org/10.5281/zenodo.18868542
 - **JSON/YAML schema** for test descriptions (LinkML), with a generated JSON Schema and JSON-LD context;
   `conforms_to` `https://w3id.org/erigrid/htd-o/schema/test-description/0.2`, which resolves to the schema at the tag
   `htd-o-v0.2.0`.
-- **Tooling:** the `htdo` package (validate, JSON/YAML ↔ RDF, v0.1 → v0.2 migration), installable with
+- **Imports are pinned:** `htd-o/0.2.0` imports the modules at `…/0.2.0`.
+- **Tooling:** the `htdo` package (validate, JSON/YAML ↔ RDF and JSON-LD, v0.1 → v0.2 migration), installable with
   `pip install ./HTD-O`.
 - **Examples:** LightDimmer, GDRTS and MENB. The export of the HTD skill `grill-test-case`
   (`../skills/grill-test-case/examples/`) is tested against the schema and rules.

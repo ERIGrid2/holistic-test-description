@@ -56,3 +56,11 @@ def test_scm_v01_terms_are_reported_not_migrated():
             format="turtle")
     _, notes = migrate(g)
     assert any("SCM-O v0.1 terms" in n for n in notes)
+
+
+def test_every_status_conversion_is_in_the_report():
+    """Recognised literal statuses become individuals and are listed, like unmappable ones."""
+    g, notes = _skill()
+    seeds = {str(s) for s in g.subjects(HTD.descriptionStatus, HTD.Seed)}
+    listed = {n.split()[1] for n in notes if n.startswith("status: ")}
+    assert seeds and seeds <= listed

@@ -71,10 +71,16 @@ def test_maturity_is_derived_from_the_version():
 
 
 def test_ontology_file_imports_the_modules():
-    """ontology/htd-o.ttl is the ontology the namespace IRI resolves to; it imports each module's ontology IRI."""
+    """ontology/htd-o.ttl is the ontology the namespace IRI resolves to; it imports each module at its version IRI
+    (pinned, so a versioned ontology never loads a later module). Module imports between modules are pinned too."""
     from rdflib.namespace import OWL
     o = Graph().parse(graphs.ONTO / "htd-o.ttl")
+    version = str(next(o.objects(None, OWL.versionInfo)))
     imported = set(o.objects(None, OWL.imports))
     for name, (onto, _) in graphs.MODULES.items():
         m = Graph().parse(onto)
-        assert set(m.subjects(RDF.type, OWL.Ontology)) & imported, name
+        vers = set(m.objects(None, OWL.versionIRI))
+        assert vers & imported, name
+        assert all(str(v).endswith("/" + version) for v in vers), name
+        for imp in m.objects(None, OWL.imports):
+            assert str(imp).endswith("/" + version), (name, imp)

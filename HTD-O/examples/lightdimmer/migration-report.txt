@@ -1,4 +1,4 @@
-migrated examples/lightdimmer/skill-export-v0.1.jsonld -> examples/lightdimmer/lightdimmer-v0.2.ttl: 25 change(s)
+migrated examples/lightdimmer/skill-export-v0.1.jsonld -> examples/lightdimmer/lightdimmer-v0.2.ttl: 29 change(s)
 class urn:erigrid-htd:LightDimmer:TC: htd:HolisticTestCase -> htd:TestCase
 class urn:erigrid-htd:LightDimmer:TCR1a: htd:TestCriteria -> htd:TestCriterion
 class urn:erigrid-htd:LightDimmer:TCR1b: htd:TestCriteria -> htd:TestCriterion
@@ -22,5 +22,9 @@ renamed: urn:erigrid-htd:LightDimmer:PoI1 hasPoIType -> poiKind
 renamed: urn:erigrid-htd:LightDimmer:PoI2 hasPoIType -> poiKind
 renamed: urn:erigrid-htd:LightDimmer:PoI3 hasPoIType -> poiKind
 status 'illustrative' of urn:erigrid-htd:LightDimmer:TC is not an HTD-O status; kept as a comment
+status: urn:erigrid-htd:LightDimmer:TS1 'seed' -> htd:Seed
+status: urn:erigrid-htd:LightDimmer:TS2 'seed' -> htd:Seed
+status: urn:erigrid-htd:LightDimmer:TS3 'seed' -> htd:Seed
+status: urn:erigrid-htd:LightDimmer:TS4 'seed' -> htd:Seed
 version '02' of urn:erigrid-htd:LightDimmer:TC is not major.minor; kept as owl:versionInfo (maturity not derived)
 SuT urn:erigrid-htd:LightDimmer:SuT: now the region urn:erigrid-htd:LightDimmer:SuT-region over 4 component(s) of urn:erigrid-htd:LightDimmer:SuT-graph; the artefact stays as document view.

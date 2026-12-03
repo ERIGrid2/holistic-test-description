@@ -4,8 +4,8 @@ title: "HTD test description as JSON/YAML (HTD-O v0.2)"
 description: >-
   JSON/YAML form of an HTD-O v0.2 test description: Test Case, Qualification Strategy, Test and Experiment
   Specifications, as the ERIGrid HTD templates ask for them. Class and slot URIs are HTD-O v0.2 terms, so the RDF form
-  (python -m htdo.description to-rdf) validates with htdo.validate, and the JSON-LD context
-  (htd-test-description.context.jsonld) turns a document into RDF directly.
+  (python -m htdo.description to-rdf) validates with htdo.validate. python -m htdo.description to-jsonld writes the
+  same RDF as JSON-LD, with the JSON-LD context (htd-test-description.context.jsonld) of that node form.
   Text first: fields are strings. A field that may also point at a structured target (e.g. a component, region or
   domain of a system configuration model) has a second slot with the suffix `_ref`; both map to the same HTD-O
   property. Per-field status (htd:FieldValue) is only available in the RDF form; node status uses `status`.
@@ -99,7 +99,7 @@ classes:
     abstract: true
     is_a: Node
     attributes:
-      version: {slot_uri: htd:version, pattern: "^[0-9]+(\\.[0-9]+)*$"}
+      version: {slot_uri: htd:version, pattern: "^[0-9]+\\.[0-9]+$"}
       described_retrospectively: {range: boolean, slot_uri: htd:describedRetrospectively}
 
   TestCase:
@@ -200,7 +200,9 @@ classes:
       test_system_ref: {range: uriorcurie, slot_uri: htd:hasTestSystem}
       target_measures: {range: TargetMetric, multivalued: true, slot_uri: htd:targetMeasures}
       input_parameters: {multivalued: true, slot_uri: htd:inputParameter}
+      input_parameters_ref: {multivalued: true, range: uriorcurie, slot_uri: htd:inputParameter}
       output_parameters: {multivalued: true, slot_uri: htd:outputParameter}
+      output_parameters_ref: {multivalued: true, range: uriorcurie, slot_uri: htd:outputParameter, description: "e.g. measurement points of a system configuration model"}
       test_design: {slot_uri: htd:testDesign}
       varies_attribute: {range: VariabilityAttribute, multivalued: true, slot_uri: htd:variesAttribute}
       initial_state: {slot_uri: htd:initialState}
@@ -208,6 +210,7 @@ classes:
       other_parameters: {slot_uri: htd:otherParameters}
       temporal_resolution: {slot_uri: htd:temporalResolution}
       uncertainty_sources: {multivalued: true, slot_uri: htd:uncertaintySource}
+      uncertainty_sources_ref: {multivalued: true, range: uriorcurie, slot_uri: htd:uncertaintySource, description: "e.g. uncontrollable variability attributes or uncertainty factors"}
       stopping_criteria: {slot_uri: htd:stoppingCriteria}
       ri_mapping: {slot_uri: htd:hasRIMapping}
       qualifies: {range: TestCriterion, multivalued: true, slot_uri: htd:qualifiesCriteria}

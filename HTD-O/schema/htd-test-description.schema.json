@@ -56,7 +56,7 @@
                     ]
                 },
                 "version": {
-                    "pattern": "^[0-9]+(\\.[0-9]+)*$",
+                    "pattern": "^[0-9]+\\.[0-9]+$",
                     "type": [
                         "string",
                         "null"
@@ -214,7 +214,7 @@
                     ]
                 },
                 "version": {
-                    "pattern": "^[0-9]+(\\.[0-9]+)*$",
+                    "pattern": "^[0-9]+\\.[0-9]+$",
                     "type": [
                         "string",
                         "null"
@@ -566,7 +566,7 @@
                     ]
                 },
                 "version": {
-                    "pattern": "^[0-9]+(\\.[0-9]+)*$",
+                    "pattern": "^[0-9]+\\.[0-9]+$",
                     "type": [
                         "string",
                         "null"
@@ -969,7 +969,7 @@
                     ]
                 },
                 "version": {
-                    "pattern": "^[0-9]+(\\.[0-9]+)*$",
+                    "pattern": "^[0-9]+\\.[0-9]+$",
                     "type": [
                         "string",
                         "null"
@@ -1257,6 +1257,15 @@
                         "null"
                     ]
                 },
+                "input_parameters_ref": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "name": {
                     "type": [
                         "string",
@@ -1270,6 +1279,16 @@
                     ]
                 },
                 "output_parameters": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "output_parameters_ref": {
+                    "description": "e.g. measurement points of a system configuration model",
                     "items": {
                         "type": "string"
                     },
@@ -1421,6 +1440,16 @@
                         "null"
                     ]
                 },
+                "uncertainty_sources_ref": {
+                    "description": "e.g. uncontrollable variability attributes or uncertainty factors",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "varies_attribute": {
                     "items": {
                         "type": "string"
@@ -1431,7 +1460,7 @@
                     ]
                 },
                 "version": {
-                    "pattern": "^[0-9]+(\\.[0-9]+)*$",
+                    "pattern": "^[0-9]+\\.[0-9]+$",
                     "type": [
                         "string",
                         "null"

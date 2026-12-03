@@ -38,10 +38,10 @@ def validate(data: Graph, modules: Sequence[str] = ("core", "uncertainty"), *,
     (callables on the expanded data graph returning (severity, rule, focus, path, message) tuples); HTD-O itself
     names no other package (SCM-O uses them)."""
     onto = graphs.module_graph(modules)
+    if extra_ontology is not None:          # before expansion: an extension's htd:FieldProperty terms expand too
+        onto += extra_ontology
     dg = expand(data, onto)
     dg += onto
-    if extra_ontology is not None:
-        dg += extra_ontology
     rules.derive_maturity(dg)
     shapes = graphs.shapes_graph(modules)
     if extra_shapes is not None:

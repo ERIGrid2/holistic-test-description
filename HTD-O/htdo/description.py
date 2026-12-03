@@ -2,9 +2,11 @@
 
   python -m htdo.description to-rdf  DESCRIPTION.json|yaml -o OUT.ttl   (validates against the JSON Schema first)
   python -m htdo.description from-rdf DESCRIPTION.ttl|jsonld --id ID -o OUT.json
+  python -m htdo.description to-jsonld DESCRIPTION.json|yaml -o OUT.jsonld (the same RDF as to-rdf, as JSON-LD)
   python -m htdo.description context -o htd-test-description.context.jsonld
 
-The JSON-LD context makes a description JSON-LD by adding "@context": the same file then parses as RDF.
+to-jsonld writes the description as JSON-LD: typed nodes in @graph with the JSON-LD context. The context alone does not
+make a description file JSON-LD (its lists are groupings without types).
 Mapping rules (from the LinkML schema): a slot's slot_uri is the property; a slot whose range is a class, or whose
 name ends in `_ref`, holds IRIs; an enum slot holds individuals (the enum's `meaning`); other slots hold text.
 Field values with both text and a target (htd:FieldValue in RDF) become the text slot plus the `_ref` slot.
@@ -46,7 +48,13 @@ class Profile:
         self.root = root.name
         self.lists = {s.name: s.range for s in self.sv.class_induced_slots(root.name)
                       if s.multivalued and s.range in self.sv.all_classes() and s.range != "PrefixDeclaration"}
-        self.prefixes = {p: str(v.prefix_reference) for p, v in self.sv.schema.prefixes.items()}
+        # prefixes of every schema in the import closure (an extension inherits htd:, dcterms:, ...); its own win
+        self.prefixes = {}
+        for sch in self.sv.all_schema(imports=True):
+            for p, v in sch.prefixes.items():
+                self.prefixes.setdefault(p, str(v.prefix_reference))
+        self.prefixes.update({p: str(v.prefix_reference) for p, v in self.sv.schema.prefixes.items()})
+        self.profile_ns = set(self.prefixes.values())
         self.enums = {}
         for en, e in self.sv.all_enums().items():
             self.enums[en] = {pv: self.expand(v.meaning) for pv, v in e.permissible_values.items()}
@@ -117,7 +125,8 @@ def to_rdf(doc: dict, profile: Profile | None = None) -> Graph:
     return g
 
 
-def _read(g: Graph, pr: Profile, s, slots, rev_enum: dict) -> dict:
+def _read(g: Graph, pr: Profile, s, slots, rev_enum: dict, lost: list | None = None) -> dict:
+    """The slots of node s; values the schema has no slot for (e.g. an IRI where only text is allowed) go to lost."""
     node = {}
     by_prop = {}
     for name, prop, kind, multi in slots:
@@ -145,25 +154,32 @@ def _read(g: Graph, pr: Profile, s, slots, rev_enum: dict) -> dict:
                         node.setdefault(name, []).append(val)
                     elif name not in node:
                         node[name] = val
+            kinds = {k for _, k, _ in variants}
+            enum_ok = any(str(r) in rev_enum and f"enum:{rev_enum[str(r)][0]}" in kinds for r in refs)
+            if lost is not None and ((texts and "text" not in kinds) or (refs and "ref" not in kinds and not enum_ok)):
+                lost.append(f"{pr.compact(str(s))} {pr.compact(str(prop))} {pr.compact(str(v)) if not isinstance(v, Literal) else repr(str(v))}: no slot in the schema holds this value")
     return node
 
 
-def from_rdf(g: Graph, description_id: str, profile: Profile | None = None, extra_prefixes: dict | None = None) -> dict:
+def from_rdf(g: Graph, description_id: str, profile: Profile | None = None, extra_prefixes: dict | None = None,
+             lost: list | None = None) -> dict:
+    """The description with id description_id. Values the schema cannot hold are not written; pass a list as lost
+    to get them reported."""
     pr = profile or Profile()
     if extra_prefixes:
         pr.prefixes.update(extra_prefixes)
     for p, ns in g.namespaces():                      # the description's own prefixes (e.g. menb:, tc:)
         if p and p not in pr.prefixes and str(ns) not in pr.prefixes.values():
             pr.prefixes[p] = str(ns)
-    profile_ns = {str(v.prefix_reference) for v in pr.sv.schema.prefixes.values()}
+    profile_ns = pr.profile_ns
     rev_enum = {iri: (en, pv) for en, m in pr.enums.items() for pv, iri in m.items()}
-    root = _read(g, pr, URIRef(pr.expand(description_id)), pr.root_slots(), rev_enum)
+    root = _read(g, pr, URIRef(pr.expand(description_id)), pr.root_slots(), rev_enum, lost)
     doc = {"id": description_id, "conforms_to": root.pop("conforms_to", CONFORMS_TO), **root}
 
     for lst, cname in pr.lists.items():
         nodes = []
         for s in sorted(set(g.subjects(RDF.type, pr.class_uri(cname))), key=str):
-            node = {"id": pr.compact(str(s)), **_read(g, pr, s, pr.slots(cname), rev_enum)}
+            node = {"id": pr.compact(str(s)), **_read(g, pr, s, pr.slots(cname), rev_enum, lost)}
             nodes.append(node)
         if nodes:
             doc[lst] = nodes
@@ -184,13 +200,10 @@ def from_rdf(g: Graph, description_id: str, profile: Profile | None = None, extr
 
 
 def context(profile: Profile | None = None) -> dict:
-    """JSON-LD context: profile JSON + this context = RDF identical to to_rdf (up to language tags)."""
+    """JSON-LD context of the node form that to_jsonld writes (typed nodes in @graph). It does not turn a description
+    file into JSON-LD by itself: the file's lists are groupings without types, so use to_jsonld."""
     pr = profile or Profile()
-    ctx = {"@version": 1.1, **{p: ns for p, ns in pr.prefixes.items() if p != "linkml"}, "id": "@id"}
-    # top-level lists are just groupings: the nodes inside carry "type"
-    for lst in pr.lists:
-        ctx[lst] = "@included"
-    ctx["type"] = "@type"
+    ctx = {"@version": 1.1, **{p: ns for p, ns in pr.prefixes.items() if p != "linkml"}, "id": "@id", "type": "@type"}
     for cname in pr.lists.values():
         ctx[cname] = pr.compact(str(pr.class_uri(cname)))
         for name, prop, kind, multi in pr.slots(cname):
@@ -199,6 +212,8 @@ def context(profile: Profile | None = None) -> dict:
                 entry["@type"] = "@id"
             elif kind.startswith("enum:"):
                 entry["@type"] = "@vocab"
+            elif name not in NO_LANG:
+                entry["@language"] = "en"          # as to_rdf writes text
             if multi:
                 entry["@container"] = "@set"
             ctx[name] = entry
@@ -206,11 +221,25 @@ def context(profile: Profile | None = None) -> dict:
         entry = {"@id": pr.compact(str(prop))}
         if kind == "ref":
             entry["@type"] = "@id"
+        elif name not in NO_LANG:
+            entry["@language"] = "en"
         ctx.setdefault(name, entry)
     for m in pr.enums.values():
         for pv, iri in m.items():
             ctx.setdefault(pv, pr.compact(iri))
     return {"@context": ctx}
+
+
+def to_jsonld(doc: dict, profile: Profile | None = None) -> dict:
+    """The description as JSON-LD: the context inline (plus the description's own prefixes), and in @graph the
+    description node and every node of the lists with its type. Parses to the same RDF as to_rdf."""
+    pr = profile or Profile()
+    own = {p: (ns if isinstance(ns, str) else ns["namespace"]) for p, ns in (doc.get("prefixes") or {}).items()}
+    root = {k: v for k, v in doc.items() if k not in pr.lists and k != "prefixes"}
+    nodes = [root] + [{"id": n["id"], "type": cname, **{k: v for k, v in n.items() if k != "id"}}
+                      for lst, cname in pr.lists.items() for n in doc.get(lst, []) or []]
+    ctx = context(pr)["@context"]
+    return {"@context": [ctx, own] if own else ctx, "@graph": nodes}
 
 
 def load(path: Path) -> dict:
@@ -233,6 +262,7 @@ def main(argv=None):
     a1 = sub.add_parser("to-rdf"); a1.add_argument("input"); a1.add_argument("-o", "--output", required=True)
     a2 = sub.add_parser("from-rdf"); a2.add_argument("inputs", nargs="+"); a2.add_argument("--id", required=True); a2.add_argument("-o", "--output", required=True)
     a3 = sub.add_parser("context"); a3.add_argument("-o", "--output", required=True)
+    a4 = sub.add_parser("to-jsonld"); a4.add_argument("input"); a4.add_argument("-o", "--output", required=True)
     a = ap.parse_args(argv)
     pr = Profile(a.profile) if a.profile else Profile()
     if a.cmd == "to-rdf":
@@ -243,10 +273,20 @@ def main(argv=None):
         g = to_rdf(doc, pr); g.serialize(a.output, format="turtle"); print(f"wrote {len(g)} triples to {a.output}")
     elif a.cmd == "from-rdf":
         from .validate import parse
-        doc = from_rdf(parse(a.inputs), a.id, pr)
+        lost: list[str] = []
+        doc = from_rdf(parse(a.inputs), a.id, pr, lost=lost)
         errors = check(doc, pr)
         Path(a.output).write_text(json.dumps(doc, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"wrote {a.output}" + (f" ({len(errors)} schema findings, first: {errors[0]})" if errors else " (valid)"))
+        if lost:
+            print(f"{len(lost)} value(s) not written, the schema has no slot for them:\n" + "\n".join(lost))
+    elif a.cmd == "to-jsonld":
+        doc = load(Path(a.input))
+        errors = check(doc, pr)
+        if errors:
+            raise SystemExit("not a valid test description:\n" + "\n".join(errors[:20]))
+        Path(a.output).write_text(json.dumps(to_jsonld(doc, pr), indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"wrote {a.output}")
     else:
         Path(a.output).write_text(json.dumps(context(pr), indent=2), encoding="utf-8"); print(f"wrote {a.output}")
 

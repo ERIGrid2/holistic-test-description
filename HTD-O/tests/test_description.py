@@ -5,12 +5,13 @@ from pathlib import Path
 import pytest
 from rdflib import Graph
 
-from htdo.description import Profile, check, context, from_rdf, to_rdf
+from htdo.description import Profile, check, context, from_rdf, to_jsonld, to_rdf
 from htdo.validate import validate
 
 HERE = Path(__file__).resolve().parents[1]
 GDRTS_TTL = HERE / "examples/gdrts/gdrts-v0.2.ttl"
 GDRTS_JSON = HERE / "examples/gdrts/gdrts-description.json"
+SKILL_JSON = HERE.parent / "skills/grill-test-case/examples/LightDimmer.test-description.json"
 
 
 def _plain(g):
@@ -31,15 +32,40 @@ def test_round_trip_is_exact_up_to_language_tags():
     assert _plain(to_rdf(from_rdf(g, "gd:description-D2"))) == _plain(g)
 
 
-def test_jsonld_context_gives_same_graph():
-    doc = json.loads(GDRTS_JSON.read_text())
-    ctx = context()["@context"] | doc["prefixes"]
-    # every node carries its class name; the lists are only groupings
-    pr = Profile()
-    nodes = [{**n, "type": cname} for lst, cname in pr.lists.items() for n in doc.get(lst, [])]
-    nodes.append({k: v for k, v in doc.items() if k not in pr.lists and k != "prefixes"})   # the description itself
-    g = Graph().parse(data=json.dumps({"@context": ctx, "@graph": nodes}), format="json-ld")
-    assert _plain(g) == _plain(to_rdf(doc))
+@pytest.mark.parametrize("path", [GDRTS_JSON, SKILL_JSON], ids=["gdrts", "skill"])
+def test_jsonld_export_gives_same_graph(path):
+    """to_jsonld on an untouched example parses to exactly the RDF of to_rdf (types, prefixes, language tags)."""
+    if not path.exists():
+        pytest.skip("skills folder not present")
+    doc = json.loads(path.read_text())
+    g = Graph().parse(data=json.dumps(to_jsonld(doc)), format="json-ld")
+    assert set(g) == set(to_rdf(doc))
+    assert all((n, None, None) in g for n in {s for s, _, _ in to_rdf(doc)})
+
+
+def test_context_has_no_list_groupings():
+    """The lists are groupings of the file form only; the context's purposes is the Test Case slot."""
+    ctx = context()["@context"]
+    assert ctx["purposes"]["@id"] == "htd:hasPurposeOfInvestigation"
+    assert not any(v == "@included" for v in ctx.values())
+
+
+def test_from_rdf_keeps_linked_parameters_and_reports_the_rest():
+    """MENB's TS01 links output parameters and uncertainty sources by IRI: the _ref slots keep them; a value no slot
+    can hold (here an IRI as a Test Case narrative) is reported, not silently dropped."""
+    from rdflib import URIRef
+    from htdo.validate import parse
+    g = parse([HERE / "examples/menb/menb-tc01-v0.2.ttl"])
+    lost = []
+    doc = from_rdf(g, "menb:description", lost=lost)
+    ts = next(t for t in doc["test_specifications"] if t["id"].endswith("TS01"))
+    assert len(ts["output_parameters_ref"]) == 4 and len(ts["uncertainty_sources_ref"]) == 5
+    assert not lost, lost
+    tc = next(g.subjects(URIRef("http://www.w3.org/1999/02/22-rdf-syntax-ns#type"),
+                         URIRef("https://w3id.org/erigrid/htd-o#TestCase")))
+    g.add((tc, URIRef("https://w3id.org/erigrid/htd-o#narrative"), URIRef("https://example.org/not-text")))
+    from_rdf(g, "menb:description", lost=lost)
+    assert any("narrative" in m for m in lost)
 
 
 def test_template_header_reaches_rdf():
@@ -142,3 +168,10 @@ def test_an_extending_schema_adds_lists(tmp_path):
     x = URIRef("https://w3id.org/erigrid/examples/gdrts/x1")
     assert (x, RDF.type, URIRef("https://example.org/ns#Extra")) in g
     assert (x, URIRef("https://example.org/ns#about"), URIRef("https://w3id.org/erigrid/examples/gdrts/D2")) in g
+    # inherited fields keep their full IRIs: the extension declares only its own prefixes
+    from rdflib import DCTERMS
+    from htdo.graphs import HTD
+    tc = URIRef("https://w3id.org/erigrid/examples/gdrts/D2")
+    assert (tc, RDF.type, HTD.TestCase) in g and g.value(tc, HTD.narrative) is not None
+    assert g.value(tc, DCTERMS.identifier) is not None
+    assert all(str(p).startswith(("http://", "https://")) for _, p, _ in g)

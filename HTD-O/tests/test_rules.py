@@ -25,7 +25,26 @@ CASES = [
     ("H17", lambda t: t.replace("htd:realizesTestSpecification ex:ts1 ;", ""), "Violation"),
     ("H18", lambda t: t + "\nex:tc htd:testObjectives [ a htd:FieldValue ] .", "Violation"),
     ("H19", lambda t: t.replace('htd:version "1.0"', 'htd:version "v1"'), "Warning"),
+    ("H19", lambda t: t.replace('htd:version "1.0"', 'htd:version "1.2.3"'), "Warning"),
+    ("H19", lambda t: t.replace('htd:version "1.0"', 'htd:version "02"'), "Warning"),
+    # H08 holds for validation PoIs as for verification PoIs
+    ("H08", lambda t: t.replace("htd:poiKind htd:Verification ;", "htd:poiKind htd:Validation ;").replace(
+        'htd:threshold "error < 2 %"', 'htd:resultQuality "3 runs"'), "Warning"),
+    # H15 covers the Qualification Strategy, functions under investigation and the PoIs' variability attributes
+    ("H15", lambda t: t.replace("ex:fDim a htd:Function ;", "ex:fDim a htd:Function ; htd:descriptionStatus htd:Seed ;"), "Warning"),
+    ("H15", lambda t: t.replace("ex:va1 a htd:VariabilityAttribute ;", "ex:va1 a htd:VariabilityAttribute ; htd:descriptionStatus htd:Seed ;"), "Warning"),
+    ("H15", lambda t: t.replace("htd:hasPurposeOfInvestigation ex:poi1, ex:poi2 .", "htd:hasPurposeOfInvestigation ex:poi1, ex:poi2 ; htd:hasQualificationStrategy ex:qs .\nex:qs a htd:QualificationStrategy ; htd:descriptionStatus htd:Seed .") , "Warning"),
 ]
+
+
+def test_negative_or_malformed_versions_do_not_crash_validation():
+    rep = check(BASE.replace('htd:version "1.0"', 'htd:version "-1.0"'))
+    assert fires(rep, "H19")
+
+
+def test_malformed_versions_derive_no_maturity():
+    from htdo.rules import major
+    assert major("1.2") == 1 and major("02") is None and major("1.2.3") is None and major("-1.0") is None
 
 
 @pytest.mark.parametrize("rule,change,severity", CASES, ids=[f"{c[0]}-{i}" for i, c in enumerate(CASES)])
