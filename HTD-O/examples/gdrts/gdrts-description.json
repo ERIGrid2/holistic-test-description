@@ -1,10 +1,10 @@
 {
   "id": "gd:description-D2",
-  "conforms_to": "https://w3id.org/erigrid/htd-o/schema/test-description/0.2",
+  "conforms_to": "https://w3id.org/htd-o/schema/test-description/0.2",
   "created": "2026-11-23T10:11:24+00:00",
   "description": "Converted from the HTD template document Examples/GDRTS_Time-Delay_Case/Holistic_Test_Description_DEMO2.docx, field texts copied (shortened where marked …); structure not in the source has status seed.",
   "prefixes": {
-    "gd": "https://w3id.org/erigrid/examples/gdrts/"
+    "gd": "https://w3id.org/htd-o/examples/gdrts/"
   },
   "test_cases": [
     {

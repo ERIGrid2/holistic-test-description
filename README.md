@@ -28,7 +28,7 @@ The use of these additional templates is documented in [12].
 
 ### Ontology and machine-readable test descriptions (HTD-O)
 
-The ![HTD-O subfolder](https://github.com/ERIGrid2/holistic-test-description/tree/master/HTD-O) holds HTD-O, the Holistic Test Description ontology (`https://w3id.org/erigrid/htd-o`), with SHACL shapes for the rules of the guideline, a JSON/YAML schema for test descriptions, worked examples, and a small Python package (`htdo`) to validate, convert and migrate descriptions.
+The ![HTD-O subfolder](https://github.com/ERIGrid2/holistic-test-description/tree/master/HTD-O) holds HTD-O, the Holistic Test Description ontology (`https://w3id.org/htd-o`), with SHACL shapes for the rules of the guideline, a JSON/YAML schema for test descriptions, worked examples, and a small Python package (`htdo`) to validate, convert and migrate descriptions.
 It lets a test description written with the templates be stored, checked and linked to system configuration models and experiment records.
 HTD-O was introduced in [13]; its first draft (v0.1) is published with the paper's dataset [14], and the current version (0.2.0) replaces it.
 Install the `htdo` tooling with:

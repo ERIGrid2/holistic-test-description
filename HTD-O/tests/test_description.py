@@ -62,8 +62,8 @@ def test_from_rdf_keeps_linked_parameters_and_reports_the_rest():
     assert len(ts["output_parameters_ref"]) == 4 and len(ts["uncertainty_sources_ref"]) == 5
     assert not lost, lost
     tc = next(g.subjects(URIRef("http://www.w3.org/1999/02/22-rdf-syntax-ns#type"),
-                         URIRef("https://w3id.org/erigrid/htd-o#TestCase")))
-    g.add((tc, URIRef("https://w3id.org/erigrid/htd-o#narrative"), URIRef("https://example.org/not-text")))
+                         URIRef("https://w3id.org/htd-o#TestCase")))
+    g.add((tc, URIRef("https://w3id.org/htd-o#narrative"), URIRef("https://example.org/not-text")))
     from_rdf(g, "menb:description", lost=lost)
     assert any("narrative" in m for m in lost)
 
@@ -75,7 +75,7 @@ def test_template_header_reaches_rdf():
     doc = json.loads(GDRTS_JSON.read_text())
     doc["test_cases"][0]["date"] = "2023-05-01"
     g = to_rdf(doc)
-    tc = URIRef("https://w3id.org/erigrid/examples/gdrts/D2")
+    tc = URIRef("https://w3id.org/htd-o/examples/gdrts/D2")
     assert {str(a) for a in g.objects(tc, DCTERMS.creator)} == set(doc["test_cases"][0]["author"])
     assert len(doc["test_cases"][0]["author"]) == 6
     assert str(g.value(tc, DCTERMS.date)) == "2023-05-01"
@@ -90,9 +90,9 @@ def test_description_fields_reach_rdf_and_back():
     doc = json.loads(GDRTS_JSON.read_text())
     doc["part_of"] = "gd:benchmark"
     g = to_rdf(doc)
-    d = URIRef("https://w3id.org/erigrid/examples/gdrts/description-D2")
+    d = URIRef("https://w3id.org/htd-o/examples/gdrts/description-D2")
     assert g.value(d, DCTERMS.conformsTo) == URIRef(doc["conforms_to"])
-    assert g.value(d, DCTERMS.isPartOf) == URIRef("https://w3id.org/erigrid/examples/gdrts/benchmark")
+    assert g.value(d, DCTERMS.isPartOf) == URIRef("https://w3id.org/htd-o/examples/gdrts/benchmark")
     assert g.value(d, DCTERMS.created) == Literal(doc["created"])
     assert str(g.value(d, DCTERMS.description)).startswith("Converted from the HTD template")
     back = from_rdf(g, "gd:description-D2")
@@ -165,13 +165,13 @@ def test_an_extending_schema_adds_lists(tmp_path):
     doc["extras"] = [{"id": "gd:x1", "name": "an extra", "about_ref": "gd:D2"}]
     g = to_rdf(doc, pr)
     from rdflib import RDF, URIRef
-    x = URIRef("https://w3id.org/erigrid/examples/gdrts/x1")
+    x = URIRef("https://w3id.org/htd-o/examples/gdrts/x1")
     assert (x, RDF.type, URIRef("https://example.org/ns#Extra")) in g
-    assert (x, URIRef("https://example.org/ns#about"), URIRef("https://w3id.org/erigrid/examples/gdrts/D2")) in g
+    assert (x, URIRef("https://example.org/ns#about"), URIRef("https://w3id.org/htd-o/examples/gdrts/D2")) in g
     # inherited fields keep their full IRIs: the extension declares only its own prefixes
     from rdflib import DCTERMS
     from htdo.graphs import HTD
-    tc = URIRef("https://w3id.org/erigrid/examples/gdrts/D2")
+    tc = URIRef("https://w3id.org/htd-o/examples/gdrts/D2")
     assert (tc, RDF.type, HTD.TestCase) in g and g.value(tc, HTD.narrative) is not None
     assert g.value(tc, DCTERMS.identifier) is not None
     assert all(str(p).startswith(("http://", "https://")) for _, p, _ in g)

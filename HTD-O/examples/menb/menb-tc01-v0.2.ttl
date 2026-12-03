@@ -1,9 +1,9 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix htd: <https://w3id.org/erigrid/htd-o#> .
-@prefix menb: <https://w3id.org/erigrid/examples/menb/> .
+@prefix htd: <https://w3id.org/htd-o#> .
+@prefix menb: <https://w3id.org/htd-o/examples/menb/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix scmd: <https://w3id.org/erigrid/scm-o/domains#> .
+@prefix scmd: <https://w3id.org/scm-o/domains#> .
 
 menb:ES01.01 a htd:ExperimentSpecification ;
     rdfs:label "MENB.01.01: co-simulation in a single RI"@en ;
@@ -169,30 +169,30 @@ menb:TC01 a htd:TestCase ;
         [ a htd:FieldValue ;
             rdf:value "heat"@en ;
             htd:refersTo scmd:Thermal ] ;
-    htd:hasFunctionUnderInvestigation <https://w3id.org/erigrid/examples/menb/TC01/FuI1>,
-        <https://w3id.org/erigrid/examples/menb/TC01/FuI2> ;
-    htd:hasFunctionUnderTest <https://w3id.org/erigrid/examples/menb/TC01/FuT1>,
-        <https://w3id.org/erigrid/examples/menb/TC01/FuT2> ;
+    htd:hasFunctionUnderInvestigation <https://w3id.org/htd-o/examples/menb/TC01/FuI1>,
+        <https://w3id.org/htd-o/examples/menb/TC01/FuI2> ;
+    htd:hasFunctionUnderTest <https://w3id.org/htd-o/examples/menb/TC01/FuT1>,
+        <https://w3id.org/htd-o/examples/menb/TC01/FuT2> ;
     htd:hasObjectUnderInvestigation menb:voltage_ctrl ;
     htd:hasPurposeOfInvestigation menb:PoI-1 ;
-    htd:hasQualificationStrategy <https://w3id.org/erigrid/examples/menb/TC01/QS> ;
+    htd:hasQualificationStrategy <https://w3id.org/htd-o/examples/menb/TC01/QS> ;
     htd:hasSystemUnderTest menb:MENB-SuT ;
     htd:narrative "An electrical and a thermal network supply power and heat to their connected consumers. The networks are coupled through a power-to-heat facility (heat pump + thermal tank feeding the thermal network's supply line). In periods of high PV generation and low load, overvoltage and congestion may occur; the voltage controller then requests an increase of heat pump consumption. In peak load (undervoltage) it requests a decrease or stop. The flex heat controller operates the power-to-heat facility and decides whether it supports the thermal network by discharging the tank."@en ;
     htd:relatesToUseCase "MENB-UC01"@en .
 
-<https://w3id.org/erigrid/examples/menb/TC01/FuI1> a htd:Function ;
+<https://w3id.org/htd-o/examples/menb/TC01/FuI1> a htd:Function ;
     rdfs:label "Voltage control based on an active power-voltage characteristic P(V) relating heat pump active power to the measured local voltage"@en .
 
-<https://w3id.org/erigrid/examples/menb/TC01/FuI2> a htd:Function ;
+<https://w3id.org/htd-o/examples/menb/TC01/FuI2> a htd:Function ;
     rdfs:label "Interaction of the voltage control with the local heat network control and the combined effect on the local networks"@en .
 
-<https://w3id.org/erigrid/examples/menb/TC01/FuT1> a htd:Function ;
+<https://w3id.org/htd-o/examples/menb/TC01/FuT1> a htd:Function ;
     rdfs:label "Voltage control: P(V) characteristic for the heat pump"@en .
 
-<https://w3id.org/erigrid/examples/menb/TC01/FuT2> a htd:Function ;
+<https://w3id.org/htd-o/examples/menb/TC01/FuT2> a htd:Function ;
     rdfs:label "Flex heat control: activation of heat pump and thermal tank to support thermal network supply"@en .
 
-<https://w3id.org/erigrid/examples/menb/TC01/QS> a htd:QualificationStrategy ;
+<https://w3id.org/htd-o/examples/menb/TC01/QS> a htd:QualificationStrategy ;
     dcterms:description "(empty in source) Single simulation-based test specification; an additional run without voltage controller is required as baseline (HTD Test Design field)."@en .
 
 menb:TM-SCratio a htd:TargetMetric ;

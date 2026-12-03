@@ -1,4 +1,5 @@
-migrated examples/lightdimmer/skill-export-v0.1.jsonld -> examples/lightdimmer/lightdimmer-v0.2.ttl: 29 change(s)
+migrated examples/lightdimmer/skill-export-v0.1.jsonld -> examples/lightdimmer/lightdimmer-v0.2.ttl: 30 change(s)
+namespace: 61 IRI(s) moved from https://w3id.org/erigrid/htd-o to https://w3id.org/htd-o
 class urn:erigrid-htd:LightDimmer:TC: htd:HolisticTestCase -> htd:TestCase
 class urn:erigrid-htd:LightDimmer:TCR1a: htd:TestCriteria -> htd:TestCriterion
 class urn:erigrid-htd:LightDimmer:TCR1b: htd:TestCriteria -> htd:TestCriterion

@@ -64,3 +64,13 @@ def test_every_status_conversion_is_in_the_report():
     seeds = {str(s) for s in g.subjects(HTD.descriptionStatus, HTD.Seed)}
     listed = {n.split()[1] for n in notes if n.startswith("status: ")}
     assert seeds and seeds <= listed
+
+
+def test_v01_namespace_is_rewritten():
+    """v0.1 used https://w3id.org/erigrid/htd-o#; after migration no IRI is left under that base."""
+    raw = Graph().parse(str(SKILL), format="json-ld")
+    assert any(str(x).startswith("https://w3id.org/erigrid/htd-o") for t in raw for x in t)
+    g, notes = _skill()
+    assert not any(str(x).startswith("https://w3id.org/erigrid/htd-o") for t in g for x in t)
+    assert notes and notes[0].startswith("namespace: ")
+    assert (None, RDF.type, HTD.TestCase) in g

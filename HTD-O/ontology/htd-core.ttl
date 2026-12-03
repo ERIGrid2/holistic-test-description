@@ -1,4 +1,4 @@
-@prefix htd:     <https://w3id.org/erigrid/htd-o#> .
+@prefix htd:     <https://w3id.org/htd-o#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
@@ -14,10 +14,10 @@
 # Domains and ranges are documented with schema:domainIncludes / schema:rangeIncludes (validation uses RDFS
 # inference; rdfs:domain/range would type nodes by inference).
 
-<https://w3id.org/erigrid/htd-o/core> a owl:Ontology ;
+<https://w3id.org/htd-o/core> a owl:Ontology ;
   dcterms:title "HTD-O v0.2 core: Holistic Test Description (planning)"@en ;
   owl:versionInfo "0.2.0" ;
-  owl:versionIRI <https://w3id.org/erigrid/htd-o/core/0.2.0> ;
+  owl:versionIRI <https://w3id.org/htd-o/core/0.2.0> ;
   dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
   dcterms:source <https://github.com/ERIGrid2/holistic-test-description/blob/master/Templates/ERIGrid2_Test_Description_Template.docx> ,
                  <https://github.com/ERIGrid2/holistic-test-description/blob/master/Guidelines/ERIGrid_Holistic_Test_Description_and_Procedure_Guideline_wUncertainty.pdf> ,

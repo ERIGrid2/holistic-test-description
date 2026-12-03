@@ -1,4 +1,5 @@
-"""The w3id.org redirects (w3id/erigrid/.htaccess) send each HTD-O IRI to a file that exists in this folder.
+"""The w3id.org redirects (w3id/htd-o/.htaccess, the directory /htd-o/ of w3id.org) send each HTD-O IRI to a file
+that exists in this folder.
 
 A small emulation of the RewriteRules (RewriteCond on the Accept header, first matching rule wins)."""
 import re
@@ -7,7 +8,7 @@ from pathlib import Path
 import pytest
 
 HERE = Path(__file__).resolve().parents[1]
-HTACCESS = HERE / "w3id" / "erigrid" / ".htaccess"
+HTACCESS = HERE / "w3id" / "htd-o" / ".htaccess"
 RAW = "https://raw.githubusercontent.com/ERIGrid2/holistic-test-description/"
 DOC = "https://github.com/ERIGrid2/holistic-test-description/tree/master/HTD-O"
 
@@ -26,6 +27,9 @@ def rules():
 
 
 def resolve(path: str, accept: str) -> str:
+    """path below w3id.org/ (e.g. htd-o/core); the .htaccess of the directory htd-o/ sees it without that prefix."""
+    assert path == "htd-o" or path.startswith("htd-o/"), path
+    path = path[len("htd-o"):].lstrip("/")
     for cond, pattern, target in rules():
         if cond and not re.search(cond, accept, re.I):
             continue
@@ -80,7 +84,7 @@ def test_every_ontology_iri_in_the_files_is_covered():
         g = Graph().parse(f)
         for o in g.subjects(RDF.type, OWL.Ontology):
             for iri in [o, *g.objects(o, OWL.versionIRI)]:
-                path = str(iri).removeprefix("https://w3id.org/erigrid/")
+                path = str(iri).removeprefix("https://w3id.org/")
                 p, _ = local(resolve(path, TURTLE))
                 assert p == f, (iri, p)
 
@@ -92,5 +96,5 @@ def test_conforms_to_resolves_to_this_schema_version():
     major_minor = CONFORMS_TO.rsplit("/", 1)[-1]
     version = yaml.safe_load((HERE / "schema/htd-test-description.yaml").read_text())["version"]
     assert version.startswith(major_minor + ".")
-    p, branch = local(resolve(CONFORMS_TO.removeprefix("https://w3id.org/erigrid/"), TURTLE))
+    p, branch = local(resolve(CONFORMS_TO.removeprefix("https://w3id.org/"), TURTLE))
     assert p == HERE / "schema/htd-test-description.yaml" and branch == f"htd-o-v{major_minor}.0"

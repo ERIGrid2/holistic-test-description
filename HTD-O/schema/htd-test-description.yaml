@@ -1,4 +1,4 @@
-id: https://w3id.org/erigrid/htd-o/schema/test-description
+id: https://w3id.org/htd-o/schema/test-description
 name: htd_test_description
 title: "HTD test description as JSON/YAML (HTD-O v0.2)"
 description: >-
@@ -15,10 +15,10 @@ version: 0.2.0
 license: https://creativecommons.org/licenses/by/4.0/
 prefixes:
   linkml: https://w3id.org/linkml/
-  htd: https://w3id.org/erigrid/htd-o#
+  htd: https://w3id.org/htd-o#
   dcterms: http://purl.org/dc/terms/
   rdfs: http://www.w3.org/2000/01/rdf-schema#
-  htdtd: https://w3id.org/erigrid/htd-o/schema/test-description#
+  htdtd: https://w3id.org/htd-o/schema/test-description#
 default_prefix: htdtd
 default_range: string
 imports: [linkml:types]
@@ -59,7 +59,7 @@ classes:
     tree_root: true
     attributes:
       id: {identifier: true, range: uriorcurie}
-      conforms_to: {required: true, range: uri, slot_uri: dcterms:conformsTo, description: "the schema version, https://w3id.org/erigrid/htd-o/schema/test-description/0.2"}
+      conforms_to: {required: true, range: uri, slot_uri: dcterms:conformsTo, description: "the schema version, https://w3id.org/htd-o/schema/test-description/0.2"}
       part_of: {range: uriorcurie, slot_uri: dcterms:isPartOf, description: "what the description belongs to, e.g. a project, a benchmark or an experiment record"}
       created: {slot_uri: dcterms:created, description: "when this file was written (date or date-time)"}
       description: {slot_uri: dcterms:description, description: "how the file was prepared, e.g. converted from a template document, or written in an interview with an agent skill; the authors of the test description are the test case's author"}
@@ -67,7 +67,7 @@ classes:
         range: PrefixDeclaration
         multivalued: true
         inlined: true
-        description: "CURIE prefixes used in ids and _ref values, e.g. {gd: https://w3id.org/erigrid/examples/gdrts/}"
+        description: "CURIE prefixes used in ids and _ref values, e.g. {gd: https://w3id.org/htd-o/examples/gdrts/}"
       test_cases: {range: TestCase, multivalued: true, inlined_as_list: true, required: true}
       functions: {range: Function, multivalued: true, inlined_as_list: true}
       purposes: {range: PurposeOfInvestigation, multivalued: true, inlined_as_list: true}

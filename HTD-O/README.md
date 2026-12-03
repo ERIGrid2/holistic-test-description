@@ -12,10 +12,10 @@ with `htdo.migrate`. Changes are listed under [Changes](#changes).
 
 | IRI | What |
 |---|---|
-| `https://w3id.org/erigrid/htd-o#` | namespace of the terms (prefix `htd:`) |
-| `https://w3id.org/erigrid/htd-o` | the ontology (`ontology/htd-o.ttl`, imports the modules); version IRI `…/htd-o/0.2.0` |
-| `https://w3id.org/erigrid/htd-o/core`, `…/uncertainty` | the modules; their shapes `…/core/shapes`, `…/uncertainty/shapes` |
-| `https://w3id.org/erigrid/htd-o/schema/test-description` | the JSON/YAML schema for test descriptions; a description's `conforms_to` names its version, `…/test-description/0.2` |
+| `https://w3id.org/htd-o#` | namespace of the terms (prefix `htd:`) |
+| `https://w3id.org/htd-o` | the ontology (`ontology/htd-o.ttl`, imports the modules); version IRI `…/htd-o/0.2.0` |
+| `https://w3id.org/htd-o/core`, `…/uncertainty` | the modules; their shapes `…/core/shapes`, `…/uncertainty/shapes` |
+| `https://w3id.org/htd-o/schema/test-description` | the JSON/YAML schema for test descriptions; a description's `conforms_to` names its version, `…/test-description/0.2` |
 
 The IRIs are w3id.org permanent identifiers. Their registration is prepared in `w3id/` and not yet submitted, so
 they do not resolve yet.
@@ -146,8 +146,10 @@ Everything it does is listed in the report. The v0.1 terms remain in `htd-core.t
 
 ### 0.2.0 (2026-12-02)
 
-Since the OSMSES 2026 draft (v0.1, 2026, https://doi.org/10.5281/zenodo.18868542). The namespace
-`https://w3id.org/erigrid/htd-o#` is unchanged.
+Since the OSMSES 2026 draft (v0.1, 2026, https://doi.org/10.5281/zenodo.18868542).
+
+- **Namespace** `https://w3id.org/htd-o#` (v0.1: `https://w3id.org/erigrid/htd-o#`, never registered). `htdo.migrate`
+  rewrites the old IRIs.
 
 - **Modules.** The ontology `htd-o.ttl` imports `core` and `uncertainty` (USAT uncertainty factors refining
   variability attributes), each with SHACL shapes. Version IRIs `…/0.2.0`.
@@ -171,7 +173,7 @@ Since the OSMSES 2026 draft (v0.1, 2026, https://doi.org/10.5281/zenodo.18868542
 - **Template header** on the Test Case: `author` (`dcterms:creator`) and `date` (`dcterms:date`) next to `identifier`,
   `project` and `version`.
 - **JSON/YAML schema** for test descriptions (LinkML), with a generated JSON Schema and JSON-LD context;
-  `conforms_to` `https://w3id.org/erigrid/htd-o/schema/test-description/0.2`, which resolves to the schema at the tag
+  `conforms_to` `https://w3id.org/htd-o/schema/test-description/0.2`, which resolves to the schema at the tag
   `htd-o-v0.2.0`.
 - **Imports are pinned:** `htd-o/0.2.0` imports the modules at `…/0.2.0`.
 - **Tooling:** the `htdo` package (validate, JSON/YAML ↔ RDF and JSON-LD, v0.1 → v0.2 migration), installable with

@@ -1,4 +1,4 @@
-@prefix htd:     <https://w3id.org/erigrid/htd-o#> .
+@prefix htd:     <https://w3id.org/htd-o#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
@@ -6,19 +6,19 @@
 @prefix vann:    <http://purl.org/vocab/vann/> .
 
 # HTD-O: the ontology of the ERIGrid Holistic Test Description. This file is the ontology the namespace IRI
-# https://w3id.org/erigrid/htd-o resolves to; it imports the modules. Terms are in the namespace
-# https://w3id.org/erigrid/htd-o# (unchanged since the OSMSES 2026 draft, v0.1).
+# https://w3id.org/htd-o resolves to; it imports the modules. Terms are in the namespace
+# https://w3id.org/htd-o# (the OSMSES 2026 draft, v0.1, used https://w3id.org/erigrid/htd-o#; htdo.migrate rewrites it).
 
-<https://w3id.org/erigrid/htd-o> a owl:Ontology ;
+<https://w3id.org/htd-o> a owl:Ontology ;
   dcterms:title "HTD-O: Holistic Test Description ontology"@en ;
   dcterms:description "Describes a test from the test case to the experiment specification, as the ERIGrid Holistic Test Description templates and guideline do: intent and design, not what happened. Modules: core (test case, qualification strategy, test and experiment specifications, field values and statuses) and uncertainty (uncertainty factors refining variability attributes, USAT)."@en ;
   owl:versionInfo "0.2.0" ;
-  owl:versionIRI <https://w3id.org/erigrid/htd-o/0.2.0> ;
+  owl:versionIRI <https://w3id.org/htd-o/0.2.0> ;
   dcterms:issued "2026-12-02"^^xsd:date ;
   owl:priorVersion <https://doi.org/10.5281/zenodo.18868542> ;
-  owl:imports <https://w3id.org/erigrid/htd-o/core/0.2.0> , <https://w3id.org/erigrid/htd-o/uncertainty/0.2.0> ;
+  owl:imports <https://w3id.org/htd-o/core/0.2.0> , <https://w3id.org/htd-o/uncertainty/0.2.0> ;
   vann:preferredNamespacePrefix "htd" ;
-  vann:preferredNamespaceUri "https://w3id.org/erigrid/htd-o#"^^xsd:anyURI ;
+  vann:preferredNamespaceUri "https://w3id.org/htd-o#"^^xsd:anyURI ;
   dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
   dcterms:source <https://github.com/ERIGrid2/holistic-test-description> ;
   rdfs:seeAlso <https://github.com/ERIGrid2/holistic-test-description/tree/master/HTD-O> .

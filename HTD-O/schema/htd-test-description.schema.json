@@ -1065,7 +1065,7 @@
             "description": "",
             "properties": {
                 "conforms_to": {
-                    "description": "the schema version, https://w3id.org/erigrid/htd-o/schema/test-description/0.2",
+                    "description": "the schema version, https://w3id.org/htd-o/schema/test-description/0.2",
                     "format": "uri",
                     "type": "string"
                 },
@@ -1132,7 +1132,7 @@
                             }
                         ]
                     },
-                    "description": "CURIE prefixes used in ids and _ref values, e.g. {gd: https://w3id.org/erigrid/examples/gdrts/}",
+                    "description": "CURIE prefixes used in ids and _ref values, e.g. {gd: https://w3id.org/htd-o/examples/gdrts/}",
                     "type": [
                         "object",
                         "null"
@@ -1583,14 +1583,14 @@
             "type": "object"
         }
     },
-    "$id": "https://w3id.org/erigrid/htd-o/schema/test-description",
+    "$id": "https://w3id.org/htd-o/schema/test-description",
     "$schema": "https://json-schema.org/draft/2019-09/schema",
     "additionalProperties": false,
     "description": "",
     "metamodel_version": "1.12.0",
     "properties": {
         "conforms_to": {
-            "description": "the schema version, https://w3id.org/erigrid/htd-o/schema/test-description/0.2",
+            "description": "the schema version, https://w3id.org/htd-o/schema/test-description/0.2",
             "format": "uri",
             "type": "string"
         },
@@ -1657,7 +1657,7 @@
                     }
                 ]
             },
-            "description": "CURIE prefixes used in ids and _ref values, e.g. {gd: https://w3id.org/erigrid/examples/gdrts/}",
+            "description": "CURIE prefixes used in ids and _ref values, e.g. {gd: https://w3id.org/htd-o/examples/gdrts/}",
             "type": [
                 "object",
                 "null"

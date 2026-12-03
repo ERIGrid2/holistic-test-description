@@ -3,6 +3,7 @@
 CLI: python -m htdo.migrate INPUT [INPUT ...] -o OUTPUT.ttl [--report REPORT.txt]
 
 Changes, each listed in the report:
+  - namespace https://w3id.org/erigrid/htd-o (v0.1) -> https://w3id.org/htd-o, for every term and module IRI
   - classes   htd:HolisticTestCase -> htd:TestCase, htd:TestCriteria -> htd:TestCriterion
   - reversed  PoI htd:hasTestCriteria TCR  -> TCR htd:forPoI PoI
               TCR htd:hasTargetMetric TM   -> TM htd:forCriterion TCR
@@ -37,7 +38,9 @@ VERBS = {"verify": HTD.Verification, "verification": HTD.Verification,
          "validate": HTD.Validation, "validation": HTD.Validation}
 ARTEFACTS = (HTD.TestCase, HTD.TestSpecification, HTD.ExperimentSpecification, HTD.QualificationStrategy)
 VERSION_RE = re.compile(r"^\d+\.\d+$")       # major.minor, as H19
-_SCM = Namespace("https://w3id.org/erigrid/scm-o#")     # only to recognise SCM-O v0.1 terms
+V01_BASE = "https://w3id.org/erigrid/htd-o"              # the v0.1 (OSMSES 2026 draft) base of every HTD-O IRI
+V02_BASE = str(HTD)[:-1]                                   # https://w3id.org/htd-o
+_SCM = Namespace("https://w3id.org/erigrid/scm-o#")     # only to recognise SCM-O v0.1 terms (in their v0.1 namespace)
 SCM_V01 = (_SCM.Connection, _SCM.SubSystem, _SCM.connects, _SCM.belongsToDomain, _SCM.hasSubSystem)
 
 
@@ -53,8 +56,25 @@ def has_scm_v01(g: Graph) -> bool:
         any((None, p, None) in g for p in (_SCM.connects, _SCM.belongsToDomain, _SCM.hasSubSystem))
 
 
+def _rebase(g: Graph, notes: list[str]) -> Graph:
+    """Every IRI under the v0.1 base moves to the v0.2 base (terms, module and version IRIs)."""
+    def move(x):
+        return URIRef(V02_BASE + str(x)[len(V01_BASE):]) if isinstance(x, URIRef) and str(x).startswith(V01_BASE) else x
+    moved = {x for t in g for x in t if move(x) is not x}
+    if not moved:
+        return g
+    out = Graph()
+    for p, ns in g.namespaces():
+        out.bind(p, URIRef(move(URIRef(ns))), override=True, replace=True)
+    for t in g:
+        out.add(tuple(move(x) for x in t))
+    notes.append(f"namespace: {len(moved)} IRI(s) moved from {V01_BASE} to {V02_BASE}")
+    return out
+
+
 def migrate(g: Graph) -> tuple[Graph, list[str]]:
     notes: list[str] = []
+    g = _rebase(g, notes)
     if has_scm_v01(g):
         notes.append("SCM-O v0.1 terms found and left as they are: migrate them with SCM-O's tooling")
 

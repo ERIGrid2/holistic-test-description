@@ -19,7 +19,7 @@ def _data_dir(name: str) -> Path:
 ONTO = _data_dir("ontology")
 SCHEMA = _data_dir("schema")
 
-HTD = Namespace("https://w3id.org/erigrid/htd-o#")
+HTD = Namespace("https://w3id.org/htd-o#")
 DCTERMS = Namespace("http://purl.org/dc/terms/")
 
 MODULES: dict[str, tuple[Path, Path | None]] = {

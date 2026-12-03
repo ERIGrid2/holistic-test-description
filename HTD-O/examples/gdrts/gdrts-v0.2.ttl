@@ -1,8 +1,8 @@
-@prefix htd:     <https://w3id.org/erigrid/htd-o#> .
+@prefix htd:     <https://w3id.org/htd-o#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix gd:      <https://w3id.org/erigrid/examples/gdrts/> .
+@prefix gd:      <https://w3id.org/htd-o/examples/gdrts/> .
 
 # GDRTS time-delay case (ERIGrid 2.0 demonstration 2), text-first fixture for HTD-O v0.2.
 # Source: holistic-test-description/Examples/GDRTS_Time-Delay_Case/Holistic_Test_Description_DEMO2.docx
@@ -10,7 +10,7 @@
 # example as quoted in Heussen et al., PowerTech 2025, Fig. 3(b).
 # No SuT sketch: every field is text. Structure added here, not in the source, carries status seed.
 
-gd:description-D2 dcterms:conformsTo <https://w3id.org/erigrid/htd-o/schema/test-description/0.2> ;
+gd:description-D2 dcterms:conformsTo <https://w3id.org/htd-o/schema/test-description/0.2> ;
   dcterms:created "2026-11-23T10:11:24+00:00" ;
   dcterms:description "Converted from the HTD template document Examples/GDRTS_Time-Delay_Case/Holistic_Test_Description_DEMO2.docx, field texts copied (shortened where marked …); structure not in the source has status seed."@en .
 

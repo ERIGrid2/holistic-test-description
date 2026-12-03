@@ -1,5 +1,5 @@
-@prefix htd:     <https://w3id.org/erigrid/htd-o#> .
-@prefix htdsh:   <https://w3id.org/erigrid/htd-o/core/shapes#> .
+@prefix htd:     <https://w3id.org/htd-o#> .
+@prefix htdsh:   <https://w3id.org/htd-o/core/shapes#> .
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
@@ -9,10 +9,10 @@
 # HTD-O v0.2 core shapes: the skill's focus checks. Data is expanded first (literal and IRI field values
 # become htd:FieldValue nodes). H10, H14 and H15 are computed in Python (tools/htdo/rules.py).
 
-<https://w3id.org/erigrid/htd-o/core/shapes> a owl:Ontology ; owl:versionInfo "0.2.0" .
+<https://w3id.org/htd-o/core/shapes> a owl:Ontology ; owl:versionInfo "0.2.0" .
 
 htdsh:prefixes sh:declare
-  [ sh:prefix "htd" ; sh:namespace "https://w3id.org/erigrid/htd-o#"^^<http://www.w3.org/2001/XMLSchema#anyURI> ] ,
+  [ sh:prefix "htd" ; sh:namespace "https://w3id.org/htd-o#"^^<http://www.w3.org/2001/XMLSchema#anyURI> ] ,
   [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^<http://www.w3.org/2001/XMLSchema#anyURI> ] ,
   [ sh:prefix "dcterms" ; sh:namespace "http://purl.org/dc/terms/"^^<http://www.w3.org/2001/XMLSchema#anyURI> ] .
 

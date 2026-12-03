@@ -20,7 +20,7 @@ pytestmark = pytest.mark.skipif(not SKILL.is_dir(), reason="HTD-O used without t
 def test_skill_description_follows_schema():
     doc = load(DESCRIPTION)
     assert not check(doc)
-    assert doc["conforms_to"] == "https://w3id.org/erigrid/htd-o/schema/test-description/0.2"
+    assert doc["conforms_to"] == "https://w3id.org/htd-o/schema/test-description/0.2"
 
 
 def test_skill_description_conforms_without_warnings():

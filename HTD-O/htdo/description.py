@@ -30,7 +30,7 @@ from rdflib.namespace import RDF
 from .graphs import HTD, SCHEMA
 
 PROFILE = SCHEMA / "htd-test-description.yaml"
-CONFORMS_TO = "https://w3id.org/erigrid/htd-o/schema/test-description/0.2"
+CONFORMS_TO = "https://w3id.org/htd-o/schema/test-description/0.2"
 # text slots written as plain literals (no language tag): names, dates, version numbers, identifiers
 NO_LANG = {"version", "identifier", "author", "date", "created"}
 

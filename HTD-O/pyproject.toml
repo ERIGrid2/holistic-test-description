@@ -18,7 +18,7 @@ dev = ["linkml>=1.8", "pytest>=7"]
 
 [project.urls]
 Repository = "https://github.com/ERIGrid2/holistic-test-description"
-Ontology = "https://w3id.org/erigrid/htd-o"
+Ontology = "https://w3id.org/htd-o"
 
 [project.scripts]
 htdo-validate = "htdo.validate:main"

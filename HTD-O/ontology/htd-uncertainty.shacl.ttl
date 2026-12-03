@@ -1,8 +1,8 @@
-@prefix htd:   <https://w3id.org/erigrid/htd-o#> .
+@prefix htd:   <https://w3id.org/htd-o#> .
 @prefix sh:    <http://www.w3.org/ns/shacl#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
 # HTD-O v0.2 uncertainty shapes. Text first: nothing is required except a typed nature where one is given.
-<https://w3id.org/erigrid/htd-o/uncertainty/shapes> a owl:Ontology ; owl:versionInfo "0.2.0" .
-<https://w3id.org/erigrid/htd-o/uncertainty/shapes#U01> a sh:NodeShape ; sh:targetClass htd:UncertaintyFactor ;
+<https://w3id.org/htd-o/uncertainty/shapes> a owl:Ontology ; owl:versionInfo "0.2.0" .
+<https://w3id.org/htd-o/uncertainty/shapes#U01> a sh:NodeShape ; sh:targetClass htd:UncertaintyFactor ;
   sh:property [ sh:path htd:uncertaintyNature ; sh:maxCount 1 ; sh:class htd:UncertaintyNature ;
     sh:message "[U01] An uncertainty factor has at most one nature: aleatory, epistemic, or both." ] .

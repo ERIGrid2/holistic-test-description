@@ -6,9 +6,9 @@ from rdflib import Graph
 from htdo.validate import validate
 
 PREFIXES = """
-@prefix htd:  <https://w3id.org/erigrid/htd-o#> .
-@prefix scm:  <https://w3id.org/erigrid/scm-o#> .
-@prefix scmd: <https://w3id.org/erigrid/scm-o/domains#> .
+@prefix htd:  <https://w3id.org/htd-o#> .
+@prefix scm:  <https://w3id.org/scm-o#> .
+@prefix scmd: <https://w3id.org/scm-o/domains#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
