@@ -4,7 +4,7 @@ Write one Markdown file, `<TestCaseID>.test-case.md`, in the user's working dire
 
 ## 1. Test Case
 
-The header, then the template table with every confirmed field from `TEMPLATE.md` in template order (Name, Narrative, FuI, OuI, DuI, PoI, SuT, FuT, TCR, TM, VA, QA), with the **SuT figure** embedded under the SuT row (the user's image by relative path, or the Mermaid block). Label PoIs `PoI1…` (with any `PoI1 → PoI2` relations), criteria `TCR1…`, subsystems `ss1…`, and tag each TCR, TM, VA and QA with its PoI.
+The header, then the template table with every confirmed field from `TEMPLATE.md` in template order (Name, Narrative, FuI, OuI, DuI, PoI, SuT, FuT, TCR, TM, VA, QA), with the **SuT figure** embedded under the SuT row (the user's image or an SVG by relative path, or the ASCII or Mermaid block, as drawn in the session). Label PoIs `PoI1…` (with any `PoI1 → PoI2` relations), criteria `TCR1…`, subsystems `ss1…`, and tag each TCR, TM, VA and QA with its PoI.
 
 ## 2. Qualification Strategy
 
@@ -23,7 +23,7 @@ One block per TS. Start with its outline from `QUALIFICATION.md`, then fill each
 | Reference to Test Case | Test Case ID; PoIs and TCRs covered (with Q/C/P) |
 | Title of Test | The TS subject |
 | Test Rationale | Why this TS exists in the QS: what it qualifies, what it feeds |
-| Specific Test System | The cut of the SuT figure this TS uses, as its own Mermaid block, with the TS's OuI double-bordered (after phase 0: the reconstructed TS-SC, titled `TS-SC: <TS ID>`) |
+| Specific Test System | The cut of the SuT figure this TS uses, as its own figure in the same form as the SuT figure, with the TS's OuI double-bordered (after phase 0: the reconstructed TS-SC, titled `TS-SC: <TS ID>`) |
 | Target measures | The TMs of the covered TCRs |
 | Input and output parameters | Inputs: controllable VAs and test signals. Outputs: the TMs |
 | Test Design | Which VAs are varied and how; step sequence only if the user gave one |

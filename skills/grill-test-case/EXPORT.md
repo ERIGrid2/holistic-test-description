@@ -18,7 +18,7 @@ The test description points into the configurations file through its `_ref` slot
 
 In forward planning a TS-SC needs concrete values and an E-SC a lab, which are decided when the Test Specification is completed and grounded in a research infrastructure. Phase 0 does not design them: it records what the material shows was set up and tested.
 
-Worked example (forward planning): [`examples/LightDimmer.test-description.json`](examples/LightDimmer.test-description.json) and [`examples/LightDimmer.configurations.jsonld`](examples/LightDimmer.configurations.jsonld). Read both before writing; they are the pattern for the test description and the TC-GSC. The TS-SC and E-SC patterns below apply to phase 0 only.
+Worked example (forward planning; its SuT has five subsystems, so its figure is Mermaid): [`examples/LightDimmer.test-description.json`](examples/LightDimmer.test-description.json) and [`examples/LightDimmer.configurations.jsonld`](examples/LightDimmer.configurations.jsonld). Read both before writing; they are the pattern for the test description and the TC-GSC. The TS-SC and E-SC patterns below apply to phase 0 only.
 
 ## The test description (`*.test-description.json`)
 
@@ -43,7 +43,7 @@ Leave out fields that are `—` or open, unless the session deferred them (`stat
 
 A JSON-LD graph: `@context` = the object in `scm-o.context.jsonld` plus the prefix `<p>`, and `graph` = flat nodes, each with `id` and `type`. Ids share the description's prefix, so `_ref` values resolve.
 
-**Per configuration level** (`CONFIGURATIONS.md`): one artefact (`htd:GenericSystemConfigurationArtifact` for the TC-GSC, `htd:SpecificSystemConfigurationArtifact` for TS-SC and E-SC; `scType`; for a TS-SC `conformsToGSC` → the TC-GSC artefact) with `representations`: a figure (`htd:SCRepresentation`, `representationFormat` `htd:Diagram`, Mermaid text in `value` with `format` `text/vnd.mermaid` and a `title` line naming the level, or a user image by `source`) and a container (also `scm:SystemConfigurationContainer`, `representationFormat` `htd:RDF_OWL`, `containerSCType`, `representsArtifact`; a TS-SC container `containerConformsTo` → the TC-GSC container; an E-SC container `allocatedFrom` → the RI-SC, when there is one).
+**Per configuration level** (`CONFIGURATIONS.md`): one artefact (`htd:GenericSystemConfigurationArtifact` for the TC-GSC, `htd:SpecificSystemConfigurationArtifact` for TS-SC and E-SC; `scType`; for a TS-SC `conformsToGSC` → the TC-GSC artefact) with `representations`: a figure (`htd:SCRepresentation`, `representationFormat` `htd:Diagram`, the figure as drawn in the session: ASCII art in `value` with `format` `text/plain`, or Mermaid text in `value` with `format` `text/vnd.mermaid`, either with a title line naming the level; or an SVG or user image by `source` path, with `format` `image/svg+xml`, `image/png`, …) and a container (also `scm:SystemConfigurationContainer`, `representationFormat` `htd:RDF_OWL`, `containerSCType`, `representsArtifact`; a TS-SC container `containerConformsTo` → the TC-GSC container; an E-SC container `allocatedFrom` → the RI-SC, when there is one).
 
 **TC-GSC (the SuT sketch):**
 - One `scm:Component` per `ssN` (`scmIdentifier`), generic roles only; actors and environment with `sutRole` `htd:Actor` / `htd:Environment`.

@@ -31,7 +31,30 @@ A field enters the frontier once the fields it depends on are settled. The order
 The SuT is settled only with a figure: the TC-GSC figure. Title it with its level (`TC-GSC: <TestCaseID>`). Two sources:
 
 - **The user's own figure.** Ask for one when the SuT question first comes up. Read the image, list the subsystems and connections you see, and ask about anything ambiguous. Reference it by path; keep its labels and the `ssN` list in sync, and turn every mismatch into a question.
-- **A drafted figure.** Without one, draft a Mermaid diagram and refine it each round with the user:
+- **A drafted figure.** Without one, draft a figure and refine it each round with the user. Pick the form by size:
+  - **ASCII art** (default), in a ```` ```text ```` block, at most about 80 characters wide. It reads the same in a terminal, a chat and the Markdown output.
+  - **Mermaid** when the user asks for a nicer diagram, or when the figure outgrows ASCII art: 5 or more subsystems, or more than 8 connections. Switch once and say so; don't alternate between forms.
+  - **SVG** only when the user asks for it: write it as a file next to the Markdown output and reference it by path, like a user's figure. Keep an ASCII or Mermaid version in the conversation for refining.
+
+ASCII:
+
+```text
+TC-GSC: LightDimmer
+
+┌──────────────┐  electrical: 230 V AC  ╔═══════════════════╗
+│ ss1: LV grid │───────────────────────▶║ ss2: Light dimmer ║
+└──────────────┘                        ║ (OuI)             ║
+                                        ╚═══════════════════╝
+                                           ▲               │
+                     haptic: press / hold  │               │ electrical:
+                                           │               ▼ dimmed AC
+                                     ╭───────────╮   ┌───────────┐
+                                     │ ss4: User │◀──│ ss3: Bulb │
+                                     ╰───────────╯   └───────────┘
+                                          photometric: light
+```
+
+The same figure in Mermaid:
 
 ```mermaid
 flowchart LR
@@ -41,9 +64,9 @@ flowchart LR
   ss3 -- "photometric: light" --> ss4
 ```
 
-Conventions: one node per subsystem labelled `ssN: name`; the OuI as a double-bordered node `[[…]]`; actors and environment (users, ambient conditions) as rounded nodes `([…])`, numbered `ssN` like the rest; every edge labelled `domain: what flows`. The edge domains must match the DuI. Print the figure whenever the SuT changes, not every round.
+Conventions, in every form: one node per subsystem labelled `ssN: name`; the OuI double-bordered (ASCII `╔═╗`, Mermaid `[[…]]`); actors and environment (users, ambient conditions) rounded (ASCII `╭─╮`, Mermaid `([…])`), numbered `ssN` like the rest; every edge an arrow labelled `domain: what flows` (in ASCII beside the edge, or directly under it where it does not fit). The edge domains must match the DuI. Print the figure whenever the SuT changes, not every round.
 
-In phase 2, each Test Specification's *Specific Test System* is drawn as the subset of this figure it uses, with that TS's OuI double-bordered.
+In phase 2, each Test Specification's *Specific Test System* is drawn as the subset of this figure it uses, in the same form, with that TS's OuI double-bordered.
 
 ## Focus checks
 
